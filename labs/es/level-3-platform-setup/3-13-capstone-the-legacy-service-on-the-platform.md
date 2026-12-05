@@ -1,0 +1,92 @@
+---
+id: lab-3-13
+title: "Laboratorio 3.13 - Proyecto final: el servicio heredado en la configuración completa de la plataforma"
+description: "Ponga reviewer-stats en la configuración compartida, el flavor personalizado y los hooks, sin ningún error pendiente."
+level: 3
+lab: 13
+lang: es
+depends_on:
+  variables: [EXTENDS, DISABLE_ERRORS_LINTERS, NATIVE_LINTERS]
+  runner_options: [--native-setup]
+  skills: [megalinter-setup, megalinter-check, megalinter-fix]
+  linters: [PYTHON_RUFF, PYTHON_BANDIT, BASH_SHELLCHECK, DOCKERFILE_HADOLINT, SQL_SQLFLUFF, MARKDOWN_MARKDOWNLINT, SPELL_CSPELL]
+  reporters: []
+  ci: [gitHubActions]
+  docs: [custom-flavors, install-native]
+  hooks: [megalinter-native-incremental]
+source_rev: 6605a4f3a4e0
+---
+
+# Laboratorio 3.13 - Proyecto final: el servicio heredado en la configuración completa de la plataforma
+
+El último laboratorio lo reúne todo en el servicio que más lo necesitaba. Usted decide los prompts: lo que
+cuenta es el resultado.
+
+## La situación
+
+El equipo de Ravi se acostumbró a MegaLinter en `reviewer-stats` durante el despliegue progresivo. Ahora
+quiere que sea como Patchwork: las reglas compartidas, la imagen rápida, los hooks, y ninguna deuda pendiente.
+
+## Antes de empezar
+
+- Los Laboratorios 3.1 a 3.12 están terminados
+
+## Pasos
+
+### 1. Termine el despliegue
+
+Objetivo: `reviewer-stats` en la configuración completa de la plataforma.
+
+#### Qué hacer
+
+1. Trabaje con su agente en `megalinter-training-legacy`, una pull request cada vez. Lo que debe cumplirse
+   al final:
+    - su `.mega-linter.yml` extiende la configuración compartida
+    - su workflow ejecuta su flavor personalizado (añada al flavor los linters que necesite si falta alguno)
+    - su `.pre-commit-config.yaml` tiene los hooks nativos de MegaLinter
+    - `DISABLE_ERRORS_LINTERS` está vacío: cada error heredado está corregido, o justificado con un motivo
+    - la última ejecución de MegaLinter en su rama `main` está en verde: desde el Laboratorio 3.9, los push
+      a `main` analizan todo el repositorio
+
+#### Por qué
+
+Este es el trabajo del platform engineer: un único conjunto de reglas, una única imagen, una respuesta
+local rápida y la CI como control final, tanto en el código antiguo como en el nuevo. Los laboratorios
+anteriores le dieron todas las piezas; este le pide ensamblarlas sin prompts paso a paso.
+
+#### Lo que debería ver ahora
+
+Los cinco puntos cumplidos, y en verde.
+
+## Ha terminado el curso
+
+Usted configuró MegaLinter con un agente, lo ajustó y lo desplegó en varios repositorios de GitHub y
+GitLab: configuración compartida, su propia regla, su propia imagen, observabilidad, sugerencias de IA, un
+despliegue progresivo en código heredado, diagnóstico de problemas, instrucciones para agentes y
+actualizaciones.
+
+## Si algo sale mal
+
+- **Al flavor le falta un linter que reviewer-stats necesita**: añádalo a `megalinter-custom-flavor.yml`,
+  espere a que termine la compilación y vuelva a ejecutar el workflow del proyecto heredado
+- **Una corrección en el código heredado cambia su comportamiento**: `reviewer-stats` no tiene tests. Pida
+  a su agente que añada un test antes de una corrección arriesgada
+
+## Verifique su trabajo
+
+```text title="Pídale a su agente"
+Verifique mi trabajo del Nivel 3 con la CLI del curso:
+npx -y github:oxsecurity/megalinter-training check --level 3 --gitlab https://gitlab.com/<you>/megalinter-training-cli
+```
+
+Luego reclame su insignia **MegaLinter Platform Engineer**:
+
+```text title="Pídale a su agente"
+Deme el enlace para reclamar mi insignia del Nivel 3:
+npx -y github:oxsecurity/megalinter-training claim --level 3 --gitlab https://gitlab.com/<you>/megalinter-training-cli
+```
+
+## Para profundizar
+
+- [Documentación de MegaLinter](https://megalinter.io/latest/)
+- Dé una estrella a [oxsecurity/megalinter](https://github.com/oxsecurity/megalinter) si el curso le ayudó

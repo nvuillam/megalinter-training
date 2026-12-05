@@ -1,0 +1,8 @@
+node_modules/
+site/
+.site-src/
+.cache/
+.sf/
+.venv/
+megalinter-reports/
+e2e-report/

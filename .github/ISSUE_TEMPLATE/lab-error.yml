@@ -1,0 +1,28 @@
+name: Lab error
+description: Something in a lab is wrong, outdated or unclear
+labels: [lab-error]
+body:
+  - type: input
+    id: lab
+    attributes:
+      label: Lab
+      placeholder: "Lab 2.4"
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language of the page
+      options: [English, Français, Español]
+  - type: dropdown
+    id: agent
+    attributes:
+      label: Coding agent
+      options: [Claude Code, Codex, GitHub Copilot, Gemini CLI, Cursor, Other]
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what the lab says should happen
+      description: Paste the prompt you sent and what your agent answered, when it helps. Never paste a token or a secret.
+    validations:
+      required: true

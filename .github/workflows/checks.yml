@@ -1,0 +1,48 @@
+# Checks of the course: manifest, lab template, links, translations, unit tests and the site build
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions: read-all
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Checks
+    if: github.repository == 'oxsecurity/megalinter-training'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      # The documentation pages the labs link, for check-links and doc-links
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: oxsecurity/megalinter
+          path: .megalinter
+          sparse-checkout: docs
+          persist-credentials: false
+      - name: Place the MegaLinter documentation next to the course
+        run: mv .megalinter ../megalinter
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.13"
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - name: The MegaLinter documentation shows the current levels
+        run: node scripts/build/doc-links.mjs --check
+      - run: pip install -r requirements.txt
+      - name: Build the site
+        run: node scripts/build/site.mjs

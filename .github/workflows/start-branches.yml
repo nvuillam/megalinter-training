@@ -1,0 +1,36 @@
+# Publishes the start states learners begin from (practice/start-level-1) when they change on main.
+# The branch only moves forward: forks never see rewritten history.
+name: Start branches
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/start-states/**"
+      - "training-universe.json"
+  workflow_dispatch:
+
+permissions: read-all
+
+concurrency:
+  group: start-branches
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish
+    if: github.repository == 'oxsecurity/megalinter-training'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: true # zizmor: ignore[artipacked] the job pushes the start branches
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: node scripts/build/start-branches.mjs --push

@@ -1,0 +1,16 @@
+{
+  "name": "patchwork-web",
+  "version": "0.2.0",
+  "private": true,
+  "description": "The Patchwork page that lists open pull requests",
+  "scripts": {
+    "build": "tsc -p ."
+  },
+  "dependencies": {
+    "axios": "0.21.1",
+    "lodash": "4.17.15"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

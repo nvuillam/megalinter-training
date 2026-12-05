@@ -1,0 +1,12 @@
+{
+  "name": "patchwork-cli",
+  "version": "0.4.0",
+  "private": true,
+  "description": "Command-line client of Patchwork",
+  "bin": {
+    "patchwork-cli": "bin/patchwork-cli.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

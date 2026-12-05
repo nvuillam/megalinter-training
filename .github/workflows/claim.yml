@@ -1,0 +1,81 @@
+# Audits a badge claim and awards the badge. This workflow handles input from anyone:
+# - it never runs learner code: the audit only reads public repositories through the APIs
+# - issue fields reach the script through environment variables only, never a shell string
+# - write permissions on the job only, no secret beyond GITHUB_TOKEN
+name: Badge claim
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions: read-all
+
+concurrency:
+  group: badge-claims
+  cancel-in-progress: false
+
+jobs:
+  claim:
+    name: Audit and award
+    if: >-
+      github.repository == 'oxsecurity/megalinter-training' &&
+      contains(github.event.issue.labels.*.name, 'badge-claim') &&
+      github.event.issue.state == 'open'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      issues: write
+      actions: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: true # zizmor: ignore[artipacked] the job pushes the badge record
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Audit
+        id: audit
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          ISSUE_URL: ${{ github.event.issue.html_url }}
+        run: |
+          node scripts/badges/award.mjs > claim-result.json
+          echo "awarded=$(node -p "require('./claim-result.json').awarded")" >> "$GITHUB_OUTPUT"
+          echo "ok=$(node -p "require('./claim-result.json').ok")" >> "$GITHUB_OUTPUT"
+          echo "login=$(node -p "require('./claim-result.json').login.toLowerCase()")" >> "$GITHUB_OUTPUT"
+      - name: Commit the badge
+        if: steps.audit.outputs.awarded == 'true'
+        env:
+          LOGIN: ${{ steps.audit.outputs.login }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "badges/${LOGIN}.json"
+          git commit -m "Badge for ${LOGIN}"
+          for attempt in 1 2 3 4 5; do
+            if git push origin HEAD:main; then exit 0; fi
+            sleep $((attempt * 5))
+            git pull --rebase origin main
+          done
+          exit 1
+      - name: Publish the site
+        if: steps.audit.outputs.awarded == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main
+      - name: Answer the claim
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+          OK: ${{ steps.audit.outputs.ok }}
+        run: |
+          gh issue comment "$ISSUE" --body-file claim-comment.md
+          if [ "$OK" = "true" ]; then
+            gh issue edit "$ISSUE" --add-label badge-awarded
+            gh issue close "$ISSUE" --reason completed
+          fi

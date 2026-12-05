@@ -1,0 +1,22 @@
+<!--
+  Comments of the lab pages, in the GitHub Discussions of the course repository (giscus).
+  One discussion per page, matched on the page path, so each locale has its own thread.
+-->
+{% if page.meta.id and config.extra.giscus.repo_id %}
+<h2 id="__comments">{{ config.extra.comments_title }}</h2>
+<script src="https://giscus.app/client.js"
+        data-repo="{{ config.extra.giscus.repo }}"
+        data-repo-id="{{ config.extra.giscus.repo_id }}"
+        data-category="{{ config.extra.giscus.category }}"
+        data-category-id="{{ config.extra.giscus.category_id }}"
+        data-mapping="pathname"
+        data-strict="1"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="preferred_color_scheme"
+        data-lang="{{ config.theme.language }}"
+        crossorigin="anonymous"
+        async>
+</script>
+{% endif %}

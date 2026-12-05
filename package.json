@@ -1,0 +1,31 @@
+{
+  "name": "megalinter-training",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Free hands-on training: set MegaLinter up with your coding agent, natively and in CI",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "megalinter-training": "scripts/training.mjs"
+  },
+  "files": [
+    "scripts/training.mjs",
+    "scripts/training/",
+    "scripts/lib/",
+    "scripts/verify/rules.mjs",
+    "scripts/verify/audit.mjs",
+    "scripts/verify/evidence.mjs",
+    "scripts/start-states/",
+    "training-universe.json"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test \"scripts/tests/*.test.mjs\"",
+    "check": "node scripts/build/universe.mjs --check && node scripts/verify/check-lab-template.mjs && node scripts/verify/check-links.mjs && node scripts/i18n/check-structure.mjs && node scripts/i18n/check-translations.mjs"
+  },
+  "dependencies": {
+    "yaml": "2.8.1"
+  }
+}

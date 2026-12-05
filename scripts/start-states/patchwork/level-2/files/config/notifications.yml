@@ -1,0 +1,6 @@
+---
+# Where Patchwork posts its daily digest. Added by Tomás for the demo.
+digest:
+  enabled: true
+  hour: 9
+  webhook: https://patchwork:Hk7mQ2xR9vL4tB8n@hooks.patchwork.internal/digest

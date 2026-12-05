@@ -1,0 +1,73 @@
+# Runs MegaLinter on each start state of the practice code and checks that every seeded issue still
+# fires: a linter upgrade can silently remove a problem a lab relies on. On the schedule, a failure
+# opens an issue.
+name: Seeds check
+
+on:
+  pull_request:
+    paths:
+      - "scripts/start-states/**"
+      - "training-universe.json"
+      - "scripts/build/seeds.mjs"
+  schedule:
+    - cron: "0 5 * * 1"
+  workflow_dispatch:
+
+permissions: read-all
+
+jobs:
+  seeds:
+    name: ${{ matrix.state }} on MegaLinter ${{ matrix.megalinter }}
+    if: github.repository == 'oxsecurity/megalinter-training'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        state: [patchwork-1, patchwork-2, patchwork-2c, cli-3, legacy-3]
+        megalinter: [beta]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Write the start state
+        env:
+          STATE: ${{ matrix.state }}
+        run: node scripts/build/seeds.mjs write --state "$STATE" --out "$RUNNER_TEMP/state"
+      - name: Run MegaLinter
+        env:
+          IMAGE: ghcr.io/oxsecurity/megalinter:${{ matrix.megalinter }}
+        run: |
+          docker run --rm \
+            -e JSON_REPORTER=true -e SARIF_REPORTER=true -e VALIDATE_ALL_CODEBASE=true \
+            -e GITHUB_COMMENT_REPORTER=false -e GITHUB_STATUS_REPORTER=false -e APPLY_FIXES=none \
+            -e SHOW_ELAPSED_TIME=true -e MEGALINTER_VOLUME_ROOT="$RUNNER_TEMP/state" \
+            -v "$RUNNER_TEMP/state:/tmp/lint:rw" "$IMAGE" || true
+      - name: Check the seeds
+        env:
+          STATE: ${{ matrix.state }}
+        run: node scripts/build/seeds.mjs assert --state "$STATE" --report "$RUNNER_TEMP/state/megalinter-reports/mega-linter-report.json"
+
+  report:
+    name: Report a drift
+    needs: seeds
+    if: failure() && github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Open or update the drift issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="Seeded issues no longer fire"
+          existing=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number')
+          body="The weekly seeds check failed: a MegaLinter or linter change stopped a seeded issue of the practice code. See $RUN_URL, then load the training-update skill in the megalinter repository."
+          if [ -n "$existing" ]; then gh issue comment "$existing" --body "$body"; else gh issue create --title "$title" --body "$body"; fi

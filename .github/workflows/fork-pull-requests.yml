@@ -1,0 +1,31 @@
+# Learners work in their fork. A pull request opened here by mistake (gh targets the parent repository
+# in a fork clone) gets an explanation and is closed. Runs no code from the pull request.
+name: Pull requests from learners' forks
+
+on:
+  pull_request_target: # zizmor: ignore[dangerous-triggers] no checkout, no code from the pull request
+    types: [opened]
+
+permissions: read-all
+
+jobs:
+  redirect:
+    name: Redirect to the fork
+    if: >-
+      github.repository == 'oxsecurity/megalinter-training' &&
+      github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          # Patchwork files mean a learner's work: the course itself holds none of them at the root
+          if ! gh pr diff "$NUMBER" --name-only | grep -qE '^(api/|web/|\.mega-linter\.ya?ml$|\.github/workflows/mega-linter\.yml$)'; then
+            exit 0
+          fi
+          gh pr comment "$NUMBER" --body "This pull request was opened on the course repository instead of your fork. Your work belongs in your fork: ask your agent to open the pull request there (gh repo set-default <you>/megalinter-training, then gh pr create). Closing this one, nothing is lost."
+          gh pr close "$NUMBER"

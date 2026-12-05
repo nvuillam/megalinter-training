@@ -1,0 +1,34 @@
+# MegaLinter on the course itself. The practice code under scripts/start-states is excluded: its
+# problems are deliberate, and the seeds check verifies them.
+name: MegaLinter
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions: read-all
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  megalinter:
+    name: MegaLinter
+    if: github.repository == 'oxsecurity/megalinter-training'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: oxsecurity/megalinter/flavors/javascript@beta
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          MEGALINTER_CONFIG: .github/course-megalinter.yml
+          VALIDATE_ALL_CODEBASE: ${{ github.event_name == 'push' }}

@@ -1,0 +1,90 @@
+---
+id: lab-3-13
+title: "Lab 3.13 - Capstone: the legacy service on the full platform setup"
+description: "Put reviewer-stats on the shared configuration, the custom flavor and the hooks, with no error left."
+level: 3
+lab: 13
+lang: en
+depends_on:
+  variables: [EXTENDS, DISABLE_ERRORS_LINTERS, NATIVE_LINTERS]
+  runner_options: [--native-setup]
+  skills: [megalinter-setup, megalinter-check, megalinter-fix]
+  linters: [PYTHON_RUFF, PYTHON_BANDIT, BASH_SHELLCHECK, DOCKERFILE_HADOLINT, SQL_SQLFLUFF, MARKDOWN_MARKDOWNLINT, SPELL_CSPELL]
+  reporters: []
+  ci: [gitHubActions]
+  docs: [custom-flavors, install-native]
+  hooks: [megalinter-native-incremental]
+---
+
+# Lab 3.13 - Capstone: the legacy service on the full platform setup
+
+The last lab brings everything together on the service that needed it most. You decide the prompts:
+the outcome is what counts.
+
+## The situation
+
+Ravi's team got used to MegaLinter on `reviewer-stats` during the rollout. Now he wants it to be like
+Patchwork: the shared rules, the fast image, the hooks, and no debt left.
+
+## Before you start
+
+- Labs 3.1 to 3.12 are done
+
+## Steps
+
+### 1. Finish the rollout
+
+Goal: `reviewer-stats` on the full platform setup.
+
+#### Do
+
+1. Work with your agent on `megalinter-training-legacy`, one pull request at a time. What has to be true
+   at the end:
+    - its `.mega-linter.yml` extends the shared configuration
+    - its workflow runs your custom flavor (add the linters it needs to the flavor if some are missing)
+    - its `.pre-commit-config.yaml` has the MegaLinter native hooks
+    - `DISABLE_ERRORS_LINTERS` is empty: every legacy error is fixed, or justified with a reason
+    - the last MegaLinter run on its `main` branch is green: since Lab 3.9, pushes to `main` lint the
+      whole repository
+
+#### Why
+
+This is the platform engineer's job: one rule set, one image, fast local feedback and CI as the gate,
+on old code as well as new. The previous labs gave you every piece; this one asks you to assemble them
+without step-by-step prompts.
+
+#### You should now see
+
+All five points true, and green.
+
+## You finished the course
+
+You set MegaLinter up with an agent, tuned it, and rolled it out across repositories on GitHub and
+GitLab: shared configuration, your own rule, your own image, observability, AI suggestions, a legacy
+rollout, troubleshooting, agent instructions and updates.
+
+## If it goes wrong
+
+- **The flavor lacks a linter reviewer-stats needs**: add it to `megalinter-custom-flavor.yml`, wait for
+  the build, then run the legacy workflow again
+- **A fix in the legacy code changes its behavior**: `reviewer-stats` has no tests. Ask your agent to add
+  a test before a risky fix
+
+## Check your work
+
+```text title="Ask your agent"
+Check my work on Level 3 with the course CLI:
+npx -y github:oxsecurity/megalinter-training check --level 3 --gitlab https://gitlab.com/<you>/megalinter-training-cli
+```
+
+Then claim your **MegaLinter Platform Engineer** badge:
+
+```text title="Ask your agent"
+Give me the link to claim my Level 3 badge:
+npx -y github:oxsecurity/megalinter-training claim --level 3 --gitlab https://gitlab.com/<you>/megalinter-training-cli
+```
+
+## Go deeper
+
+- [MegaLinter documentation](https://megalinter.io/latest/)
+- Star [oxsecurity/megalinter](https://github.com/oxsecurity/megalinter) if the course helped you

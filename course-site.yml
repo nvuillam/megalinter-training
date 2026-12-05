@@ -1,0 +1,137 @@
+# Base configuration of the course site. scripts/build/site.mjs adds, for each locale, the pages,
+# the navigation, the language and the language switcher, then builds it with Zensical.
+site_name: MegaLinter training
+site_url: https://oxsecurity.github.io/megalinter-training/
+repo_url: https://github.com/oxsecurity/megalinter-training
+edit_uri: edit/main/labs/
+copyright: Free course by <a href="https://www.ox.security/?ref=megalinter-training" target="_blank">OX Security</a>. Patchwork and its team are fictional.
+theme:
+  name: material
+  font: false
+  features:
+    - content.code.copy
+    - content.tabs.link
+    - navigation.footer
+    - navigation.indexes
+    - navigation.sections
+    - navigation.top
+    - search.highlight
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      accent: indigo
+      toggle:
+        icon: material/weather-night
+        name: Dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      accent: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: Light mode
+plugins:
+  - search
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 3
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+extra:
+  # Comments of the lab pages: GitHub Discussions of the course repository, through giscus.
+  # The ids come from https://giscus.app once Discussions are on.
+  giscus:
+    repo: oxsecurity/megalinter-training
+    repo_id: ""
+    category: Lab comments
+    category_id: ""
+
+# Texts of the generated parts of the site, per locale
+i18n:
+  en:
+    language_name: English
+    level: Level
+    labs: Labs
+    lab: Lab
+    duration: Duration
+    time: Time
+    badge: Badge
+    comments: Comments
+    minutes: min
+    stale: This translation is older than the English page, which may have changed since.
+    read_english: Read the English page
+    holder_title: "{badge}"
+    holder_text: "**{login}** earned the **{badge}** badge of the MegaLinter training on {date}. The badge records that the repositories of {login} were in the state the level asks for when the audit ran. It is not a certification."
+    holder_audit: Audit
+    holder_linkedin: Add to LinkedIn
+    holders_none: Nobody yet. Be the first!
+    holders_columns: [Holder, Level, Date]
+    levels:
+      1: Setup basics
+      2: Tune the setup
+      3: Platform setup
+    durations:
+      1: about 1 h
+      2: about 4 h
+      3: about 8 h 30
+  fr:
+    language_name: Français
+    level: Niveau
+    labs: Labs
+    lab: Lab
+    duration: Durée
+    time: Temps
+    badge: Badge
+    comments: Commentaires
+    minutes: min
+    stale: Cette traduction est plus ancienne que la page anglaise, qui a pu changer depuis.
+    read_english: Lire la page en anglais
+    holder_title: "{badge}"
+    holder_text: "**{login}** a obtenu le badge **{badge}** de la formation MegaLinter le {date}. Le badge atteste que les dépôts de {login} étaient dans l'état demandé par le niveau lors de l'audit. Ce n'est pas une certification."
+    holder_audit: Audit
+    holder_linkedin: Ajouter à LinkedIn
+    holders_none: Personne pour l'instant. Soyez le premier !
+    holders_columns: [Titulaire, Niveau, Date]
+    levels:
+      1: Les bases de la configuration
+      2: Ajuster la configuration
+      3: Une configuration de plateforme
+    durations:
+      1: environ 1 h
+      2: environ 4 h
+      3: environ 8 h 30
+  es:
+    language_name: Español
+    level: Nivel
+    labs: Labs
+    lab: Lab
+    duration: Duración
+    time: Tiempo
+    badge: Insignia
+    comments: Comentarios
+    minutes: min
+    stale: Esta traducción es anterior a la página en inglés, que puede haber cambiado.
+    read_english: Leer la página en inglés
+    holder_title: "{badge}"
+    holder_text: "**{login}** obtuvo la insignia **{badge}** de la formación MegaLinter el {date}. La insignia acredita que los repositorios de {login} estaban en el estado que pide el nivel cuando se ejecutó la auditoría. No es una certificación."
+    holder_audit: Auditoría
+    holder_linkedin: Añadir a LinkedIn
+    holders_none: Nadie todavía. ¡Sea el primero!
+    holders_columns: [Titular, Nivel, Fecha]
+    levels:
+      1: Fundamentos de la configuración
+      2: Ajustar la configuración
+      3: Configuración de plataforma
+    durations:
+      1: aproximadamente 1 h
+      2: aproximadamente 4 h
+      3: aproximadamente 8 h 30

@@ -1,0 +1,133 @@
+---
+id: lab-2-5
+title: "Laboratorio 2.5 - Secretos y dependencias vulnerables"
+description: "Elimine el secreto del hackathon, actualice las versiones vulnerables y justifique las exclusiones que queden, con su agente."
+level: 2
+lab: 5
+lang: es
+depends_on:
+  variables: [REPOSITORY_TRIVY_ARGUMENTS]
+  runner_options: []
+  skills: [megalinter-fix, megalinter-check]
+  linters: [REPOSITORY_BETTERLEAKS, REPOSITORY_SECRETLINT, REPOSITORY_TRIVY, REPOSITORY_OSV_SCANNER, REPOSITORY_GRYPE]
+  reporters: []
+  ci: [gitHubActions]
+  docs: [config-variables-security]
+  hooks: []
+source_rev: 8361403467d6
+---
+
+# Laboratorio 2.5 - Secretos y dependencias vulnerables
+
+La pull request de los compañeros de equipo contiene una clave de API en el código, una contraseña en
+una URL de webhook y paquetes con vulnerabilidades conocidas. Este laboratorio elimina los secretos,
+actualiza los paquetes y fusiona la pull request en verde.
+
+## La situación
+
+Aiko pegó la clave del alojamiento de código en `github_client.py` "solo para la demo". Tomás puso la
+contraseña del webhook en su URL. Y `PyYAML 5.3`, `Jinja2 2.10`, `lodash 4.17.15` y `axios 0.21.1` eran
+las versiones de un viejo tutorial. Cinco escáneres los encontraron: betterleaks, secretlint, trivy,
+osv-scanner y grype.
+
+## Antes de empezar
+
+- El Laboratorio 2.4 está terminado y su clon está en la rama de los compañeros de equipo
+
+## Pasos
+
+### 1. Elimine los secretos
+
+Objetivo: ningún secreto en el código.
+
+#### Qué hacer
+
+1. Envíe:
+
+    ```text title="Pídale a su agente"
+    Elimine los dos secretos que MegaLinter encontró en esta rama: lea PATCHWORK_API_KEY
+    desde una variable de entorno en github_client.py, y pase también a variables de
+    entorno las credenciales del webhook de config/notifications.yml. Documente ambas
+    variables en el README. Haga commit.
+    ```
+
+#### Por qué
+
+Un secreto en un repositorio queda filtrado en cuanto se hace push: eliminarlo del código detiene la
+filtración, no la deshace. En la vida real también **revocaría la clave** y crearía una nueva, porque
+los commits antiguos todavía la contienen. Esta es falsa, creada para el curso, así que no hay nada que
+revocar.
+
+#### Lo que debería ver ahora
+
+`os.environ` en `github_client.py`, ninguna contraseña en `notifications.yml` y dos variables
+documentadas.
+
+### 2. Actualice los paquetes vulnerables
+
+Objetivo: ninguna dependencia con una vulnerabilidad conocida.
+
+#### Qué hacer
+
+1. Envíe:
+
+    ```text title="Pídale a su agente"
+    Actualice las dependencias vulnerables reportadas por trivy, osv-scanner y grype a las
+    primeras versiones que las corrigen, en api/requirements.txt y en web/package.json con
+    su archivo de bloqueo. Compruebe que la API sigue importándose. Haga commit.
+    ```
+
+#### Por qué
+
+Actualizar es la corrección. Una entrada de exclusión es para el caso raro en que no existe una versión
+corregida o el código vulnerable es demostrablemente inalcanzable, y entonces necesita un motivo e,
+idealmente, una fecha de caducidad.
+
+#### Lo que debería ver ahora
+
+`PyYAML`, `Jinja2`, `lodash` y `axios` en versiones recientes, y el archivo de bloqueo actualizado.
+
+### 3. Fusione la pull request de los compañeros de equipo
+
+Objetivo: todo el hackathon en `main`, en verde.
+
+#### Qué hacer
+
+1. Envíe:
+
+    ```text title="Pídale a su agente"
+    Haga push de la rama y vigile la comprobación de MegaLinter de la pull request de los
+    compañeros de equipo con la skill megalinter-check. Si algo sigue en rojo, trátelo como
+    hicimos en los Laboratorios 2.3 y 2.4. Avíseme cuando esté en verde.
+    ```
+
+2. Fusione la pull request en GitHub.
+
+#### Por qué
+
+Este es el momento que Tomás pedía: su código en `main`, sin bajar el listón fijado en el Nivel 1. El
+ruleset del Laboratorio 1.5 habría rechazado cualquier otra cosa.
+
+#### Lo que debería ver ahora
+
+La pull request de Tomás fusionada, con una comprobación **MegaLinter** en verde.
+
+## Si algo sale mal
+
+- **Una vulnerabilidad todavía no tiene versión corregida**: pida a su agente que ignore ese único
+  identificador en el archivo de exclusiones del escáner, con un comentario que dé el motivo y una fecha
+  para volver a revisarlo
+- **La protección de push de GitHub bloquea un push**: encontró un patrón de secreto real. Elimine el
+  secreto del commit antes de hacer push; la clave del curso está diseñada para no activarla nunca
+
+## Verifique su trabajo
+
+```text title="Pídale a su agente"
+Verifique mi trabajo del Laboratorio 2.5 con la CLI del curso:
+npx -y github:oxsecurity/megalinter-training check --lab 2.5
+```
+
+## Para profundizar
+
+- [Variables de seguridad](https://megalinter.io/latest/config-variables-security/)
+- [Eliminar datos sensibles de un repositorio](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository)

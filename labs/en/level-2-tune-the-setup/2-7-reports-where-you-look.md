@@ -1,0 +1,134 @@
+---
+id: lab-2-7
+title: "Lab 2.7 - Reports where you look"
+description: "Send MegaLinter results to the GitHub Security tab with SARIF, and to your pull requests as a comment."
+level: 2
+lab: 7
+lang: en
+depends_on:
+  variables: [SARIF_REPORTER, GITHUB_COMMENT_REPORTER]
+  runner_options: []
+  skills: [megalinter-setup]
+  linters: []
+  reporters: [Sarif, GitHubComment]
+  ci: [gitHubActions]
+  docs: [reporters]
+  hooks: []
+---
+
+# Lab 2.7 - Reports where you look
+
+A report nobody opens changes nothing. MegaLinter already comments your pull requests; this lab also
+sends every finding to the GitHub **Security** tab, where the security team looks every morning.
+
+## The situation
+
+The security team at OX Security reads code scanning alerts in the GitHub Security tab, not CI logs.
+Maya asks that Patchwork's findings show up there, next to the other tools.
+
+## Before you start
+
+- Lab 2.6 is done
+
+## Steps
+
+### 1. Turn the SARIF report on and upload it
+
+Goal: MegaLinter results in the Security tab.
+
+#### Do
+
+1. Send:
+
+    ```text title="Ask your agent"
+    Use the megalinter-setup skill to turn on the SARIF reporter of MegaLinter and upload
+    the report to GitHub code scanning in our workflow, with the permission it needs, on
+    pushes to main and on pull requests. Open a pull request, watch it until it is green,
+    and tell me when to merge.
+    ```
+
+2. Merge it.
+
+#### Why
+
+SARIF is the standard format of static analysis results. With `SARIF_REPORTER: true`, MegaLinter
+gathers every linter's findings in `megalinter-reports/megalinter-report.sarif`;
+`github/codeql-action/upload-sarif` sends it to code scanning. Code scanning is free for public
+repositories, like your fork.
+
+<details markdown="1"><summary>Under the hood: what the agent added</summary>
+
+```yaml title="Config"
+permissions:
+  security-events: write
+# ...
+      - name: Upload MegaLinter scan results to GitHub Security tab
+        if: success() || failure()
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: megalinter-reports/megalinter-report.sarif
+```
+
+</details>
+
+#### You should now see
+
+The workflow sets `SARIF_REPORTER: true` (or `.mega-linter.yml` does) and has an upload step.
+
+### 2. Read the Security tab
+
+Goal: see what reached it.
+
+#### Do
+
+1. In your fork, open **Security**, then **Code scanning**.
+
+#### Why
+
+Your `main` is green, so the list may be empty or show only findings of linters that do not block
+(`DISABLE_ERRORS_LINTERS`). That is the expected state of a clean repository. Each future finding
+appears here with its file, line and rule.
+
+#### You should now see
+
+The code scanning page with **MegaLinter** among the tools, under **Tool**.
+
+### 3. Read the pull request comment settings
+
+Goal: know what the pull request comment shows and when.
+
+#### Do
+
+1. Send:
+
+    ```text title="Ask your agent"
+    Which MegaLinter reporters are active in our setup, and what does each one write?
+    Keep the defaults, just explain.
+    ```
+
+#### Why
+
+Each reporter serves a reader: the console the person reading the job log, the comment the reviewer, the
+files the tools that run after MegaLinter, SARIF the security team. Knowing them tells you where to look.
+
+#### You should now see
+
+At least the console, the GitHub comment (one comment per pull request, updated on each run), the
+file reports in `megalinter-reports/`, and SARIF.
+
+## If it goes wrong
+
+- **"Resource not accessible by integration" on upload**: the job lacks `security-events: write`
+- **"Code scanning is not enabled"**: your fork is private. The course needs it public
+
+## Check your work
+
+```text title="Ask your agent"
+Check my work on Lab 2.7 with the course CLI:
+npx -y github:oxsecurity/megalinter-training check --lab 2.7
+```
+
+## Go deeper
+
+- [Reporters](https://megalinter.io/latest/reporters/)
+- [Uploading a SARIF file to GitHub](https://docs.github.com/en/code-security/code-scanning/integrating-with-code-scanning/uploading-a-sarif-file-to-github)

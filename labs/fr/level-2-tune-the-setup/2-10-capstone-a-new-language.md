@@ -1,0 +1,112 @@
+---
+id: lab-2-10
+title: "Lab 2.10 - Défi final : un coéquipier ajoute un nouveau langage"
+description: "Un coéquipier ajoute un service Go. Préparez MegaLinter pour lui et mergez-le au vert, sans cacher de problème."
+level: 2
+lab: 10
+lang: fr
+depends_on:
+  variables: [NATIVE_LINTERS, DISABLE_LINTERS]
+  runner_options: [--native-setup]
+  skills: [megalinter-check, megalinter-fix, megalinter-setup#native-mode]
+  linters: [GO_GOLANGCI_LINT, GO_REVIVE]
+  reporters: [GitHubComment]
+  ci: [gitHubActions]
+  docs: [config-linters]
+  hooks: [megalinter-native-incremental]
+source_rev: 162af5ce17de
+---
+
+# Lab 2.10 - Défi final : un coéquipier ajoute un nouveau langage
+
+Ravi, de l'équipe plateforme, ajoute à Patchwork un notificateur en Go : le premier code Go du dépôt. Ce
+défi final reprend tout le Niveau 2, en autonomie : lire le rapport, corriger, configurer, décider de ce
+qui tourne en local, et merger au vert.
+
+## La situation
+
+"L'équipe plateforme a besoin que le digest tourne sur notre plus petit conteneur, alors je l'ai écrit
+en Go. C'est le premier code Go de ce dépôt : MegaLinter est-il prêt ?" demande Ravi dans sa pull
+request.
+
+## Avant de commencer
+
+- Les Labs 2.1 à 2.9 sont terminés
+
+## Étapes
+
+### 1. Recevez la pull request de Ravi
+
+Objectif : la pull request Go ouverte dans votre fork.
+
+#### À faire
+
+1. Envoyez :
+
+    ```text title="Demandez à votre agent"
+    Ouvrez la pull request de Ravi pour le Lab 2.10 avec la CLI du cours :
+    npx -y github:oxsecurity/megalinter-training teammate 2.10
+    ```
+
+#### Vous devriez maintenant voir
+
+Une pull request "Add the daily digest notifier (Go)" avec une vérification MegaLinter en cours.
+
+### 2. Mettez-la au vert, à votre façon
+
+Objectif : le service Go mergé avec une vérification au vert, sans problème caché.
+
+#### À faire
+
+1. Travaillez avec votre agent sur la branche de la pull request. Cette fois, c'est vous qui choisissez
+   les prompts. Ce qui doit être vrai à la fin :
+    - chaque résultat Go de golangci-lint et de revive est corrigé, ou justifié avec une raison
+    - les linters Go ne sont pas désactivés
+    - les linters Go assez rapides tournent sur votre machine (`NATIVE_LINTERS`), pour que le hook du
+      Lab 2.8 couvre aussi le Go
+    - la vérification MegaLinter est au vert et la pull request est mergée
+
+#### Pourquoi
+
+Un nouveau langage, c'est là que les configurations pourrissent : la solution de facilité est de
+désactiver ses linters "pour l'instant". Toutes les habitudes de ce niveau s'appliquent : lire le
+rapport, trier les résultats, corriger ce qui est réel, configurer ce qui ne convient pas, garder la
+vérification locale rapide.
+
+#### Vous devriez maintenant voir
+
+La pull request de Ravi mergée, avec une vérification **MegaLinter** au vert, et des linters Go dans
+`NATIVE_LINTERS`.
+
+## Vous avez terminé le Niveau 2
+
+Vous avez réglé ce qui tourne où, exclu ce qui n'est pas à vous, configuré au lieu de désactiver, traité
+les secrets et les dépendances vulnérables, laissé MegaLinter corriger le formatage, envoyé les rapports
+là où l'équipe regarde, et rendu le retour rapide : au commit et en CI.
+
+## En cas de problème
+
+- **golangci-lint échoue avec "no go files" ou une erreur de module** : le notificateur est un module à
+  part, dans `notifier/`. Demandez à votre agent comment MegaLinter trouve les modules Go et si un
+  réglage est nécessaire
+- **Un résultat d'errcheck semble inutile** : décidez si l'erreur peut vraiment être ignorée, puis
+  traitez-la explicitement dans le code, comme le veut Go
+
+## Vérifiez votre travail
+
+```text title="Demandez à votre agent"
+Vérifiez mon travail sur le Niveau 2 avec la CLI du cours :
+npx -y github:oxsecurity/megalinter-training check --level 2
+```
+
+Réclamez ensuite votre badge **MegaLinter Setup Expert** :
+
+```text title="Demandez à votre agent"
+Donnez-moi le lien pour réclamer mon badge du Niveau 2 :
+npx -y github:oxsecurity/megalinter-training claim --level 2
+```
+
+## Pour aller plus loin
+
+- [golangci-lint dans MegaLinter](https://megalinter.io/latest/descriptors/go_golangci_lint/)
+- [revive dans MegaLinter](https://megalinter.io/latest/descriptors/go_revive/)

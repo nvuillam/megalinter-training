@@ -1,0 +1,178 @@
+---
+id: lab-1-3
+title: "Laboratorio 1.3 - Deje que su agente configure MegaLinter"
+description: "Pida a su agente que configure MegaLinter en la CI y en su máquina, con la skill megalinter-setup."
+level: 1
+lab: 3
+lang: es
+depends_on:
+  variables: [MEGALINTER_FLAVOR, MEGALINTER_VERSION, NATIVE_LINTERS, APPLY_FIXES, VALIDATE_ALL_CODEBASE]
+  runner_options: [--install, --native-setup, --native, --prerun]
+  skills: [megalinter-setup, megalinter-setup#native-mode]
+  linters: []
+  reporters: []
+  ci: [gitHubActions]
+  docs: [install-github, install-native, install-assisted, flavors]
+  hooks: []
+source_rev: 362eb548ade7
+---
+
+# Laboratorio 1.3 - Deje que su agente configure MegaLinter
+
+Este es el corazón del curso. Un solo prompt, y su agente instala MegaLinter en GitHub Actions, elige
+los linters que pueden ejecutarse en su máquina y los ejecuta por primera vez. Su trabajo es tomar las
+decisiones y verificar el resultado.
+
+## La situación
+
+Las instrucciones de Maya fueron breves a propósito: quiere ver cómo trabaja usted con su agente. Usted
+decide tres cosas: dónde se ejecuta MegaLinter, qué versión y qué puede hacer commit el agente.
+
+## Antes de empezar
+
+- El Laboratorio 1.2 está terminado: la rama `main` de su clon contiene Patchwork
+- Su agente está abierto en ese clon
+
+## Pasos
+
+### 1. Pida la configuración
+
+Objetivo: MegaLinter en la CI y en su máquina, con una sola petición.
+
+#### Qué hacer
+
+1. Envíe esto a su agente:
+
+    ```text title="Pídale a su agente"
+    Use la skill megalinter-setup para configurar MegaLinter en este repositorio, tanto en la CI
+    (GitHub Actions) como de forma nativa en mi máquina. Use la versión beta de MegaLinter,
+    porque estoy aprendiendo v11. Trabaje en una nueva rama llamada setup-megalinter, y no
+    haga push de nada todavía.
+    ```
+
+2. La skill analiza el repositorio y luego ejecuta el instalador. Puede hacerle preguntas:
+    - **Dónde se ejecuta MegaLinter**: CI y nativo
+    - **Flavor**: acepte lo que propone. Para un repositorio que mezcla tantos lenguajes suele ser
+      `all` o `cupcake`
+    - **Qué linters se ejecutan de forma nativa**: vaya al paso 2 antes de responder
+
+#### Por qué
+
+La skill no improvisa un workflow: ejecuta `mega-linter-runner --install`, el instalador oficial, con
+opciones elegidas según lo que encontró en el repositorio. Eso le da un workflow de CI y un
+`.mega-linter.yml` que siguen las plantillas de MegaLinter, lo que cuenta cada vez que actualice.
+
+<details markdown="1"><summary>Bajo el capó: lo que ejecutó el agente</summary>
+
+```text title="Lo que ejecutó el agente"
+npx mega-linter-runner@beta --install --no-prompt --flavor all --setup-ci gitHubActions \
+  --setup-default-branch main --release beta --fix
+npx mega-linter-runner@beta --native --prerun
+```
+
+`--install` escribe `.github/workflows/mega-linter.yml` y `.mega-linter.yml`. `--prerun` analiza el
+repositorio sin ejecutar ningún linter y propone los linters adecuados para su máquina.
+
+</details>
+
+#### Lo que debería ver ahora
+
+Archivos nuevos en su clon: `.github/workflows/mega-linter.yml`, `.mega-linter.yml` y, normalmente,
+`.cspell.json` y `.jscpd.json`.
+
+### 2. Decida qué se ejecuta en su máquina
+
+Objetivo: una lista corta de linters rápidos en `NATIVE_LINTERS`.
+
+#### Qué hacer
+
+1. El agente muestra los linters propuestos para su máquina y los que se dejan a la CI, cada uno con un
+   motivo. Lea ambas listas.
+2. Acepte la propuesta. Si quiere entender un motivo, pregunte:
+
+    ```text title="Pídale a su agente"
+    ¿Por qué SPELL_LYCHEE se deja a la CI y no se ejecuta en mi máquina?
+    ```
+
+#### Por qué
+
+El modo nativo ejecuta los linters en su máquina sin Docker, en segundos. No sustituye a la CI: la CI
+sigue ejecutando todos los linters, `NATIVE_LINTERS` solo indica cuáles se ejecutan en local. Los linters
+lentos y los escáneres que leen todo el repositorio se quedan en la CI, donde nadie los espera. Ajustará
+esta lista en el Laboratorio 2.2.
+
+#### Lo que debería ver ahora
+
+`.mega-linter.yml` contiene una lista `NATIVE_LINTERS`, y el agente informa de una primera ejecución
+nativa, con errores: es lo esperado, el Laboratorio 1.4 se ocupa de ellos.
+
+### 3. Lea lo que se escribió
+
+Objetivo: conocer su configuración, línea por línea.
+
+#### Qué hacer
+
+1. Pregunte:
+
+    ```text title="Pídale a su agente"
+    Explíqueme .mega-linter.yml y el workflow de GitHub Actions que creó:
+    qué hace cada ajuste, y qué versión y flavor de MegaLinter usará la CI.
+    ```
+
+#### Por qué
+
+Usted será responsable de esta configuración. Las dos líneas más importantes son la versión (`beta` en
+el workflow y en `MEGALINTER_VERSION`) y el flavor, que decide qué linters existen en la imagen de la CI.
+
+#### Lo que debería ver ahora
+
+El workflow usa `oxsecurity/megalinter@beta` (o un flavor como
+`oxsecurity/megalinter/flavors/cupcake@beta`), y `.mega-linter.yml` define `MEGALINTER_VERSION: beta`.
+
+### 4. Abra la pull request
+
+Objetivo: la configuración en GitHub, con MegaLinter ejecutándose sobre ella.
+
+#### Qué hacer
+
+1. Envíe:
+
+    ```text title="Pídale a su agente"
+    Haga commit de la configuración en la rama setup-megalinter, haga push y abra una pull request
+    hacia main. Después avíseme cuando la comprobación de MegaLinter haya terminado, sin corregir nada.
+    ```
+
+#### Por qué
+
+La pull request es donde el equipo ve MegaLinter por primera vez. No la fusione todavía: estará en rojo,
+y el Laboratorio 1.4 la pone en verde.
+
+#### Lo que debería ver ahora
+
+Una pull request en su fork, con una comprobación **MegaLinter** que termina en fallo, y un comentario de
+MegaLinter que enumera los linters que encontraron errores.
+
+## Si algo sale mal
+
+- **El agente instala la última versión publicada en lugar de la beta**: dígale "use MEGALINTER_VERSION
+  beta y `oxsecurity/megalinter@beta`, el curso enseña v11"
+- **La configuración nativa falla por falta de un runtime**: pida a su agente que ejecute el doctor de
+  MegaLinter (`--doctor`) y que siga lo que indica, o que deje ese linter a la CI
+- **La comprobación de MegaLinter no arranca**: Actions está desactivado en su fork. Vea el paso 2 del
+  Laboratorio 1.2
+
+## Verifique su trabajo
+
+La verificación lee su rama `main`: fusione primero en el Laboratorio 1.4, o ejecútela ahora para ver
+lo que falta.
+
+```text title="Pídale a su agente"
+Verifique mi trabajo del Laboratorio 1.3 con la CLI del curso:
+npx -y github:oxsecurity/megalinter-training check --lab 1.3
+```
+
+## Para profundizar
+
+- [Instalar en GitHub Actions](https://megalinter.io/latest/install-github/)
+- [Modo nativo](https://megalinter.io/latest/install-native/) y [qué linters ejecutar de forma nativa](https://megalinter.io/latest/install-native/#which-linters-to-run-natively)
+- [Flavors](https://megalinter.io/latest/flavors/): imágenes más pequeñas para menos lenguajes

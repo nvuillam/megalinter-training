@@ -1,0 +1,153 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { test } from "node:test";
+import { parseClaim } from "../badges/parse-claim.mjs";
+import { updateRecord } from "../badges/award.mjs";
+import { buildManifest } from "../build/universe.mjs";
+import { assertSeeds } from "../build/seeds.mjs";
+import { learnByDoing, showcase } from "../build/doc-links.mjs";
+import { linkedinUrl } from "../build/site.mjs";
+import { compare } from "../i18n/check-structure.mjs";
+import { asList, isExcluded, isV11OrLater, megalinterActionRef, unjustifiedDisables, unjustifiedSuppressions } from "../lib/megalinter-config.mjs";
+import { ROOT, allLabs, readUniverse } from "../lib/util.mjs";
+import { breakConfig } from "../training/teammate.mjs";
+import { claimUrl } from "../training/claim.mjs";
+import { checkLab } from "../verify/check-lab-template.mjs";
+import { labsOfLevel, rules } from "../verify/rules.mjs";
+
+const universe = readUniverse();
+const body = (fields) =>
+  Object.entries(fields)
+    .map(([label, value]) => `### ${label}\n\n${value}\n`)
+    .join("\n");
+
+test("the manifest builds without error and indexes every lab", () => {
+  const { manifest, errors } = buildManifest(universe);
+  assert.deepEqual(errors, []);
+  assert.equal(manifest.labs.length, 28);
+  assert.ok(manifest.reverseIndex.variables.NATIVE_LINTERS.includes("lab-1-3"));
+  assert.ok(manifest.seeds.every((seed) => seed.labs.length === 1));
+});
+
+test("every lab has an audit rule", () => {
+  for (const level of universe.levels) {
+    for (const number of labsOfLevel(universe, level.level)) {
+      assert.equal(typeof rules[number], "function", `rule ${number}`);
+    }
+  }
+});
+
+test("a claim is refused for another person's fork, the course itself and a bad LinkedIn URL", () => {
+  const base = { Level: "Level 1 - MegaLinter Setup Basics", "Your fork": "https://github.com/ada/megalinter-training" };
+  assert.equal(parseClaim({ body: body(base), author: "ada", courseRepo: universe.course.repo }).ok, true);
+  assert.equal(parseClaim({ body: body(base), author: "eve", courseRepo: universe.course.repo }).ok, false);
+  const course = { ...base, "Your fork": "https://github.com/oxsecurity/megalinter-training" };
+  assert.equal(parseClaim({ body: body(course), author: "oxsecurity", courseRepo: universe.course.repo }).ok, false);
+  const linkedin = { ...base, "LinkedIn profile URL (optional)": "https://evil.example/in/ada" };
+  assert.equal(parseClaim({ body: body(linkedin), author: "ada", courseRepo: universe.course.repo }).ok, false);
+  const good = { ...base, "LinkedIn profile URL (optional)": "https://www.linkedin.com/in/ada-l" };
+  assert.equal(parseClaim({ body: body(good), author: "ada", courseRepo: universe.course.repo }).claim.linkedin, "https://www.linkedin.com/in/ada-l");
+  const level3 = { ...base, Level: "Level 3 - MegaLinter Platform Engineer" };
+  assert.equal(parseClaim({ body: body(level3), author: "ada", courseRepo: universe.course.repo }).ok, false);
+  assert.equal(
+    parseClaim({ body: body({ ...base, "GitLab project URL (Level 3)": "_No response_" }), author: "ada", courseRepo: universe.course.repo }).claim.gitlab,
+    null,
+  );
+});
+
+test("a level 2 record holds levels 1 and 2 and keeps an earlier award", () => {
+  const claim = { login: "ada", level: 2, linkedin: null, gitlab: null };
+  const report = {
+    results: [
+      { lab: "1.1", ok: true },
+      { lab: "2.1", ok: true },
+    ],
+  };
+  const previous = { login: "ada", levels: { 1: { date: "2026-01-01" } } };
+  const record = updateRecord(previous, { claim, report, issueUrl: "u", date: "2026-12-05", universe });
+  assert.equal(record.levels[1].date, "2026-01-01");
+  assert.equal(record.levels[2].badge, "MegaLinter Setup Expert");
+  assert.equal(record.issuer, "OX Security");
+});
+
+test("the LinkedIn link names the badge and OX Security", () => {
+  const url = new URL(linkedinUrl(universe, { login: "ada" }, 1, { date: "2026-12-05" }));
+  assert.equal(url.searchParams.get("name"), "MegaLinter Setup Basics");
+  assert.equal(url.searchParams.get("organizationName"), "OX Security");
+  assert.equal(url.searchParams.get("issueMonth"), "12");
+});
+
+test("a disable needs a reason of two words or more", () => {
+  assert.ok(unjustifiedDisables("DISABLE_LINTERS:\n  - PYTHON_BANDIT\n").length > 0);
+  assert.equal(unjustifiedDisables("# bandit duplicates ruff S rules\nDISABLE_LINTERS:\n  - PYTHON_BANDIT\n").length, 0);
+  assert.equal(unjustifiedDisables("DISABLE_LINTERS: [PYTHON_BANDIT] # covered by ruff\n").length, 0);
+});
+
+test("an inline suppression needs a reason", () => {
+  assert.equal(unjustifiedSuppressions("a.py", "x = random.choice(r)  # nosec B311\n").length, 1);
+  assert.equal(unjustifiedSuppressions("a.py", "x = random.choice(r)  # nosec B311 picks a backup reviewer, not security\n").length, 0);
+  assert.equal(unjustifiedSuppressions("a.ts", "// the fixture keeps any on purpose\n// eslint-disable-next-line\nconst a: any = 1;\n").length, 0);
+});
+
+test("exclusions follow MegaLinter: directory names at any level, Python regexes", () => {
+  assert.equal(isExcluded({ ADDITIONAL_EXCLUDED_DIRECTORIES: ["dist"] }, "web/dist/patchwork.min.js"), true);
+  assert.equal(isExcluded({ ADDITIONAL_EXCLUDED_DIRECTORIES: ["dist"] }, "web/src/main.ts"), false);
+  assert.equal(isExcluded({ FILTER_REGEX_EXCLUDE: "(web/dist/|web/vendor/)" }, "web/vendor/sparkline.js"), true);
+  assert.equal(isExcluded({ FILTER_REGEX_EXCLUDE: "(?i)WEB/DIST/" }, "web/dist/a.js"), true);
+  assert.deepEqual(asList("A,B"), ["A", "B"]);
+});
+
+test("the MegaLinter version of a workflow", () => {
+  assert.equal(megalinterActionRef("      - uses: oxsecurity/megalinter@beta\n"), "beta");
+  assert.equal(isV11OrLater("beta"), true);
+  assert.equal(isV11OrLater("v11.0.1"), true);
+  assert.equal(isV11OrLater("v9"), false);
+});
+
+test("Kwame's change breaks EXTENDS and points to a missing ruff configuration", () => {
+  const broken = breakConfig("EXTENDS:\n  - https://example.com/a.yml\nAPPLY_FIXES: all\n", "ada");
+  assert.match(broken, /^EXTENDS: https:\/\/raw\.githubusercontent\.com\/ada\/megalinter-training-config\/main\/mega-linter-fast\.yml$/m);
+  assert.doesNotMatch(broken, /example\.com/);
+  assert.match(broken, /PYTHON_RUFF_CONFIG_FILE: \.ruff-ci\.toml/);
+});
+
+test("the claim link opens the form with the fork prefilled", () => {
+  const url = new URL(claimUrl(universe, { login: "ada", level: 2 }));
+  assert.equal(url.searchParams.get("template"), "claim-level.yml");
+  assert.equal(url.searchParams.get("fork"), "https://github.com/ada/megalinter-training");
+});
+
+test("the lab template check finds a missing part", () => {
+  const lab = allLabs(universe)[3];
+  const text = fs.readFileSync(path.join(ROOT, "labs", "en", lab.file), "utf8");
+  assert.deepEqual(checkLab(lab, text, universe.course.cli), []);
+  assert.ok(checkLab(lab, text.replace("#### You should now see", "#### Result"), universe.course.cli).length > 0);
+  assert.ok(
+    checkLab(lab, text.replace(/```text title="Ask your agent"\n(\s*)/, '```text title="Run"\n$1npx mega-linter-runner\n$1'), universe.course.cli).length > 0,
+  );
+});
+
+test("the structure check sees a missing heading in a translation", () => {
+  const source = "---\nid: x\n---\n# T\n\n## A\n\n- one\n";
+  assert.deepEqual(compare(source, "---\nid: x\n---\n# T\n\n## B\n\n- un\n"), []);
+  assert.ok(compare(source, "---\nid: x\n---\n# T\n\n- un\n").length > 0);
+});
+
+test("a seed fires only on its file and rule", () => {
+  const report = {
+    linters: [
+      { name: "PYTHON_RUFF", is_active: true, findings: [{ rule: "F401", file: "api/patchwork/app.py", line: 2 }] },
+      { name: "PYTHON_FLAKE8", is_active: true, findings: [{ rule: "E501", file: "api/patchwork/app.py", line: 9 }] },
+    ],
+  };
+  const results = assertSeeds(universe, "patchwork-1", report);
+  assert.equal(results.find((r) => r.seed.id === "p1-ruff-unused-import").ok, true);
+  assert.equal(results.find((r) => r.seed.id === "p1-flake8-unused-import").ok, false);
+});
+
+test("the documentation blocks list the levels and the labs of a page", () => {
+  assert.match(showcase(universe), /\| \*\*3\. Platform setup\*\* \| +13 \|/);
+  assert.match(learnByDoing(universe, "install-native"), /Lab 1\.3/);
+  assert.equal(learnByDoing(universe, "no-such-page"), null);
+});

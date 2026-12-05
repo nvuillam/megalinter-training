@@ -1,0 +1,46 @@
+name: Claim a badge
+description: Ask the audit to check your repositories and award the badge of a level
+title: "Badge claim"
+labels: [badge-claim]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A workflow audits your **public** repositories and answers in this issue within a few minutes.
+        Open this issue from your own GitHub account: the badge goes to the owner of the fork.
+  - type: dropdown
+    id: level
+    attributes:
+      label: Level
+      description: Pick the level you claim. A level claim also checks the levels before it.
+      options:
+        - Level 1 - MegaLinter Setup Basics
+        - Level 2 - MegaLinter Setup Expert
+        - Level 3 - MegaLinter Platform Engineer
+    validations:
+      required: true
+  - type: input
+    id: fork
+    attributes:
+      label: Your fork
+      placeholder: https://github.com/<you>/megalinter-training
+    validations:
+      required: true
+  - type: input
+    id: linkedin
+    attributes:
+      label: LinkedIn profile URL (optional)
+      description: Adds an "Add to LinkedIn" link to your badge page.
+      placeholder: https://www.linkedin.com/in/<you>
+  - type: input
+    id: gitlab
+    attributes:
+      label: GitLab project URL (Level 3)
+      placeholder: https://gitlab.com/<you>/megalinter-training-cli
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: About the badge
+      options:
+        - label: I understand that a badge records the state of my repositories, and is not a certification
+          required: true

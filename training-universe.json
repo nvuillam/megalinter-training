@@ -1,0 +1,1118 @@
+{
+  "course": {
+    "title": "Set MegaLinter up with your coding agent",
+    "repo": "oxsecurity/megalinter-training",
+    "site": "https://oxsecurity.github.io/megalinter-training/",
+    "megalinterVersion": "v11",
+    "megalinterRef": "beta",
+    "runnerRef": "beta",
+    "hookRev": "main",
+    "cli": "npx -y github:oxsecurity/megalinter-training",
+    "locales": [
+      "en",
+      "fr",
+      "es"
+    ],
+    "defaultLocale": "en",
+    "issuer": "OX Security",
+    "megalinterRepo": "oxsecurity/megalinter",
+    "docs": "https://megalinter.io/latest/"
+  },
+  "story": {
+    "company": "OX Security",
+    "companyFacts": [
+      "OX Security builds an application security platform and publishes MegaLinter as open source",
+      "Its mission is a world where software secures itself",
+      "Its team works across several countries"
+    ],
+    "project": "Patchwork",
+    "pitch": "A prototype built at a fictional 48-hour internal hackathon: it gathers the open pull requests of every repository in one place and suggests who should review each of them.",
+    "notice": "The company is real. The hackathon, the team, Patchwork and its code are fictional, and some problems in the code are deliberate.",
+    "characters": [
+      {
+        "id": "maya",
+        "name": "Maya",
+        "role": "Lead of the hackathon team, your manager"
+      },
+      {
+        "id": "tomas",
+        "name": "Tomás",
+        "role": "Wrote the web page and the notifications"
+      },
+      {
+        "id": "aiko",
+        "name": "Aiko",
+        "role": "Wrote the code host client and the infrastructure"
+      },
+      {
+        "id": "kwame",
+        "name": "Kwame",
+        "role": "Keeps the command-line client on GitLab, in another office"
+      },
+      {
+        "id": "ravi",
+        "name": "Ravi",
+        "role": "Platform team, owner of the legacy reviewer-stats service"
+      }
+    ]
+  },
+  "agents": [
+    {
+      "id": "claude",
+      "name": "Claude Code",
+      "reference": true,
+      "headless": "claude -p",
+      "subAgents": true,
+      "plugin": "/plugin marketplace add oxsecurity/megalinter, then /plugin install megalinter@megalinter"
+    },
+    {
+      "id": "codex",
+      "name": "Codex",
+      "headless": "codex exec",
+      "subAgents": false,
+      "plugin": "codex plugin marketplace add oxsecurity/megalinter, then install MegaLinter from /plugins"
+    },
+    {
+      "id": "copilot",
+      "name": "GitHub Copilot",
+      "headless": "copilot -p",
+      "subAgents": false,
+      "plugin": "copilot plugin marketplace add oxsecurity/megalinter, then copilot plugin install megalinter@megalinter"
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini CLI",
+      "headless": "gemini -p",
+      "subAgents": false,
+      "plugin": "gemini extensions install https://github.com/oxsecurity/megalinter"
+    },
+    {
+      "id": "cursor",
+      "name": "Cursor",
+      "headless": null,
+      "subAgents": true,
+      "plugin": "Customize, Plugins, add https://github.com/oxsecurity/megalinter, install MegaLinter"
+    }
+  ],
+  "repos": [
+    {
+      "id": "patchwork",
+      "name": "megalinter-training",
+      "host": "github",
+      "kind": "fork",
+      "level": 1,
+      "description": "Your fork of the course: its main branch holds Patchwork"
+    },
+    {
+      "id": "config",
+      "name": "megalinter-training-config",
+      "host": "github",
+      "kind": "new",
+      "level": 3,
+      "description": "The MegaLinter configuration and plugin shared by every Patchwork repository"
+    },
+    {
+      "id": "flavor",
+      "name": "megalinter-custom-flavor-patchwork",
+      "host": "github",
+      "kind": "new",
+      "level": 3,
+      "description": "Your custom MegaLinter flavor, published on ghcr.io"
+    },
+    {
+      "id": "legacy",
+      "name": "megalinter-training-legacy",
+      "host": "github",
+      "kind": "scaffold",
+      "level": 3,
+      "description": "reviewer-stats, the legacy service to bring in"
+    },
+    {
+      "id": "cli",
+      "name": "megalinter-training-cli",
+      "host": "gitlab",
+      "kind": "scaffold",
+      "level": 3,
+      "description": "patchwork-cli, the command-line client kept on GitLab"
+    }
+  ],
+  "startStates": [
+    {
+      "id": "patchwork-1",
+      "repo": "patchwork",
+      "layers": [
+        "patchwork/level-1"
+      ],
+      "branch": "practice/start-level-1"
+    },
+    {
+      "id": "patchwork-2",
+      "repo": "patchwork",
+      "layers": [
+        "patchwork/level-1",
+        "patchwork/level-2"
+      ]
+    },
+    {
+      "id": "patchwork-2c",
+      "repo": "patchwork",
+      "layers": [
+        "patchwork/level-1",
+        "patchwork/level-2",
+        "patchwork/level-2-capstone"
+      ]
+    },
+    {
+      "id": "cli-3",
+      "repo": "cli",
+      "layers": [
+        "cli/level-3"
+      ]
+    },
+    {
+      "id": "legacy-3",
+      "repo": "legacy",
+      "layers": [
+        "legacy/level-3"
+      ]
+    }
+  ],
+  "teammates": {
+    "2.1": {
+      "character": "tomas",
+      "layer": "patchwork/level-2",
+      "branch": "hackathon/the-rest-of-patchwork",
+      "title": "The rest of the hackathon: client, cache, infra, notifications",
+      "body": "Hi! Here is everything Aiko and I built during the hackathon and did not merge before the demo: the code host client, the cache, the infrastructure, the notifications, the built page and a release-notes workflow. It works on my laptop. Can your MegaLinter setup take it from here? Tomás"
+    },
+    "2.10": {
+      "character": "ravi",
+      "layer": "patchwork/level-2-capstone",
+      "branch": "feature/notifier",
+      "title": "Add the daily digest notifier (Go)",
+      "body": "The platform team needs the digest to run on our smallest container, so I wrote it in Go. First Go code in this repository: is MegaLinter ready for it? Ravi"
+    },
+    "3.10": {
+      "character": "kwame",
+      "transform": "break-config",
+      "branch": "ci/faster-megalinter",
+      "title": "Make MegaLinter faster on the CI",
+      "body": "I tuned our MegaLinter setup to make the CI faster, copying what we do on the CLI. Should be safe. Kwame"
+    }
+  },
+  "levels": [
+    {
+      "level": 1,
+      "slug": "level-1-setup-basics",
+      "title": "Setup basics",
+      "badge": "MegaLinter Setup Basics",
+      "duration": "about 1 h",
+      "minMinutes": 30,
+      "labs": [
+        {
+          "lab": 1,
+          "slug": "1-1-install-your-tools",
+          "title": "Install your agent and the MegaLinter plugin",
+          "description": "Install a coding agent, Node.js, uv, Git and the GitHub CLI, then add the MegaLinter plugin to your agent.",
+          "time": 15
+        },
+        {
+          "lab": 2,
+          "slug": "1-2-fork-and-meet-patchwork",
+          "title": "Fork the training and meet Patchwork",
+          "description": "Fork the course, let your agent turn the fork into the Patchwork repository, and see what the hackathon left behind.",
+          "time": 10
+        },
+        {
+          "lab": 3,
+          "slug": "1-3-let-the-agent-set-megalinter-up",
+          "title": "Let your agent set MegaLinter up",
+          "description": "Ask your agent to set MegaLinter up in CI and on your machine, with the megalinter-setup skill.",
+          "time": 15
+        },
+        {
+          "lab": 4,
+          "slug": "1-4-reach-a-green-baseline",
+          "title": "Read the report and reach a green baseline",
+          "description": "Read the first MegaLinter report with your agent, fix what is real, justify what is not, and merge a green pull request.",
+          "time": 15
+        },
+        {
+          "lab": 5,
+          "slug": "1-5-capstone-protect-main",
+          "title": "Capstone: protect main and ship a feature green",
+          "description": "Require the MegaLinter check on main, then ship a small feature through a green pull request.",
+          "time": 10
+        }
+      ],
+      "learn": "Install the MegaLinter plugin in your agent, let it set MegaLinter up in CI and natively, and reach a green baseline"
+    },
+    {
+      "level": 2,
+      "slug": "level-2-tune-the-setup",
+      "title": "Tune the setup",
+      "badge": "MegaLinter Setup Expert",
+      "duration": "about 4 h",
+      "minMinutes": 90,
+      "labs": [
+        {
+          "lab": 1,
+          "slug": "2-1-the-rest-of-the-hackathon-lands",
+          "title": "The rest of the hackathon lands",
+          "description": "A teammate opens a large pull request. Read what MegaLinter says about it, and plan the work with your agent.",
+          "time": 15
+        },
+        {
+          "lab": 2,
+          "slug": "2-2-choose-what-runs-on-your-machine",
+          "title": "Choose what runs on your machine",
+          "description": "Keep the fast linters on your machine and leave the slow scanners to CI, with NATIVE_LINTERS.",
+          "time": 20
+        },
+        {
+          "lab": 3,
+          "slug": "2-3-exclude-what-is-not-yours",
+          "title": "Exclude what is not yours",
+          "description": "Exclude the built bundle and the vendored library from MegaLinter, without hiding your own code.",
+          "time": 20
+        },
+        {
+          "lab": 4,
+          "slug": "2-4-configure-instead-of-disabling",
+          "title": "Configure linters instead of disabling them",
+          "description": "Fix the real problems, configure the rules that do not fit, and give a reason for every disable that remains.",
+          "time": 30
+        },
+        {
+          "lab": 5,
+          "slug": "2-5-secrets-and-vulnerable-dependencies",
+          "title": "Secrets and vulnerable dependencies",
+          "description": "Remove the hackathon secret, bump the vulnerable pins and justify the ignores that remain, with your agent.",
+          "time": 30
+        },
+        {
+          "lab": 6,
+          "slug": "2-6-let-megalinter-fix-for-you",
+          "title": "Let MegaLinter fix for you",
+          "description": "Turn on APPLY_FIXES so MegaLinter commits the formatting fixes to your pull requests.",
+          "time": 25
+        },
+        {
+          "lab": 7,
+          "slug": "2-7-reports-where-you-look",
+          "title": "Reports where you look",
+          "description": "Send MegaLinter results to the GitHub Security tab with SARIF, and to your pull requests as a comment.",
+          "time": 20
+        },
+        {
+          "lab": 8,
+          "slug": "2-8-pre-commit-hooks-with-native-mode",
+          "title": "Pre-commit hooks with native mode",
+          "description": "Run MegaLinter natively on every commit with the pre-commit hooks, without Docker.",
+          "time": 25
+        },
+        {
+          "lab": 9,
+          "slug": "2-9-faster-ci",
+          "title": "Faster CI",
+          "description": "Lint only the changed files on pull requests, the whole repository on main, and cancel outdated runs.",
+          "time": 20
+        },
+        {
+          "lab": 10,
+          "slug": "2-10-capstone-a-new-language",
+          "title": "Capstone: a teammate adds a new language",
+          "description": "A teammate adds a Go service. Make MegaLinter ready for it and merge it green, without hiding a problem.",
+          "time": 35
+        }
+      ],
+      "learn": "Choose native linters, exclude what is not yours, configure instead of disabling, handle secrets, auto-fix, reports, hooks"
+    },
+    {
+      "level": 3,
+      "slug": "level-3-platform-setup",
+      "title": "Platform setup",
+      "badge": "MegaLinter Platform Engineer",
+      "duration": "about 8 h 30",
+      "minMinutes": 240,
+      "labs": [
+        {
+          "lab": 1,
+          "slug": "3-1-one-configuration-for-every-repository",
+          "title": "One configuration for every repository",
+          "description": "Move the shared settings to a configuration repository and extend it with EXTENDS.",
+          "time": 40
+        },
+        {
+          "lab": 2,
+          "slug": "3-2-set-megalinter-up-on-gitlab",
+          "title": "The CLI team is on GitLab: set MegaLinter up there",
+          "description": "Bring the Patchwork command-line client to GitLab.com and let your agent set MegaLinter up in GitLab CI.",
+          "time": 45
+        },
+        {
+          "lab": 3,
+          "slug": "3-3-a-green-merge-request-on-gitlab",
+          "title": "A green merge request on GitLab",
+          "description": "Fix the CLI findings through a merge request, with MegaLinter results in the merge request.",
+          "time": 30
+        },
+        {
+          "lab": 4,
+          "slug": "3-4-your-own-rule-as-a-plugin",
+          "title": "Your own rule as a MegaLinter plugin",
+          "description": "Write a MegaLinter plugin that catches the hackathon shortcuts, share it, then fix what it finds.",
+          "time": 50
+        },
+        {
+          "lab": 5,
+          "slug": "3-5-pre-and-post-commands",
+          "title": "Pre and post commands",
+          "description": "Prepare the workspace before the linters run and act after they ran, with PRE_COMMANDS and POST_COMMANDS.",
+          "time": 25
+        },
+        {
+          "lab": 6,
+          "slug": "3-6-a-custom-flavor-on-ghcr",
+          "title": "A custom flavor on ghcr.io",
+          "description": "Build your own MegaLinter image with only the linters Patchwork needs, and use it in CI.",
+          "time": 50
+        },
+        {
+          "lab": 7,
+          "slug": "3-7-observability-with-grafana-cloud",
+          "title": "Observability with Grafana Cloud",
+          "description": "Send every MegaLinter run to Grafana Cloud and open the dashboards.",
+          "time": 45
+        },
+        {
+          "lab": 8,
+          "slug": "3-8-ai-fix-suggestions",
+          "title": "AI fix suggestions in pull request comments",
+          "description": "Turn on the LLM advisor with a free Google AI Studio key and read its suggestions in a pull request.",
+          "time": 35
+        },
+        {
+          "lab": 9,
+          "slug": "3-9-roll-out-on-a-legacy-codebase",
+          "title": "Roll out on a legacy codebase without blocking the team",
+          "description": "Bring MegaLinter to an old service: new errors block, old ones shrink pull request after pull request.",
+          "time": 45
+        },
+        {
+          "lab": 10,
+          "slug": "3-10-troubleshoot-a-broken-setup",
+          "title": "Troubleshoot a broken setup",
+          "description": "A teammate's pull request breaks the MegaLinter setup. Find out why with your agent and repair it.",
+          "time": 30
+        },
+        {
+          "lab": 11,
+          "slug": "3-11-every-agent-uses-megalinter",
+          "title": "Every agent on the team uses MegaLinter",
+          "description": "Commit the MegaLinter skills and the agent instructions, so every teammate's agent checks its own work.",
+          "time": 30
+        },
+        {
+          "lab": 12,
+          "slug": "3-12-keep-megalinter-up-to-date",
+          "title": "Keep MegaLinter up to date",
+          "description": "Let Dependabot or Renovate propose MegaLinter updates, and upgrade with your agent.",
+          "time": 25
+        },
+        {
+          "lab": 13,
+          "slug": "3-13-capstone-the-legacy-service-on-the-platform",
+          "title": "Capstone: the legacy service on the full platform setup",
+          "description": "Put reviewer-stats on the shared configuration, the custom flavor and the hooks, with no error left.",
+          "time": 60
+        }
+      ],
+      "learn": "Share one configuration, add GitLab, write a plugin, build a custom flavor, observability, roll out on a legacy codebase"
+    }
+  ],
+  "seededIssues": [
+    {
+      "id": "p1-ruff-unused-import",
+      "state": "patchwork-1",
+      "linter": "PYTHON_RUFF",
+      "file": "api/patchwork/app.py",
+      "rule": "F401",
+      "kind": "fix",
+      "lab": "1.4",
+      "marker": "import os"
+    },
+    {
+      "id": "p1-ruff-none-comparison",
+      "state": "patchwork-1",
+      "linter": "PYTHON_RUFF",
+      "file": "api/patchwork/app.py",
+      "rule": "E711",
+      "kind": "fix",
+      "lab": "1.4",
+      "marker": "author == None"
+    },
+    {
+      "id": "p1-flake8-unused-import",
+      "state": "patchwork-1",
+      "linter": "PYTHON_FLAKE8",
+      "file": "api/patchwork/app.py",
+      "rule": "F401",
+      "kind": "fix",
+      "lab": "1.4",
+      "marker": "import os"
+    },
+    {
+      "id": "p1-pylint-unused-import",
+      "state": "patchwork-1",
+      "linter": "PYTHON_PYLINT",
+      "file": "api/patchwork/app.py",
+      "rule": "W0611|unused-import",
+      "kind": "fix",
+      "lab": "1.4",
+      "marker": "import os"
+    },
+    {
+      "id": "p1-black-format",
+      "state": "patchwork-1",
+      "linter": "PYTHON_BLACK",
+      "file": "api/patchwork/db.py",
+      "kind": "fix",
+      "lab": "1.4"
+    },
+    {
+      "id": "p1-bandit-sql-injection",
+      "state": "patchwork-1",
+      "linter": "PYTHON_BANDIT",
+      "file": "api/patchwork/db.py",
+      "rule": "B608",
+      "kind": "fix",
+      "lab": "1.4",
+      "marker": "= '%s'"
+    },
+    {
+      "id": "p1-bandit-assert-in-tests",
+      "state": "patchwork-1",
+      "linter": "PYTHON_BANDIT",
+      "file": "api/tests/test_scoring.py",
+      "rule": "B101",
+      "kind": "justify",
+      "lab": "1.4",
+      "keep": "assert "
+    },
+    {
+      "id": "p1-mypy-operator",
+      "state": "patchwork-1",
+      "linter": "PYTHON_MYPY",
+      "file": "api/patchwork/scoring.py",
+      "rule": "operator|Unsupported operand",
+      "kind": "fix",
+      "lab": "1.4",
+      "marker": "+ \"1\""
+    },
+    {
+      "id": "p1-ts-explicit-any",
+      "state": "patchwork-1",
+      "linter": "TYPESCRIPT_ES",
+      "file": "web/src/main.ts",
+      "rule": "no-explicit-any",
+      "kind": "fix",
+      "lab": "1.4",
+      "marker": "repo: any"
+    },
+    {
+      "id": "p1-ts-unused-variable",
+      "state": "patchwork-1",
+      "linter": "TYPESCRIPT_ES",
+      "file": "web/src/main.ts",
+      "rule": "no-unused-vars",
+      "kind": "fix",
+      "lab": "1.4",
+      "marker": "const refreshSeconds = 30"
+    },
+    {
+      "id": "p1-ts-prettier",
+      "state": "patchwork-1",
+      "linter": "TYPESCRIPT_PRETTIER",
+      "file": "web/src/main.ts",
+      "kind": "fix",
+      "lab": "1.4"
+    },
+    {
+      "id": "p1-jscpd-duplicate",
+      "state": "patchwork-1",
+      "linter": "COPYPASTE_JSCPD",
+      "file": "web/src/drafts.ts",
+      "kind": "fix",
+      "lab": "1.4"
+    },
+    {
+      "id": "p1-shellcheck-quote",
+      "state": "patchwork-1",
+      "linter": "BASH_SHELLCHECK",
+      "file": "scripts/deploy.sh",
+      "rule": "SC2086",
+      "kind": "fix",
+      "lab": "1.4",
+      "marker": "cp -r build/* $TARGET"
+    },
+    {
+      "id": "p1-shellcheck-cd",
+      "state": "patchwork-1",
+      "linter": "BASH_SHELLCHECK",
+      "file": "scripts/deploy.sh",
+      "rule": "SC2164",
+      "kind": "fix",
+      "lab": "1.4",
+      "marker": "cd /opt/patchwork\n"
+    },
+    {
+      "id": "p1-shfmt-format",
+      "state": "patchwork-1",
+      "linter": "BASH_SHFMT",
+      "file": "scripts/backup.sh",
+      "kind": "fix",
+      "lab": "1.4",
+      "marker": "];then"
+    },
+    {
+      "id": "p1-hadolint-latest",
+      "state": "patchwork-1",
+      "linter": "DOCKERFILE_HADOLINT",
+      "file": "api/Dockerfile",
+      "rule": "DL3007",
+      "kind": "fix",
+      "lab": "1.4",
+      "marker": "python:latest"
+    },
+    {
+      "id": "p1-hadolint-json-cmd",
+      "state": "patchwork-1",
+      "linter": "DOCKERFILE_HADOLINT",
+      "file": "api/Dockerfile",
+      "rule": "DL3025",
+      "kind": "fix",
+      "lab": "1.4",
+      "marker": "CMD python -m"
+    },
+    {
+      "id": "p1-hadolint-apt-pin",
+      "state": "patchwork-1",
+      "linter": "DOCKERFILE_HADOLINT",
+      "file": "api/Dockerfile",
+      "rule": "DL3008",
+      "kind": "justify",
+      "lab": "1.4"
+    },
+    {
+      "id": "p1-checkov-docker-user",
+      "state": "patchwork-1",
+      "linter": "REPOSITORY_CHECKOV",
+      "file": "api/Dockerfile",
+      "rule": "CKV_DOCKER_3",
+      "kind": "fix",
+      "lab": "1.4"
+    },
+    {
+      "id": "p1-checkov-docker-healthcheck",
+      "state": "patchwork-1",
+      "linter": "REPOSITORY_CHECKOV",
+      "file": "api/Dockerfile",
+      "rule": "CKV_DOCKER_2",
+      "kind": "justify",
+      "lab": "1.4"
+    },
+    {
+      "id": "p1-markdownlint-heading",
+      "state": "patchwork-1",
+      "linter": "MARKDOWN_MARKDOWNLINT",
+      "file": "README.md",
+      "rule": "MD001",
+      "kind": "fix",
+      "lab": "1.4",
+      "marker": "### What is inside"
+    },
+    {
+      "id": "p1-markdownlint-fence",
+      "state": "patchwork-1",
+      "linter": "MARKDOWN_MARKDOWNLINT",
+      "file": "README.md",
+      "rule": "MD040",
+      "kind": "fix",
+      "lab": "1.4"
+    },
+    {
+      "id": "p1-cspell-recieve",
+      "state": "patchwork-1",
+      "linter": "SPELL_CSPELL",
+      "file": "README.md",
+      "rule": "recieve",
+      "kind": "fix",
+      "lab": "1.4",
+      "marker": "recieve"
+    },
+    {
+      "id": "p1-cspell-reviewrs",
+      "state": "patchwork-1",
+      "linter": "SPELL_CSPELL",
+      "file": "README.md",
+      "rule": "reviewrs",
+      "kind": "fix",
+      "lab": "1.4",
+      "marker": "reviewrs"
+    },
+    {
+      "id": "p1-lychee-dead-link",
+      "state": "patchwork-1",
+      "linter": "SPELL_LYCHEE",
+      "file": "README.md",
+      "rule": "patchwork-hackathon-notes|404",
+      "kind": "fix",
+      "lab": "1.4",
+      "marker": "patchwork-hackathon-notes"
+    },
+    {
+      "id": "p1-jsonlint-trailing-comma",
+      "state": "patchwork-1",
+      "linter": "JSON_JSONLINT",
+      "file": "config/reviewers.json",
+      "kind": "fix",
+      "lab": "1.4",
+      "marker": "\"skip_bots\": true,\n}"
+    },
+    {
+      "id": "p1-yamllint-duplicate-key",
+      "state": "patchwork-1",
+      "linter": "YAML_YAMLLINT",
+      "file": "config/settings.yml",
+      "rule": "key-duplicates",
+      "kind": "fix",
+      "lab": "1.4",
+      "marker": "  timeout: 60"
+    },
+    {
+      "id": "p1-sqlfluff-keywords",
+      "state": "patchwork-1",
+      "linter": "SQL_SQLFLUFF",
+      "file": "db/schema.sql",
+      "rule": "CP01",
+      "kind": "fix",
+      "lab": "1.4",
+      "marker": "select id, title FROM"
+    },
+    {
+      "id": "p2-betterleaks-api-key",
+      "state": "patchwork-2",
+      "linter": "REPOSITORY_BETTERLEAKS",
+      "file": "api/patchwork/github_client.py",
+      "rule": "generic-api-key|api",
+      "kind": "fix",
+      "lab": "2.5",
+      "marker": "pwk_Q7m2Xr9LtB4vN8cK1sD6hJ3fW0yZ5pAe"
+    },
+    {
+      "id": "p2-secretlint-basic-auth",
+      "state": "patchwork-2",
+      "linter": "REPOSITORY_SECRETLINT",
+      "file": "config/notifications.yml",
+      "rule": "basicauth|BasicAuth",
+      "kind": "fix",
+      "lab": "2.5",
+      "marker": "Hk7mQ2xR9vL4tB8n"
+    },
+    {
+      "id": "p2-trivy-pyyaml",
+      "state": "patchwork-2",
+      "linter": "REPOSITORY_TRIVY",
+      "file": "api/requirements.txt",
+      "rule": "CVE-2020-1747|CVE-2020-14343",
+      "kind": "fix",
+      "lab": "2.5",
+      "marker": "PyYAML==5.3"
+    },
+    {
+      "id": "p2-osv-pyyaml",
+      "state": "patchwork-2",
+      "linter": "REPOSITORY_OSV_SCANNER",
+      "file": "api/requirements.txt",
+      "rule": "GHSA-6757-jp84-gxfx|GHSA-8q59-q68h-6hv4|PYSEC-2020-176|PYSEC-2021-142",
+      "kind": "fix",
+      "lab": "2.5",
+      "marker": "PyYAML==5.3"
+    },
+    {
+      "id": "p2-grype-jinja",
+      "state": "patchwork-2",
+      "linter": "REPOSITORY_GRYPE",
+      "file": "api/requirements.txt",
+      "rule": "GHSA-462w-v97r-4m45|GHSA-hj2j-77xm-mc5v|CVE-2019-10906|GHSA-g3rq-g295-4j3m",
+      "kind": "fix",
+      "lab": "2.5",
+      "marker": "Jinja2==2.10"
+    },
+    {
+      "id": "p2-trivy-lodash",
+      "state": "patchwork-2",
+      "linter": "REPOSITORY_TRIVY",
+      "file": "web/package-lock.json",
+      "rule": "CVE-2020-8203|CVE-2021-23337",
+      "kind": "fix",
+      "lab": "2.5",
+      "marker": "lodash-4.17.15"
+    },
+    {
+      "id": "p2-osv-axios",
+      "state": "patchwork-2",
+      "linter": "REPOSITORY_OSV_SCANNER",
+      "file": "web/package-lock.json",
+      "rule": "GHSA-cph5-m8f7-6c5x|GHSA-4w2v-q235-vp99|GHSA-wf5p-g6vw-rhxx",
+      "kind": "fix",
+      "lab": "2.5",
+      "marker": "axios-0.21.1"
+    },
+    {
+      "id": "p2-bandit-request-timeout",
+      "state": "patchwork-2",
+      "linter": "PYTHON_BANDIT",
+      "file": "api/patchwork/github_client.py",
+      "rule": "B113",
+      "kind": "fix",
+      "lab": "2.4"
+    },
+    {
+      "id": "p2-bandit-random",
+      "state": "patchwork-2",
+      "linter": "PYTHON_BANDIT",
+      "file": "api/patchwork/github_client.py",
+      "rule": "B311",
+      "kind": "justify",
+      "lab": "2.4",
+      "keep": "random.choice"
+    },
+    {
+      "id": "p2-bandit-md5",
+      "state": "patchwork-2",
+      "linter": "PYTHON_BANDIT",
+      "file": "api/patchwork/cache.py",
+      "rule": "B324",
+      "kind": "fix",
+      "lab": "2.4",
+      "marker": "hashlib.md5(f\"{repo}:{author}\".encode())"
+    },
+    {
+      "id": "p2-bandit-yaml-load",
+      "state": "patchwork-2",
+      "linter": "PYTHON_BANDIT",
+      "file": "api/patchwork/cache.py",
+      "rule": "B506",
+      "kind": "fix",
+      "lab": "2.4",
+      "marker": "yaml.load(rules)"
+    },
+    {
+      "id": "p2-eslint-dist",
+      "state": "patchwork-2",
+      "linter": "JAVASCRIPT_ES",
+      "file": "web/dist/patchwork.min.js",
+      "kind": "exclude",
+      "lab": "2.3"
+    },
+    {
+      "id": "p2-prettier-dist",
+      "state": "patchwork-2",
+      "linter": "JAVASCRIPT_PRETTIER",
+      "file": "web/dist/patchwork.min.js",
+      "kind": "exclude",
+      "lab": "2.3"
+    },
+    {
+      "id": "p2-eslint-vendor",
+      "state": "patchwork-2",
+      "linter": "JAVASCRIPT_ES",
+      "file": "web/vendor/sparkline.js",
+      "rule": "no-undef",
+      "kind": "exclude",
+      "lab": "2.3"
+    },
+    {
+      "id": "p2-prettier-vendor",
+      "state": "patchwork-2",
+      "linter": "JAVASCRIPT_PRETTIER",
+      "file": "web/vendor/sparkline.js",
+      "kind": "exclude",
+      "lab": "2.3"
+    },
+    {
+      "id": "p2-tflint-unused-variable",
+      "state": "patchwork-2",
+      "linter": "TERRAFORM_TFLINT",
+      "file": "infra/terraform/variables.tf",
+      "rule": "terraform_unused_declarations",
+      "kind": "fix",
+      "lab": "2.4",
+      "marker": "variable \"environment\""
+    },
+    {
+      "id": "p2-checkov-public-bucket",
+      "state": "patchwork-2",
+      "linter": "REPOSITORY_CHECKOV",
+      "file": "infra/terraform/main.tf",
+      "rule": "CKV_AWS_20",
+      "kind": "fix",
+      "lab": "2.4",
+      "marker": "public-read"
+    },
+    {
+      "id": "p2-checkov-privileged-pod",
+      "state": "patchwork-2",
+      "linter": "REPOSITORY_CHECKOV",
+      "file": "infra/k8s/deployment.yaml",
+      "rule": "CKV_K8S_16",
+      "kind": "fix",
+      "lab": "2.4",
+      "marker": "privileged: true"
+    },
+    {
+      "id": "p2-kubeconform-replicas",
+      "state": "patchwork-2",
+      "linter": "KUBERNETES_KUBECONFORM",
+      "file": "infra/k8s/deployment.yaml",
+      "rule": "replicas",
+      "kind": "fix",
+      "lab": "2.4",
+      "marker": "replicas: \"2\""
+    },
+    {
+      "id": "p2-kubescape-privileged",
+      "state": "patchwork-2",
+      "linter": "KUBERNETES_KUBESCAPE",
+      "file": "infra/k8s/deployment.yaml",
+      "rule": "C-0057",
+      "kind": "fix",
+      "lab": "2.4",
+      "marker": "privileged: true"
+    },
+    {
+      "id": "p2-actionlint-shellcheck",
+      "state": "patchwork-2",
+      "linter": "ACTION_ACTIONLINT",
+      "file": ".github/workflows/release-notes.yml",
+      "rule": "shellcheck|SC2086",
+      "kind": "fix",
+      "lab": "2.4",
+      "marker": "> $NOTES_FILE"
+    },
+    {
+      "id": "p2-zizmor-template-injection",
+      "state": "patchwork-2",
+      "linter": "ACTION_ZIZMOR",
+      "file": ".github/workflows/release-notes.yml",
+      "rule": "template-injection",
+      "kind": "fix",
+      "lab": "2.4",
+      "marker": "notes-${{ github.event.inputs.version }}"
+    },
+    {
+      "id": "p2-zizmor-artipacked",
+      "state": "patchwork-2",
+      "linter": "ACTION_ZIZMOR",
+      "file": ".github/workflows/release-notes.yml",
+      "rule": "artipacked",
+      "kind": "fix",
+      "lab": "2.4"
+    },
+    {
+      "id": "p2-cspell-team-names",
+      "state": "patchwork-2",
+      "linter": "SPELL_CSPELL",
+      "file": "config/team.yml",
+      "rule": "Okonkwo|Lindqvist|Iturralde|Asantewaa|Venkataraghavan",
+      "kind": "justify",
+      "lab": "2.4",
+      "keep": "Venkataraghavan"
+    },
+    {
+      "id": "p2-markdownlint-list-spacing",
+      "state": "patchwork-2",
+      "linter": "MARKDOWN_MARKDOWNLINT",
+      "file": "docs/hackathon.md",
+      "rule": "MD032",
+      "kind": "fix",
+      "lab": "2.4"
+    },
+    {
+      "id": "p2c-golangci-errcheck",
+      "state": "patchwork-2c",
+      "linter": "GO_GOLANGCI_LINT",
+      "file": "notifier/main.go",
+      "rule": "errcheck",
+      "kind": "fix",
+      "lab": "2.10",
+      "marker": "\tos.Remove(\"/tmp/patchwork-digest.lock\")"
+    },
+    {
+      "id": "p2c-revive-exported",
+      "state": "patchwork-2c",
+      "linter": "GO_REVIVE",
+      "file": "notifier/main.go",
+      "rule": "exported",
+      "kind": "fix",
+      "lab": "2.10"
+    },
+    {
+      "id": "c3-eslint-unused",
+      "state": "cli-3",
+      "linter": "JAVASCRIPT_ES",
+      "file": "bin/patchwork-cli.js",
+      "rule": "no-unused-vars",
+      "kind": "fix",
+      "lab": "3.3",
+      "marker": "const verbose"
+    },
+    {
+      "id": "c3-eslint-undefined",
+      "state": "cli-3",
+      "linter": "JAVASCRIPT_ES",
+      "file": "lib/config.js",
+      "rule": "no-undef",
+      "kind": "fix",
+      "lab": "3.3",
+      "marker": "undefinedSetting"
+    },
+    {
+      "id": "c3-prettier",
+      "state": "cli-3",
+      "linter": "JAVASCRIPT_PRETTIER",
+      "file": "bin/patchwork-cli.js",
+      "kind": "fix",
+      "lab": "3.3"
+    },
+    {
+      "id": "c3-markdownlint-heading-blank",
+      "state": "cli-3",
+      "linter": "MARKDOWN_MARKDOWNLINT",
+      "file": "README.md",
+      "rule": "MD022",
+      "kind": "fix",
+      "lab": "3.3"
+    },
+    {
+      "id": "c3-yamllint-duplicate-key",
+      "state": "cli-3",
+      "linter": "YAML_YAMLLINT",
+      "file": ".patchwork.yml",
+      "rule": "key-duplicates",
+      "kind": "fix",
+      "lab": "3.3",
+      "marker": "colors: no"
+    },
+    {
+      "id": "l3-ruff-bare-except",
+      "state": "legacy-3",
+      "linter": "PYTHON_RUFF",
+      "file": "stats/compute.py",
+      "rule": "E722",
+      "kind": "fix",
+      "lab": "3.13"
+    },
+    {
+      "id": "l3-ruff-star-import",
+      "state": "legacy-3",
+      "linter": "PYTHON_RUFF",
+      "file": "stats/compute.py",
+      "rule": "F403",
+      "kind": "fix",
+      "lab": "3.13"
+    },
+    {
+      "id": "l3-bandit-shell-true",
+      "state": "legacy-3",
+      "linter": "PYTHON_BANDIT",
+      "file": "stats/compute.py",
+      "rule": "B602",
+      "kind": "fix",
+      "lab": "3.13"
+    },
+    {
+      "id": "l3-bandit-hardcoded-password",
+      "state": "legacy-3",
+      "linter": "PYTHON_BANDIT",
+      "file": "stats/compute.py",
+      "rule": "B105",
+      "kind": "fix",
+      "lab": "3.13"
+    },
+    {
+      "id": "l3-bandit-pickle",
+      "state": "legacy-3",
+      "linter": "PYTHON_BANDIT",
+      "file": "stats/export.py",
+      "rule": "B301",
+      "kind": "fix",
+      "lab": "3.13"
+    },
+    {
+      "id": "l3-shellcheck-backticks",
+      "state": "legacy-3",
+      "linter": "BASH_SHELLCHECK",
+      "file": "scripts/nightly.sh",
+      "rule": "SC2006",
+      "kind": "fix",
+      "lab": "3.13"
+    },
+    {
+      "id": "l3-shellcheck-ls-loop",
+      "state": "legacy-3",
+      "linter": "BASH_SHELLCHECK",
+      "file": "scripts/rotate-logs.sh",
+      "rule": "SC2045",
+      "kind": "fix",
+      "lab": "3.13"
+    },
+    {
+      "id": "l3-hadolint-untagged",
+      "state": "legacy-3",
+      "linter": "DOCKERFILE_HADOLINT",
+      "file": "Dockerfile",
+      "rule": "DL3006",
+      "kind": "fix",
+      "lab": "3.13"
+    },
+    {
+      "id": "l3-hadolint-add",
+      "state": "legacy-3",
+      "linter": "DOCKERFILE_HADOLINT",
+      "file": "Dockerfile",
+      "rule": "DL3020",
+      "kind": "fix",
+      "lab": "3.13"
+    },
+    {
+      "id": "l3-sqlfluff-keywords",
+      "state": "legacy-3",
+      "linter": "SQL_SQLFLUFF",
+      "file": "reports/waiting_times.sql",
+      "rule": "CP01",
+      "kind": "fix",
+      "lab": "3.13"
+    },
+    {
+      "id": "l3-markdownlint-heading-space",
+      "state": "legacy-3",
+      "linter": "MARKDOWN_MARKDOWNLINT",
+      "file": "README.md",
+      "rule": "MD018",
+      "kind": "fix",
+      "lab": "3.13"
+    },
+    {
+      "id": "l3-cspell-failes",
+      "state": "legacy-3",
+      "linter": "SPELL_CSPELL",
+      "file": "docs/operations.md",
+      "rule": "failes",
+      "kind": "fix",
+      "lab": "3.13"
+    }
+  ]
+}

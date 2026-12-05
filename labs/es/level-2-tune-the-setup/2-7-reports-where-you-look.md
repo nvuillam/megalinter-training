@@ -1,0 +1,138 @@
+---
+id: lab-2-7
+title: "Laboratorio 2.7 - Informes donde usted mira"
+description: "Envíe los resultados de MegaLinter a la pestaña Security de GitHub con SARIF, y a sus pull requests como comentario."
+level: 2
+lab: 7
+lang: es
+depends_on:
+  variables: [SARIF_REPORTER, GITHUB_COMMENT_REPORTER]
+  runner_options: []
+  skills: [megalinter-setup]
+  linters: []
+  reporters: [Sarif, GitHubComment]
+  ci: [gitHubActions]
+  docs: [reporters]
+  hooks: []
+source_rev: 15564d1cac53
+---
+
+# Laboratorio 2.7 - Informes donde usted mira
+
+Un informe que nadie abre no cambia nada. MegaLinter ya comenta sus pull requests; este laboratorio
+envía además cada hallazgo a la pestaña **Security** de GitHub, donde el equipo de seguridad mira cada
+mañana.
+
+## La situación
+
+El equipo de seguridad de OX Security lee las alertas de code scanning en la pestaña Security de GitHub,
+no los logs de la CI. Maya pide que los hallazgos de Patchwork aparezcan ahí, junto a las demás
+herramientas.
+
+## Antes de empezar
+
+- El Laboratorio 2.6 está terminado
+
+## Pasos
+
+### 1. Active el informe SARIF y súbalo
+
+Objetivo: los resultados de MegaLinter en la pestaña Security.
+
+#### Qué hacer
+
+1. Envíe:
+
+    ```text title="Pídale a su agente"
+    Use la skill megalinter-setup para activar el reporter SARIF de MegaLinter y subir el
+    informe a code scanning de GitHub en nuestro workflow, con el permiso que necesita, en
+    los push a main y en las pull requests. Abra una pull request, vigílela hasta que esté
+    en verde y dígame cuándo fusionarla.
+    ```
+
+2. Fusiónela.
+
+#### Por qué
+
+SARIF es el formato estándar de los resultados de análisis estático. Con `SARIF_REPORTER: true`,
+MegaLinter reúne los hallazgos de todos los linters en `megalinter-reports/megalinter-report.sarif`;
+`github/codeql-action/upload-sarif` lo envía a code scanning. Code scanning es gratuito para los
+repositorios públicos, como su fork.
+
+<details markdown="1"><summary>Bajo el capó: lo que añadió el agente</summary>
+
+```yaml title="Config"
+permissions:
+  security-events: write
+# ...
+      - name: Upload MegaLinter scan results to GitHub Security tab
+        if: success() || failure()
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: megalinter-reports/megalinter-report.sarif
+```
+
+</details>
+
+#### Lo que debería ver ahora
+
+El workflow define `SARIF_REPORTER: true` (o lo hace `.mega-linter.yml`) y tiene un paso de subida.
+
+### 2. Lea la pestaña Security
+
+Objetivo: ver lo que llegó a ella.
+
+#### Qué hacer
+
+1. En su fork, abra **Security** y luego **Code scanning**.
+
+#### Por qué
+
+Su `main` está en verde, así que la lista puede estar vacía o mostrar solo hallazgos de linters que no
+bloquean (`DISABLE_ERRORS_LINTERS`). Es el estado esperado de un repositorio limpio. Cada hallazgo
+futuro aparecerá aquí con su archivo, su línea y su regla.
+
+#### Lo que debería ver ahora
+
+La página de code scanning con **MegaLinter** entre las herramientas, bajo **Tool**.
+
+### 3. Lea los ajustes del comentario de pull request
+
+Objetivo: saber qué muestra el comentario de pull request y cuándo.
+
+#### Qué hacer
+
+1. Envíe:
+
+    ```text title="Pídale a su agente"
+    ¿Qué reporters de MegaLinter están activos en nuestra configuración y qué escribe cada
+    uno? Mantenga los valores por defecto, solo explíquelo.
+    ```
+
+#### Por qué
+
+Cada reporter sirve a un lector: la consola a quien lee el log del job, el comentario a quien revisa, los
+archivos a las herramientas que se ejecutan después de MegaLinter, SARIF al equipo de seguridad.
+Conocerlos le indica dónde mirar.
+
+#### Lo que debería ver ahora
+
+Como mínimo la consola, el comentario de GitHub (un comentario por pull request, actualizado en cada
+ejecución), los informes en archivo en `megalinter-reports/`, y SARIF.
+
+## Si algo sale mal
+
+- **"Resource not accessible by integration" al subir**: al job le falta `security-events: write`
+- **"Code scanning is not enabled"**: su fork es privado. El curso lo necesita público
+
+## Verifique su trabajo
+
+```text title="Pídale a su agente"
+Verifique mi trabajo del Laboratorio 2.7 con la CLI del curso:
+npx -y github:oxsecurity/megalinter-training check --lab 2.7
+```
+
+## Para profundizar
+
+- [Reporters](https://megalinter.io/latest/reporters/)
+- [Subir un archivo SARIF a GitHub](https://docs.github.com/en/code-security/code-scanning/integrating-with-code-scanning/uploading-a-sarif-file-to-github)

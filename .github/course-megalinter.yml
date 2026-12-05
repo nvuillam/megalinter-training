@@ -1,0 +1,9 @@
+# MegaLinter configuration of the course repository (not of the practice code)
+FILTER_REGEX_EXCLUDE: (^scripts/start-states/|^training-manifest\.json$)
+DISABLE:
+  # Lab pages quote prompts and other languages: spelling is reviewed in the Pull Request
+  - SPELL
+DISABLE_LINTERS:
+  # The course has no dependency manifest besides package.json, scanned by the security linters
+  - JSON_V8R
+SHOW_ELAPSED_TIME: true

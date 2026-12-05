@@ -1,0 +1,183 @@
+---
+id: lab-1-4
+title: "Laboratorio 1.4 - Lea el informe y alcance una base en verde"
+description: "Lea el primer informe de MegaLinter con su agente, corrija lo que es real, justifique lo que no lo es y fusione una pull request en verde."
+level: 1
+lab: 4
+lang: es
+depends_on:
+  variables: [DISABLE_LINTERS, DISABLE, PYTHON_BANDIT_ARGUMENTS]
+  runner_options: [--native]
+  skills: [megalinter-check, megalinter-fix]
+  linters: [PYTHON_RUFF, PYTHON_FLAKE8, PYTHON_PYLINT, PYTHON_BLACK, PYTHON_BANDIT, PYTHON_MYPY, TYPESCRIPT_ES, TYPESCRIPT_PRETTIER, COPYPASTE_JSCPD, BASH_SHELLCHECK, BASH_SHFMT, DOCKERFILE_HADOLINT, REPOSITORY_CHECKOV, MARKDOWN_MARKDOWNLINT, SPELL_CSPELL, SPELL_LYCHEE, JSON_JSONLINT, YAML_YAMLLINT, SQL_SQLFLUFF]
+  reporters: [GitHubComment, Console]
+  ci: [gitHubActions]
+  docs: [config-linters, config-variables]
+  hooks: []
+source_rev: 7f6c422d4ea8
+---
+
+# Laboratorio 1.4 - Lea el informe y alcance una base en verde
+
+La primera ejecución de MegaLinter sobre un proyecto de hackathon está en rojo, y de eso se trata. Este
+laboratorio la pone en verde de la forma correcta: problemas reales corregidos, falsos positivos
+justificados, nada oculto.
+
+## La situación
+
+Su pull request del Laboratorio 1.3 muestra una larga lista de linters en error. La regla de Maya es
+sencilla: "En verde porque el código está bien, no porque hayamos apagado las comprobaciones." Una
+comprobación en verde que oculta problemas es peor que una en rojo, porque nadie vuelve a mirarla.
+
+## Antes de empezar
+
+- El Laboratorio 1.3 está terminado: la pull request `setup-megalinter` existe y su comprobación de
+  MegaLinter está en rojo
+
+## Pasos
+
+### 1. Lea el informe
+
+Objetivo: saber lo que encontró MegaLinter antes de cambiar nada.
+
+#### Qué hacer
+
+1. Envíe:
+
+    ```text title="Pídale a su agente"
+    Use la skill megalinter-check en mi pull request setup-megalinter. Agrupe los errores
+    por linter y, para cada linter, dígame si los hallazgos parecen problemas reales
+    o falsos positivos para este proyecto.
+    ```
+
+#### Por qué
+
+`megalinter-check` lee los resultados de la CI en lugar de adivinar, y un subagente mantiene los largos
+logs fuera de su conversación cuando su agente lo permite. Pedir primero "real o falso positivo" hace
+que el agente razone sobre los hallazgos antes de tocar nada.
+
+#### Lo que debería ver ahora
+
+Un resumen agrupado: Python (ruff, bandit, mypy...), TypeScript (eslint, prettier), shell, Dockerfile,
+Markdown, ortografía, JSON, YAML, SQL. La mayoría de los hallazgos son reales. Algunos no lo son, como
+`assert` en los tests.
+
+### 2. Corrija lo que es real
+
+Objetivo: los problemas reales corregidos en el código.
+
+#### Qué hacer
+
+1. Envíe:
+
+    ```text title="Pídale a su agente"
+    Use la skill megalinter-fix para corregir los problemas reales en la rama setup-megalinter:
+    los imports no usados, la consulta SQL construida con formateo de cadenas, el error de tipos
+    en el scoring, el entrecomillado de shell, el Dockerfile, el JSON y el YAML rotos, las
+    mayúsculas de las palabras clave SQL, las faltas de ortografía, el enlace roto y el código
+    TypeScript duplicado. Ejecute la verificación nativa después de las correcciones. No
+    desactive ningún linter y no añada supresiones en línea en este paso.
+    ```
+
+2. Lea el diff que le muestra el agente. Pida una explicación de cualquier cambio que no entienda.
+
+#### Por qué
+
+Son errores, no estilo: la consulta de `db.py` es una inyección SQL, `scoring.py` suma una cadena a un
+número, el script de despliegue falla con una ruta que contiene un espacio. Ejecutar la verificación
+nativa después de las correcciones le da una respuesta en segundos, antes de la CI.
+
+<details markdown="1"><summary>Bajo el capó: lo que ejecutó el agente</summary>
+
+```text title="Lo que ejecutó el agente"
+npx mega-linter-runner@beta --native
+```
+
+Solo se ejecutan los linters de `NATIVE_LINTERS`, en su máquina, sin Docker.
+
+</details>
+
+#### Lo que debería ver ahora
+
+Un diff que toca `api/`, `web/src/`, `scripts/`, `config/`, `db/`, `README.md` y `api/Dockerfile`, y una
+ejecución nativa con muchos menos errores.
+
+### 3. Justifique lo que no es real
+
+Objetivo: los falsos positivos tratados en la configuración, cada uno con un motivo.
+
+#### Qué hacer
+
+1. Envíe:
+
+    ```text title="Pídale a su agente"
+    Para los hallazgos que son falsos positivos en este proyecto, configure el linter
+    en lugar de cambiar el código: bandit debe aceptar assert en la carpeta tests, y
+    decida conmigo sobre los hallazgos de hadolint y checkov que considere ruido. Cada
+    ajuste o supresión en línea que añada debe llevar un comentario que explique por qué.
+    ```
+
+2. Decida con su agente. Dos casos sobre los que reflexionar:
+    - `assert` en los tests (bandit B101) es como funciona pytest: configure bandit para los tests y conserve los asserts
+    - fijar la versión de cada paquete apt (hadolint DL3008) suele costar más de lo que aporta en una imagen de demostración:
+      puede justificarlo, o fijar las versiones
+
+#### Por qué
+
+Un falso positivo tratado en la configuración, con su motivo, es una configuración correcta: la
+siguiente persona lee el porqué. Un `# nosec` sin explicación o un linter quitado de la lista es un
+agujero que nadie encontrará. La auditoría de la insignia comprueba que cada desactivación tenga un motivo.
+
+#### Lo que debería ver ahora
+
+`.mega-linter.yml` (o un archivo de configuración del linter) contiene los ajustes, cada uno con un
+comentario. Los tests siguen conteniendo sus `assert`.
+
+### 4. Fusione una pull request en verde
+
+Objetivo: MegaLinter en verde en la CI, y la configuración en `main`.
+
+#### Qué hacer
+
+1. Envíe:
+
+    ```text title="Pídale a su agente"
+    Haga commit y push a la rama setup-megalinter, y luego use la skill megalinter-check
+    para vigilar la CI. Si MegaLinter sigue en rojo, corrija los errores restantes de la
+    misma forma, primero los problemas reales. Avíseme cuando esté en verde.
+    ```
+
+2. Cuando la comprobación esté en verde, abra la pull request en GitHub y haga clic en **Merge pull request**.
+
+#### Por qué
+
+La CI ejecuta todos los linters, no solo los nativos: la verificación ortográfica, la de enlaces y los
+escáneres solo se ejecutan allí. Una ejecución nativa en verde no es una CI en verde, y por eso el
+agente vigila la pull request.
+
+#### Lo que debería ver ahora
+
+La pull request fusionada, con una comprobación **MegaLinter** en verde, y el comentario de MegaLinter
+indicando que no se encontró ningún error.
+
+## Si algo sale mal
+
+- **El agente desactiva un linter para llegar al verde**: niéguese. Pregúntele qué hallazgo no pudo
+  corregir y decidan juntos si es real
+- **SPELL_LYCHEE falla en un enlace que funciona en su navegador**: algunos sitios bloquean los robots.
+  Pida a su agente que excluya esa URL concreta en un `lychee.toml`, con un comentario
+- **La CI falla en un linter que pasó en nativo**: es normal, la CI ejecuta más linters. Lea el
+  comentario de la pull request
+
+## Verifique su trabajo
+
+```text title="Pídale a su agente"
+Verifique mi trabajo de los Laboratorios 1.3 y 1.4 con la CLI del curso:
+npx -y github:oxsecurity/megalinter-training check --lab 1.3
+npx -y github:oxsecurity/megalinter-training check --lab 1.4
+```
+
+## Para profundizar
+
+- [Configurar los linters](https://megalinter.io/latest/config-linters/): argumentos, archivos de configuración, rutas de reglas
+- [Todas las variables de configuración](https://megalinter.io/latest/config-variables/)

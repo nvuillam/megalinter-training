@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Ask a question about a lab
+    url: https://github.com/oxsecurity/megalinter-training/discussions
+    about: The comments at the bottom of each lab page are discussions of this repository
+  - name: A problem with MegaLinter itself
+    url: https://github.com/oxsecurity/megalinter/issues
+    about: Report MegaLinter bugs in the MegaLinter repository

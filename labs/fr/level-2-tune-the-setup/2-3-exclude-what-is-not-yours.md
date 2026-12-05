@@ -1,0 +1,120 @@
+---
+id: lab-2-3
+title: "Lab 2.3 - Excluez ce qui n'est pas à vous"
+description: "Excluez de MegaLinter le bundle compilé et la bibliothèque copiée dans le dépôt, sans cacher votre propre code."
+level: 2
+lab: 3
+lang: fr
+depends_on:
+  variables: [FILTER_REGEX_EXCLUDE, ADDITIONAL_EXCLUDED_DIRECTORIES, EXCLUDED_DIRECTORIES, FORWARD_EXCLUDED_DIRECTORIES]
+  runner_options: [--native]
+  skills: [megalinter-setup]
+  linters: [JAVASCRIPT_ES, JAVASCRIPT_PRETTIER]
+  reporters: []
+  ci: []
+  docs: [config-filtering]
+  hooks: []
+source_rev: 25dda5801e87
+---
+
+# Lab 2.3 - Excluez ce qui n'est pas à vous
+
+Un bundle minifié et une bibliothèque copiée depuis Internet produisent des dizaines de résultats que
+personne ne corrigera jamais, car personne ici ne maintient ce code. Ce lab les exclut, au plus juste.
+
+## La situation
+
+`web/dist/patchwork.min.js` est généré par le build, et `web/vendor/sparkline.js` vient d'un vieux
+gist. Tomás a commité les deux pour la démo. Ils noient le rapport et cachent les résultats qui
+comptent.
+
+## Avant de commencer
+
+- Le Lab 2.2 est terminé, et votre clone est sur la branche des coéquipiers
+
+## Étapes
+
+### 1. Excluez les deux dossiers
+
+Objectif : MegaLinter ignore `web/dist` et `web/vendor`, et rien d'autre.
+
+#### À faire
+
+1. Envoyez :
+
+    ```text title="Demandez à votre agent"
+    Excluez web/dist et web/vendor de MegaLinter dans .mega-linter.yml, avec un
+    commentaire qui explique pourquoi : du code généré et copié que nous ne maintenons
+    pas. Rendez l'exclusion aussi étroite que possible : web/src doit rester linté.
+    Lancez un check natif pour confirmer.
+    ```
+
+#### Pourquoi
+
+Deux réglages conviennent. `ADDITIONAL_EXCLUDED_DIRECTORIES` exclut des dossiers par leur nom, n'importe
+où dans le dépôt ; `FILTER_REGEX_EXCLUDE` exclut les chemins qui correspondent à une expression
+régulière. Les deux atteignent aussi les linters qui scannent tout le dépôt : MegaLinter transmet les
+exclusions à leurs propres options. Une expression régulière comme `dist` seule cacherait aussi
+`distribution.py` : au plus juste, c'est plus sûr.
+
+#### Vous devriez maintenant voir
+
+`.mega-linter.yml` avec l'un des deux réglages et son commentaire, et un run natif sans résultat dans
+`web/dist` ni `web/vendor`.
+
+### 2. Prouvez que votre propre code est toujours linté
+
+Objectif : être sûr que l'exclusion n'est pas allée trop loin.
+
+#### À faire
+
+1. Envoyez :
+
+    ```text title="Demandez à votre agent"
+    Listez les fichiers de web/ que MegaLinter linte maintenant, et ceux qu'il exclut.
+    ```
+
+#### Pourquoi
+
+Une exclusion trop large est invisible : le rapport raccourcit et a meilleure allure. La seule façon de
+le savoir est de regarder ce qui est encore linté.
+
+#### Vous devriez maintenant voir
+
+`web/src/main.ts`, `web/src/api.ts` et `web/src/drafts.ts` lintés ; `web/dist/` et `web/vendor/`
+exclus.
+
+### 3. Commitez
+
+Objectif : l'exclusion sur la branche des coéquipiers.
+
+#### À faire
+
+1. Envoyez :
+
+    ```text title="Demandez à votre agent"
+    Commitez l'exclusion sur cette branche et poussez-la.
+    ```
+
+#### Vous devriez maintenant voir
+
+Un nouveau commit sur la pull request de Tomás, et un commentaire MegaLinter plus court à son prochain
+run.
+
+## En cas de problème
+
+- **L'agent supprime les fichiers** : la page de démo en a besoin. Demandez-lui de les restaurer et de
+  les exclure à la place
+- **L'agent ajoute les dossiers à `.gitignore`** : les fichiers sont déjà commités, donc `.gitignore` ne
+  change rien pour eux. Demandez un réglage MegaLinter
+
+## Vérifiez votre travail
+
+```text title="Demandez à votre agent"
+Vérifiez mon travail sur le Lab 2.3 avec la CLI du cours :
+npx -y github:oxsecurity/megalinter-training check --lab 2.3
+```
+
+## Pour aller plus loin
+
+- [Filtrer les fichiers et les dossiers](https://megalinter.io/latest/config-filtering/)
