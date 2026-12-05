@@ -1,0 +1,5 @@
+{
+  "default_reviewers": ["maya", "tomas"],
+  "max_per_pull_request": 3,
+  "skip_bots": true,
+}
