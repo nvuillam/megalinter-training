@@ -1,0 +1,10 @@
+# Trivy exceptions of Patchwork: each is limited to the files it concerns and states its reason
+misconfigurations:
+  - id: KSV-0013
+    paths:
+      - kubernetes/deployment.yaml
+    statement: The release workflow sets the image tag at deploy time
+  - id: KSV-0125
+    paths:
+      - kubernetes/deployment.yaml
+    statement: ghcr.io/patchwork is the project's own registry, where the release workflow publishes the API image

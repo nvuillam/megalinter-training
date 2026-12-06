@@ -1,0 +1,5 @@
+# Pylint settings of Patchwork
+[MAIN]
+# Same behavior as MegaLinter's default config, which reports errors only. That config also sets
+# suggestion-mode, an option pylint 4 removed and reports as E0015 (unrecognized-option)
+errors-only=yes

@@ -66,6 +66,8 @@ jobs:
           # Only define `secrets.PAT` if you fully understand the trade-off.
           token: ${{ secrets.PAT || secrets.GITHUB_TOKEN }}
           # persist-credentials: false # Comment this line and uncomment the next one if you use APPLY_FIXES
+          # APPLY_FIXES is on: the commit and push steps below need the checkout credentials,
+          # and this job uploads only megalinter-reports and mega-linter.log, never .git that holds them
           persist-credentials: true # zizmor: ignore[artipacked]
 
           # If you use VALIDATE_ALL_CODEBASE = true, you can remove this line to

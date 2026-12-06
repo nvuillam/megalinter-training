@@ -5,8 +5,13 @@ export interface PullRequest {
   suggestions: string[];
 }
 
-export async function fetchPulls(repo: string): Promise<PullRequest[]> {
-  const response = await fetch(`/api/pulls?repo=${encodeURIComponent(repo)}`);
+export function fetchPulls(repo: string): Promise<PullRequest[]> {
+  return loadPulls(`/api/pulls?repo=${encodeURIComponent(repo)}`);
+}
+
+// Shared by the open and the draft pull request lists
+export async function loadPulls(url: string): Promise<PullRequest[]> {
+  const response = await fetch(url);
   if (!response.ok) {
     throw new Error(`Patchwork API answered ${response.status}`);
   }

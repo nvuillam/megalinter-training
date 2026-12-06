@@ -24,17 +24,30 @@ APPLY_FIXES: all
 
 SHOW_ELAPSED_TIME: true
 
+# Generated (web/dist) and vendored (web/vendor) code is not maintained here: do not lint it.
+# web/src stays linted. Folders are also forwarded to project-mode linters (jscpd, eslint...)
+FILTER_REGEX_EXCLUDE: (web/dist/|web/vendor/)
+
 # zizmor needs the token to query the GitHub API for its online audits
 # (ref-confusion, known vulnerable actions): without it they fail with HTTP 401
 ACTION_ZIZMOR_UNSECURED_ENV_VARIABLES:
   - GITHUB_TOKEN
 
-# Accepted lint debt: today's errors pass, one more fails. Lower each threshold as errors are fixed, remove it at 0
-COPYPASTE_JSCPD_DISABLE_ERRORS_IF_LESS_THAN: 2 # 1 clone today: web/src/drafts.ts copies fetchPulls of web/src/api.ts
-PYTHON_FLAKE8_DISABLE_ERRORS_IF_LESS_THAN: 3 # 2 errors today: long docstring and == None in api/patchwork/app.py
-PYTHON_RUFF_DISABLE_ERRORS_IF_LESS_THAN: 2 # 1 error today: == None in api/patchwork/app.py
-SPELL_CSPELL_DISABLE_ERRORS_IF_LESS_THAN: 3 # 2 errors today: 2 typos on line 25 of README.md
-TYPESCRIPT_ES_DISABLE_ERRORS_IF_LESS_THAN: 2 # 1 error today: unused refreshSeconds in web/src/main.ts
+# tflint --init downloads its plugins from the GitHub API: without the token it fails with HTTP 401
+TERRAFORM_TFLINT_UNSECURED_ENV_VARIABLES:
+  - GITHUB_TOKEN
+
+# Trivy reads its path-limited exceptions, each with its reason, from .trivyignore.yaml
+REPOSITORY_TRIVY_ARGUMENTS:
+  - --ignorefile
+  - .trivyignore.yaml
+
+# pylint runs in its own venv: give it the libraries the API imports, or it reports E0401 (import-error)
+PYTHON_PYLINT_PRE_COMMANDS:
+  - command: pip install requests PyYAML
+    venv: pylint
+    continue_if_failed: false
+
 # lychee checks external websites: its count changes without any code change, it reports without blocking
 DISABLE_ERRORS_LINTERS:
   - SPELL_LYCHEE
@@ -51,9 +64,9 @@ NATIVE_LINTERS:
   - BASH_SHFMT
   - DOCKERFILE_HADOLINT
   - JAVASCRIPT_ES
-  - JAVASCRIPT_STANDARD
   - JSON_JSONLINT
   - JSON_PRETTIER
+  - KUBERNETES_KUBECONFORM
   - MARKDOWN_MARKDOWNLINT
   - MARKDOWN_MARKDOWN_TABLE_FORMATTER
   - PYTHON_BANDIT
@@ -63,6 +76,7 @@ NATIVE_LINTERS:
   - PYTHON_RUFF
   - PYTHON_TY
   - SQL_SQLFLUFF
+  - TERRAFORM_TERRAFORM_FMT
   - TYPESCRIPT_ES
   - YAML_PRETTIER
   - YAML_YAMLLINT
