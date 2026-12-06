@@ -56,12 +56,8 @@
       },
       "pills": [
         {
-          "n": 1,
-          "selector": "xpath=//nav//a[@href='/{{FORK_OWNER}}/megalinter-training/actions']"
-        },
-        {
-          "n": 2,
-          "selector": "a[href$='/actions/workflows/mega-linter.yml']"
+          "n": 3,
+          "selector": "a[href$='/actions/workflows/lint.yml']"
         }
       ]
     },
@@ -209,8 +205,20 @@
       "frozen": "The fork already has a ruleset named main, so GitHub refuses the name in this form: rename it (gh api -X PUT repos/<fork>/rulesets/<id> -f name=main-gate) for the capture, then back to main"
     },
     "web/pr-mergebox-green.png": {
-      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/3",
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/1",
       "steps": [
+        {
+          "wait": "[data-testid='mergebox-partial']"
+        },
+        {
+          "remove": "[data-testid='mergebox-partial'] li:has-text('Socket Security')"
+        },
+        {
+          "setText": [
+            "[data-testid='mergebox-partial'] p:has-text('successful checks')",
+            "2 successful checks"
+          ]
+        },
         {
           "scrollTop": "[data-testid='mergebox-partial']"
         }
@@ -231,11 +239,26 @@
           "selector": "button:has-text('Merge pull request')"
         }
       ],
-      "frozen": "Pull request #3 of the fork (branch readme-tests, a one-line README change) was opened for this capture and closed after it: reopen such a pull request to capture again"
+      "frozen": "Lab 1.4 step 5: the setup pull request of a fresh fork, green and not merged yet"
     },
     "web/pr-mergebox-red.png": {
-      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/4",
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/3",
       "steps": [
+        {
+          "wait": "[data-testid='mergebox-partial']"
+        },
+        {
+          "remove": "[data-testid='mergebox-partial'] li:has-text('Socket Security')"
+        },
+        {
+          "remove": "[data-testid='mergebox-partial'] div:has(> div[class*='groupHeader']:has-text('successful checks'))"
+        },
+        {
+          "setText": [
+            "[data-testid='mergebox-partial'] p:has-text('successful checks')",
+            "2 failing checks"
+          ]
+        },
         {
           "scrollTop": "[data-testid='mergebox-partial']"
         }
@@ -256,7 +279,7 @@
           "selector": "button:has-text('Merge pull request')"
         }
       ],
-      "frozen": "Pull request #4 of the fork (branch reviewer-log, a log line using an undefined name so that MegaLinter fails) was opened for this capture and closed after it: reopen such a pull request to capture again"
+      "frozen": "Pull request #3 of the fork (branch reviewer-log, a log line using an undefined name so that MegaLinter fails) was opened for this capture and closed after it: reopen such a pull request to capture again"
     },
     "web/pr-setup-merged.png": {
       "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/1",
@@ -285,7 +308,7 @@
           "xpath=//h2[contains(.,'MegaLinter analysis')]"
         ],
         "pad": 14,
-        "extend": 178,
+        "extend": 420,
         "x": 160,
         "width": 840
       },
@@ -293,6 +316,10 @@
         {
           "n": 7,
           "selector": "xpath=//h2[contains(.,'MegaLinter analysis')]"
+        },
+        {
+          "n": 8,
+          "selector": "xpath=(//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='jscpd']]"
         }
       ]
     },
@@ -343,6 +370,37 @@
         {
           "n": 6,
           "selector": "button:has-text('Create'):visible >> nth=-1"
+        }
+      ]
+    },
+    "web/pr-setup-error.png": {
+      "frozen": "Lab 1.3 step 4: the setup pull request of a fresh fork, before Lab 1.4 makes MegaLinter pass",
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/1",
+      "steps": [
+        {
+          "scrollTop": "xpath=//h2[contains(.,'MegaLinter analysis')]"
+        },
+        {
+          "wait": 2000
+        }
+      ],
+      "clip": {
+        "selectors": [
+          "xpath=//h2[contains(.,'MegaLinter analysis')]"
+        ],
+        "pad": 14,
+        "extend": 620,
+        "x": 160,
+        "width": 840
+      },
+      "pills": [
+        {
+          "n": 5,
+          "selector": "xpath=//h2[contains(.,'MegaLinter analysis')]"
+        },
+        {
+          "n": 6,
+          "selector": "xpath=(//h2[contains(.,'MegaLinter analysis')]/following::table)[1]"
         }
       ]
     }
