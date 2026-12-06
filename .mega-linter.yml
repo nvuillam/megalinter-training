@@ -24,6 +24,10 @@ APPLY_FIXES: all
 
 SHOW_ELAPSED_TIME: true
 
+# Generated (web/dist) and vendored (web/vendor) code is not maintained here: do not lint it.
+# web/src stays linted. Folders are also forwarded to project-mode linters (jscpd, eslint...)
+FILTER_REGEX_EXCLUDE: (web/dist/|web/vendor/)
+
 # zizmor needs the token to query the GitHub API for its online audits
 # (ref-confusion, known vulnerable actions): without it they fail with HTTP 401
 ACTION_ZIZMOR_UNSECURED_ENV_VARIABLES:
