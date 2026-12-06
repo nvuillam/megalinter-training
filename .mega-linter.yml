@@ -37,6 +37,11 @@ ACTION_ZIZMOR_UNSECURED_ENV_VARIABLES:
 TERRAFORM_TFLINT_UNSECURED_ENV_VARIABLES:
   - GITHUB_TOKEN
 
+# Trivy reads its path-limited exceptions, each with its reason, from .trivyignore.yaml
+REPOSITORY_TRIVY_ARGUMENTS:
+  - --ignorefile
+  - .trivyignore.yaml
+
 # pylint runs in its own venv: give it the libraries the API imports, or it reports E0401 (import-error)
 PYTHON_PYLINT_PRE_COMMANDS:
   - command: pip install requests PyYAML

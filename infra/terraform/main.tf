@@ -93,6 +93,8 @@ resource "aws_s3_bucket_logging" "web" {
 }
 
 # Access logs of the Patchwork buckets
+# Trivy AWS-0089 (logging disabled): this is the access log bucket, logging its own access would loop
+#trivy:ignore:AWS-0089
 resource "aws_s3_bucket" "logs" {
   # checkov:skip=CKV_AWS_18:this is the access log bucket, logging its own access would loop
   # checkov:skip=CKV_AWS_144:access logs are kept in one region, no copy in a second region is needed
