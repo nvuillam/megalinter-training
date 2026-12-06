@@ -3,7 +3,7 @@
 Written by Aiko on the hackathon night.
 """
 
-import secrets
+import random
 
 import requests
 
@@ -22,4 +22,5 @@ def open_pull_requests(repo):
 
 def pick_backup_reviewer(reviewers):
     # Spreads the load: any reviewer will do when the scored ones are busy.
-    return secrets.choice(reviewers)
+    # Not a security use, so a cryptographic random generator is not needed.
+    return random.choice(reviewers)  # nosec B311
