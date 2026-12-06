@@ -6,6 +6,16 @@ const tsPlugin = require("@typescript-eslint/eslint-plugin");
 module.exports = [
   js.configs.recommended,
   {
+    // This file is loaded by Node.js as CommonJS: require and module are defined there
+    files: ["eslint.config.js"],
+    languageOptions: {
+      sourceType: "commonjs",
+      globals: {
+        ...globals.node,
+      },
+    },
+  },
+  {
     files: ["**/*.ts"],
     languageOptions: {
       parser: tsParser,

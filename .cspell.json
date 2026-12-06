@@ -11,6 +11,26 @@
   ],
   "language": "en",
   "noConfigSearch": true,
-  "words": ["megalinter", "oxsecurity"],
+  "words": [
+    "artipacked",
+    "certifi",
+    "hackathon",
+    "idna",
+    "isort",
+    "jsonlint",
+    "megalinter",
+    "octo",
+    "oxsecurity",
+    "pycache",
+    "pyrightconfig",
+    "pytest",
+    "shellcheck",
+    "shfmt",
+    "sqlfluff",
+    "stefanzweifel",
+    "trixie",
+    "venv",
+    "zizmor"
+  ],
   "version": "0.2"
 }

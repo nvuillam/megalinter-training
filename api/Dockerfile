@@ -1,6 +1,10 @@
-FROM python:latest
-RUN apt-get update && apt-get install -y curl
+FROM python:3.13-trixie
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends curl=8.14.* \
+    && rm -rf /var/lib/apt/lists/*
 COPY . /app
 WORKDIR /app
-RUN pip install -r requirements.txt
-CMD python -m patchwork.app
+RUN pip install --no-cache-dir -r requirements.txt \
+    && useradd --uid 10001 --create-home patchwork
+USER 10001
+CMD ["python", "-m", "patchwork.app"]
