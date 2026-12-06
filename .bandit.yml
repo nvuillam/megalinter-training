@@ -1,0 +1,5 @@
+# Bandit settings of Patchwork
+# B101 (assert_used) is skipped in the tests only: pytest relies on plain assert
+# statements, and tests never run with python -O, so asserts are never stripped there.
+assert_used:
+  skips: ["*/tests/*.py"]
