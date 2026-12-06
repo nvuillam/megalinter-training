@@ -4,14 +4,15 @@ import json
 import sys
 
 from .db import find_pull_requests
-from .scoring import suggest_reviewers
+from .scoring import DEFAULT_REVIEWER_COUNT, suggest_reviewers
 
 
-def handle_request(repo, author=None):
+def handle_request(repo, author=None, count=DEFAULT_REVIEWER_COUNT):
     if author == None:
         author = "unknown"
     pulls = find_pull_requests(repo)
-    return json.dumps({"repo": repo, "suggestions": suggest_reviewers(pulls, author)})
+    suggestions = suggest_reviewers(pulls, author, count)
+    return json.dumps({"repo": repo, "suggestions": suggestions})
 
 
 if __name__ == "__main__":
