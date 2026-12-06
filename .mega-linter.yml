@@ -33,12 +33,16 @@ FILTER_REGEX_EXCLUDE: (web/dist/|web/vendor/)
 ACTION_ZIZMOR_UNSECURED_ENV_VARIABLES:
   - GITHUB_TOKEN
 
-# Accepted lint debt: today's errors pass, one more fails. Lower each threshold as errors are fixed, remove it at 0
-COPYPASTE_JSCPD_DISABLE_ERRORS_IF_LESS_THAN: 2 # 1 clone today: web/src/drafts.ts copies fetchPulls of web/src/api.ts
-PYTHON_FLAKE8_DISABLE_ERRORS_IF_LESS_THAN: 3 # 2 errors today: long docstring and == None in api/patchwork/app.py
-PYTHON_RUFF_DISABLE_ERRORS_IF_LESS_THAN: 2 # 1 error today: == None in api/patchwork/app.py
-SPELL_CSPELL_DISABLE_ERRORS_IF_LESS_THAN: 3 # 2 errors today: 2 typos on line 25 of README.md
-TYPESCRIPT_ES_DISABLE_ERRORS_IF_LESS_THAN: 2 # 1 error today: unused refreshSeconds in web/src/main.ts
+# tflint --init downloads its plugins from the GitHub API: without the token it fails with HTTP 401
+TERRAFORM_TFLINT_UNSECURED_ENV_VARIABLES:
+  - GITHUB_TOKEN
+
+# pylint runs in its own venv: give it the libraries the API imports, or it reports E0401 (import-error)
+PYTHON_PYLINT_PRE_COMMANDS:
+  - command: pip install requests PyYAML
+    venv: pylint
+    continue_if_failed: false
+
 # lychee checks external websites: its count changes without any code change, it reports without blocking
 DISABLE_ERRORS_LINTERS:
   - SPELL_LYCHEE
