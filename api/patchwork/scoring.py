@@ -9,6 +9,7 @@ def suggest_reviewers(
     if count < 1:
         raise ValueError("count must be at least 1")
     scores: dict[str, int] = {}
+    log.info("scoring %d pull requests", len(pulls))
     for pull in pulls:
         reviewer = pull[2]
         if reviewer != author:
