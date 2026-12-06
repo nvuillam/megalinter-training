@@ -14,7 +14,7 @@ depends_on:
   ci: [gitHubActions]
   docs: [config-linters]
   hooks: [megalinter-native-incremental]
-source_rev: c2debeaa70a2
+source_rev: 8a4e4c184d2b
 ---
 
 # Laboratorio 2.10 - Proyecto final: un compañero de equipo añade un nuevo lenguaje
@@ -44,7 +44,7 @@ Objetivo: la pull request de Go abierta en su fork.
 1. Envíe:
 
     ```text title="Pídale a su agente"
-    Abra la pull request de Ravi del Laboratorio 2.10 con la CLI del curso:
+    Abra la pull request de Ravi:
     npx -y github:oxsecurity/megalinter-training teammate 2.10
     ```
 
@@ -64,24 +64,37 @@ Objetivo: el servicio Go fusionado con una comprobación en verde, sin ningún p
     - los linters de Go no están desactivados
     - los linters de Go que son lo bastante rápidos se ejecutan en su máquina (`NATIVE_LINTERS`), de
       modo que el hook del Laboratorio 2.8 también cubre Go
+    - ningún hallazgo de Go se acepta como deuda: ningún umbral para un linter de Go
+    - los últimos umbrales del Laboratorio 1.4 han desaparecido, o cada uno que queda tiene su motivo y el
+      recuento actual más uno (los hallazgos de hadolint y jscpd del Nivel 1 son buenos candidatos para
+      terminarlos ahora)
     - la comprobación de MegaLinter está en verde y la pull request está fusionada
 
 #### Por qué
 
 Un nuevo lenguaje es donde las configuraciones se deterioran: lo fácil es desactivar sus linters "por
-ahora". Se aplican todos los hábitos de este nivel: leer el informe, clasificar los hallazgos, corregir
-lo que es real, configurar lo que no encaja, mantener rápida la verificación local.
+ahora", o aceptar sus hallazgos como deuda el primer día. Se aplican todos los hábitos de este nivel:
+leer el informe, clasificar los hallazgos, corregir lo que es real, configurar lo que no encaja, mantener
+rápida la verificación local, y dejar menos deuda de la que encontró.
 
 #### Lo que debería ver ahora
 
 La pull request de Ravi fusionada, con una comprobación **MegaLinter** en verde, y linters de Go en
 `NATIVE_LINTERS`.
 
+Las claves que hay que leer:
+
+- **`GO_GOLANGCI_LINT`** (y `GO_REVIVE` si está activo) añadido a `NATIVE_LINTERS`: Go también se
+  comprueba en su máquina
+- **`.golangci.yml`**, si el agente configura golangci-lint: cada regla que desactiva, con un comentario
+- ningún **`GO_..._DISABLE_ERRORS_IF_LESS_THAN`**, y menos umbrales o ninguno que quede del Laboratorio 1.4
+
 ## Ha terminado el Nivel 2
 
 Ajustó lo que se ejecuta y dónde, excluyó lo que no es suyo, configuró en lugar de desactivar, trató los
 secretos y las dependencias vulnerables, dejó que MegaLinter corrigiera el formato, envió los informes
-adonde la gente mira e hizo que la respuesta fuera rápida: en el commit y en la CI.
+adonde la gente mira e hizo que la respuesta fuera rápida: en el commit y en la CI. Y la deuda que
+aceptó en el Nivel 1 está saldada.
 
 ## Si algo sale mal
 
@@ -93,7 +106,7 @@ adonde la gente mira e hizo que la respuesta fuera rápida: en el commit y en la
 ## Verifique su trabajo
 
 ```text title="Pídale a su agente"
-Verifique mi trabajo del Nivel 2 con la CLI del curso:
+Verifique mi trabajo del Nivel 2:
 npx -y github:oxsecurity/megalinter-training check --level 2
 ```
 

@@ -137,6 +137,7 @@
         "variables": [
           "DISABLE_LINTERS",
           "DISABLE",
+          "DISABLE_ERRORS_LINTERS",
           "PYTHON_BANDIT_ARGUMENTS"
         ],
         "runner_options": [
@@ -174,7 +175,8 @@
         ],
         "docs": [
           "config-linters",
-          "config-variables"
+          "config-variables",
+          "config-activation"
         ],
         "hooks": []
       },
@@ -380,6 +382,10 @@
         ],
         "linters": [
           "PYTHON_BANDIT",
+          "PYTHON_PYLINT",
+          "PYTHON_RUFF",
+          "PYTHON_FLAKE8",
+          "TYPESCRIPT_ES",
           "TERRAFORM_TFLINT",
           "REPOSITORY_CHECKOV",
           "KUBERNETES_KUBECONFORM",
@@ -1253,6 +1259,7 @@
         "lab-1-4"
       ],
       "DISABLE_ERRORS_LINTERS": [
+        "lab-1-4",
         "lab-2-4",
         "lab-3-9",
         "lab-3-13"
@@ -1519,14 +1526,19 @@
         "lab-2-6"
       ],
       "PYTHON_FLAKE8": [
-        "lab-1-4"
+        "lab-1-4",
+        "lab-2-4"
       ],
       "PYTHON_MYPY": [
         "lab-1-4",
         "lab-3-5"
       ],
+      "PYTHON_PYLINT": [
+        "lab-2-4"
+      ],
       "PYTHON_RUFF": [
         "lab-1-4",
+        "lab-2-4",
         "lab-3-10",
         "lab-3-13"
       ],
@@ -1572,7 +1584,8 @@
       ],
       "TYPESCRIPT_ES": [
         "lab-1-4",
-        "lab-2-2"
+        "lab-2-2",
+        "lab-2-4"
       ],
       "YAML_YAMLLINT": [
         "lab-1-4",
@@ -1638,6 +1651,7 @@
         "lab-1-1"
       ],
       "config-activation": [
+        "lab-1-4",
         "lab-2-4"
       ],
       "config-apply-fixes": [

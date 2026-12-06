@@ -14,7 +14,7 @@ depends_on:
   ci: []
   docs: [install-native]
   hooks: [megalinter-native-incremental, megalinter-native-full]
-source_rev: 9bfd79c12287
+source_rev: 3a3355e17344
 ---
 
 # Lab 2.8 - Des hooks pre-commit avec le mode natif
@@ -44,44 +44,70 @@ Objectif : un fichier `.pre-commit-config.yaml` commité, avec les hooks MegaLin
 1. Envoyez :
 
     ```text title="Demandez à votre agent"
-    Utilisez le skill megalinter-setup pour ajouter à ce dépôt les hooks pre-commit natifs
-    de MegaLinter : analyser les fichiers commités à chaque commit, et lancer la
-    vérification native complète au push. Installez pre-commit avec uv, installez les hooks
-    dans mon clone, et installez les linters natifs dont ils ont besoin. Ouvrez une pull
-    request avec la configuration.
+    Ajoutez des hooks pre-commit MegaLinter à ce dépôt, dans une pull request.
     ```
+
+2. Le skill `megalinter-setup` demande quand les hooks tournent. Répondez **Au commit et au push** : les
+   fichiers de chaque commit sont analysés au commit, et la vérification native complète tourne au push.
+   Il installe `pre-commit` avec `uv` s'il manque, puis les hooks dans votre clone.
 
 #### Pourquoi
 
 `megalinter-native-incremental` analyse les fichiers du commit avec les linters de `NATIVE_LINTERS`,
-applique leurs corrections, et bloque le commit en cas d'erreur. `megalinter-native-full` lance aussi,
-au push, les linters qui analysent tout le dépôt. Aucun des deux n'a besoin de Docker. Chaque coéquipier
+applique leurs corrections, et bloque le commit en cas d'erreur. `megalinter-native-full` lance la
+vérification native sur tout le dépôt, au push. Aucun des deux n'a besoin de Docker. Chaque coéquipier
 lance `pre-commit install` une fois dans son clone.
+
+Tant qu'aucune release de MegaLinter ne fournit ces hooks (v11), le skill les écrit comme des hooks locaux
+qui appellent `mega-linter-runner@beta`, jamais `rev: main`, une référence qui bouge sous vos pieds.
 
 <details markdown="1"><summary>Sous le capot : ce que l'agent a lancé</summary>
 
 ```text title="Ce que l'agent a lancé"
 uv tool install pre-commit
+pre-commit validate-config
 pre-commit install --hook-type pre-commit --hook-type pre-push
-npx mega-linter-runner@beta --install-linters
 ```
 
 ```yaml title="Config"
 repos:
-  - repo: https://github.com/oxsecurity/megalinter
-    rev: main # until v11 is released, then the v11 tag
+  - repo: local
     hooks:
       - id: megalinter-native-incremental
-        stages: [pre-commit]
+        name: MegaLinter native (files of the commit)
+        entry: npx --yes mega-linter-runner@beta --native --fix --env CLEAR_REPORT_FOLDER=true --env LOG_LEVEL=warning --filesonly
+        language: system
+        require_serial: true
+        stages:
+          - pre-commit
       - id: megalinter-native-full
-        stages: [pre-push]
+        name: MegaLinter native
+        entry: npx --yes mega-linter-runner@beta --native --fix --env CLEAR_REPORT_FOLDER=true --env LOG_LEVEL=warning
+        language: system
+        require_serial: true
+        stages:
+          - pre-push
 ```
 
 </details>
 
 #### Vous devriez maintenant voir
 
-Une pull request qui ajoute `.pre-commit-config.yaml`, et `pre-commit` installé dans votre clone.
+Une pull request qui ajoute `.pre-commit-config.yaml` (et `megalinter-reports/` dans `.gitignore`), et les
+hooks installés dans votre clone.
+
+Les clés à lire :
+
+- **`repo: local`** : les hooks lancent des commandes de votre machine, écrites dans ce fichier, au lieu
+  de hooks téléchargés depuis un dépôt à une `rev`
+- **`entry: npx --yes mega-linter-runner@beta --native --fix ...`** : la commande que lance chaque hook.
+  `--native` exécute les linters de `NATIVE_LINTERS` sans Docker, `--fix` applique leurs corrections
+- **`--filesonly`**, dans le premier hook seulement : ignore les linters qui analysent tout le dépôt, pour
+  qu'un commit soit vérifié en quelques secondes. pre-commit passe les fichiers du commit à la commande
+- **`stages: [pre-commit]`** et **`stages: [pre-push]`** : le moment où chaque hook tourne, sur
+  `git commit` ou sur `git push`
+- **`require_serial: true`** : pre-commit lance MegaLinter une seule fois avec tous les fichiers, au lieu
+  de plusieurs exécutions en parallèle
 
 ### 2. Regardez le hook refuser un mauvais commit
 
@@ -92,9 +118,8 @@ Objectif : voir le hook fonctionner, une fois, pour de vrai.
 1. Envoyez :
 
     ```text title="Demandez à votre agent"
-    Sur la branche de la pull request, ajoutez un script shell scripts/hello.sh qui affiche
-    son premier argument sans guillemets (echo $1), et essayez de le commiter. Montrez-moi ce que
-    dit le hook, puis corrigez le script et commitez à nouveau.
+    Ajoutez un script scripts/hello.sh qui lance echo $1, et commitez-le. Montrez-moi ce que
+    dit le hook, puis corrigez-le et commitez à nouveau.
     ```
 
 #### Pourquoi
@@ -102,6 +127,10 @@ Objectif : voir le hook fonctionner, une fois, pour de vrai.
 Un hook que vous n'avez jamais vu échouer est un hook auquel vous ne faites pas confiance. Celui-ci
 lance shellcheck sur le nouveau script et refuse le commit, en quelques secondes, avant que quoi que ce
 soit n'arrive en CI.
+
+Le hook ne voit que les fichiers du commit. Une nouvelle erreur dans un linter qui a encore un seuil du
+Lab 1.4 peut y rester sous ce seuil, et la CI, qui compte sur tout le dépôt, la refuse : une raison de
+plus d'avoir remboursé la dette.
 
 #### Vous devriez maintenant voir
 
@@ -124,13 +153,14 @@ Objectif : la configuration des hooks sur `main`.
 
 - **Le hook dit qu'un linter n'est pas installé** : un hook ne peut pas poser de questions, les linters
   sont donc installés à l'avance. Demandez à votre agent de relancer `--install-linters`
-- **`rev: main` vous inquiète** : c'est correct tant que la v11 est en beta. Une fois la v11 publiée,
-  épinglez le tag `v11`. Le Lab 3.12 automatise ce genre de mise à jour
+- **L'agent écrit `rev: main`** : refusez, c'est une référence qui bouge. Jusqu'à la publication de la
+  v11, les hooks sont des hooks locaux qui appellent `mega-linter-runner@beta` ; ensuite, ils épinglent un
+  tag de release. Le Lab 3.12 automatise ce genre de mise à jour
 
 ## Vérifiez votre travail
 
 ```text title="Demandez à votre agent"
-Vérifiez mon travail sur le Lab 2.8 avec la CLI du cours :
+Vérifiez mon travail sur le Lab 2.8 :
 npx -y github:oxsecurity/megalinter-training check --lab 2.8
 ```
 

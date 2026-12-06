@@ -42,7 +42,7 @@ Goal: the Go pull request open in your fork.
 1. Send:
 
     ```text title="Ask your agent"
-    Open Ravi's pull request for Lab 2.10 with the course CLI:
+    Open Ravi's pull request:
     npx -y github:oxsecurity/megalinter-training teammate 2.10
     ```
 
@@ -62,23 +62,34 @@ Goal: the Go service merged with a green check, no problem hidden.
     - Go linters are not disabled
     - the Go linters that are fast enough run on your machine (`NATIVE_LINTERS`), so the hook of
       Lab 2.8 covers Go too
+    - no Go finding is accepted as debt: no threshold for a Go linter
+    - the last thresholds of Lab 1.4 are gone, or each one left has its reason and the current count plus
+      one (the hadolint and jscpd findings of Level 1 are good candidates to finish now)
     - the MegaLinter check is green and the pull request is merged
 
 #### Why
 
-A new language is where setups rot: the easy way is to disable its linters "for now". Every habit of
-this level applies: read the report, sort the findings, fix what is real, configure what does not fit,
-keep the local check fast.
+A new language is where setups rot: the easy way is to disable its linters "for now", or to accept its
+findings as debt on the first day. Every habit of this level applies: read the report, sort the findings,
+fix what is real, configure what does not fit, keep the local check fast, and leave less debt than you
+found.
 
 #### You should now see
 
 Ravi's pull request merged, with a green **MegaLinter** check, and Go linters in `NATIVE_LINTERS`.
 
+The keys to read:
+
+- **`GO_GOLANGCI_LINT`** (and `GO_REVIVE` if it is active) added to `NATIVE_LINTERS`: Go is checked on
+  your machine too
+- **`.golangci.yml`**, if the agent configures golangci-lint: each rule it turns off, with a comment
+- no **`GO_..._DISABLE_ERRORS_IF_LESS_THAN`**, and fewer or no thresholds left from Lab 1.4
+
 ## You finished Level 2
 
 You tuned what runs where, excluded what is not yours, configured instead of disabling, handled
 secrets and vulnerable dependencies, let MegaLinter fix formatting, sent reports where people look, and
-made the feedback fast: on commit and in CI.
+made the feedback fast: on commit and in CI. And the debt you accepted in Level 1 is paid back.
 
 ## If it goes wrong
 
@@ -90,7 +101,7 @@ made the feedback fast: on commit and in CI.
 ## Check your work
 
 ```text title="Ask your agent"
-Check my work on Level 2 with the course CLI:
+Check my work on Level 2:
 npx -y github:oxsecurity/megalinter-training check --level 2
 ```
 

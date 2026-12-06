@@ -8,6 +8,14 @@
   **A required check on every repository**: your agent writes the ruleset that makes the MegaLinter
   check required, through the GitHub API
 - The Level 3 check, the claim command and the claim form no longer ask for a GitLab project URL
+- Levels 1 and 2 prompts are short, natural requests: the labs say what to answer when the MegaLinter
+  skills ask a question
+- Lab 1.4 reaches a green baseline without fixing everything: what can not wait is fixed, the rest is
+  accepted as debt that can not grow, with per-linter `<LINTER_KEY>_DISABLE_ERRORS_IF_LESS_THAN`
+  thresholds. Level 2 pays that debt back, one lab at a time
+- Lab 2.6 follows the MegaLinter skills: the auto-fix commit is pushed again with a robot prefix to start
+  the checks. Lab 2.8 sets the pre-commit hooks up as the setup skill does until v11 ships them
+- The practice code of Level 2 no longer triggers findings no lab plans (v8r, flake8, mypy)
 
 ## 2026-12-05
 

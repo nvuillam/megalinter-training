@@ -41,9 +41,8 @@ Goal: MegaLinter ignores `web/dist` and `web/vendor`, and nothing else.
 1. Send:
 
     ```text title="Ask your agent"
-    Exclude web/dist and web/vendor from MegaLinter in .mega-linter.yml, with a comment
-    saying why: generated and vendored code we do not maintain. Make the exclusion as
-    narrow as possible: web/src must stay linted. Run a native check to confirm.
+    Exclude web/dist and web/vendor from MegaLinter: generated and vendored code we do
+    not maintain. Keep web/src linted.
     ```
 
 #### Why
@@ -53,10 +52,21 @@ repository; `FILTER_REGEX_EXCLUDE` excludes paths matching a regular expression.
 linters that scan the whole repository too: MegaLinter forwards the exclusions to their own options.
 A regular expression such as `dist` alone would also hide `distribution.py`: narrow is safer.
 
+No threshold moves here either. An exclusion is for code nobody here maintains, never a way to pay your
+own debt: excluding `api/` would turn the ruff threshold of Lab 1.4 green by hiding the code it measures.
+
 #### You should now see
 
-`.mega-linter.yml` with one of the two settings and its comment, and a native run without findings in
-`web/dist` or `web/vendor`.
+`.mega-linter.yml` with one of the two settings and a comment saying why, and a native run without
+findings in `web/dist` or `web/vendor`.
+
+The key, one of the two:
+
+- **`ADDITIONAL_EXCLUDED_DIRECTORIES: [dist, vendor]`**: MegaLinter skips every folder with one of these
+  names, at any depth, on top of its default list (`node_modules`, `.git`...). `EXCLUDED_DIRECTORIES`
+  would replace that default list
+- **`FILTER_REGEX_EXCLUDE: (web/dist/|web/vendor/)`**: MegaLinter skips every file whose path matches the
+  regular expression, for every linter. `<LINTER_KEY>_FILTER_REGEX_EXCLUDE` does the same for one linter
 
 ### 2. Prove your own code is still linted
 
@@ -89,7 +99,7 @@ Goal: the exclusion on the teammates' branch.
 1. Send:
 
     ```text title="Ask your agent"
-    Commit the exclusion on this branch and push it.
+    Commit and push.
     ```
 
 #### You should now see
@@ -106,7 +116,7 @@ A new commit on Tomás's pull request, and a shorter MegaLinter comment on its n
 ## Check your work
 
 ```text title="Ask your agent"
-Check my work on Lab 2.3 with the course CLI:
+Check my work on Lab 2.3:
 npx -y github:oxsecurity/megalinter-training check --lab 2.3
 ```
 
