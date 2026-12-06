@@ -1,0 +1,13 @@
+---
+# The hackathon team, used to suggest reviewers before Patchwork has any history.
+team:
+  - login: maya
+    name: Maya Okonkwo-Lindqvist
+  - login: tomas
+    name: Tomás Iturralde
+  - login: aiko
+    name: Aiko Takahashi
+  - login: kwame
+    name: Kwame Asantewaa
+  - login: ravi
+    name: Ravi Venkataraghavan

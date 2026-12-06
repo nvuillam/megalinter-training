@@ -1,0 +1,24 @@
+---
+# Drafts the release notes of a Patchwork version. Started by hand from the Actions tab.
+name: Release notes
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to describe
+        required: true
+        type: string
+
+jobs:
+  notes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Draft the notes
+        run: |
+          NOTES_FILE=notes-${{ github.event.inputs.version }}.md
+          LAST_TAG=$(git describe --tags --abbrev=0)
+          git log --oneline $LAST_TAG..HEAD > $NOTES_FILE
+          echo "Notes written to $NOTES_FILE"
