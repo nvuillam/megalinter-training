@@ -7,8 +7,8 @@
     "build": "tsc -p ."
   },
   "dependencies": {
-    "axios": "0.21.1",
-    "lodash": "4.17.15"
+    "axios": "1.22.0",
+    "lodash": "4.18.1"
   },
   "devDependencies": {
     "typescript": "5.9.3"
