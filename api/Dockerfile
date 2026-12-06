@@ -7,4 +7,6 @@ WORKDIR /app
 RUN pip install --no-cache-dir -r requirements.txt \
     && useradd --uid 10001 --create-home patchwork
 USER 10001
+# The image runs a one-shot command that exits: there is no server for a health check to probe
+HEALTHCHECK NONE
 CMD ["python", "-m", "patchwork.app"]
