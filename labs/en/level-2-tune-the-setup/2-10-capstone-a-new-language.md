@@ -14,6 +14,12 @@ depends_on:
   ci: [gitHubActions]
   docs: [config-linters]
   hooks: [megalinter-native-incremental]
+screenshots:
+  - annotated/web/pr-go-errors
+  - annotated/agent/2-10-fixes
+  - annotated/web/pr-go-green
+  - annotated/agent/2-10-claim
+  - annotated/web/claim-form-2
 ---
 
 # Lab 2.10 - Capstone: a teammate adds a new language
@@ -48,7 +54,11 @@ Goal: the Go pull request open in your fork.
 
 #### You should now see
 
-A pull request "Add the daily digest notifier (Go)" with a MegaLinter check running.
+A pull request "Add the daily digest notifier (Go)" with a MegaLinter check running. Its comment **(1)**
+shows what Ravi brings: golangci-lint **(2)** and revive **(3)** report the Go code, and osv-scanner **(4)**
+the vulnerabilities of the Go version his `go.mod` asks for.
+
+![The first MegaLinter comment of Ravi's pull request: golangci-lint, revive and osv-scanner in error](../../_assets/annotated/web/pr-go-errors.png)
 
 ### 2. Make it green, your way
 
@@ -78,12 +88,27 @@ found.
 
 #### You should now see
 
-Ravi's pull request merged, with a green **MegaLinter** check, and Go linters in `NATIVE_LINTERS`.
+For example, with this prompt **(5)**:
+
+```text title="Ask your agent"
+Make Ravi's pull request green, then merge it. Fix or justify every Go finding,
+keep the Go linters active, run the fast ones natively, and leave no threshold.
+```
+
+The agent fixes each finding and tells how in a table **(6)**: the fix of golangci-lint's finding also
+repairs a bug it did not name, a body that was never sent. It adds `GO_REVIVE` to `NATIVE_LINTERS` **(7)**,
+and explains why golangci-lint stays in CI on this machine **(8)**.
+
+![VS Code shows NATIVE_LINTERS with GO_REVIVE added, beside the agent's table of the Go fixes](../../_assets/annotated/agent/2-10-fixes.png)
+
+Ravi's pull request merged, with a green **MegaLinter** check **(9)**: both Go linters active **(10)**.
+
+![The green MegaLinter comment of Ravi's pull request, golangci-lint and revive included](../../_assets/annotated/web/pr-go-green.png)
 
 The keys to read:
 
-- **`GO_GOLANGCI_LINT`** (and `GO_REVIVE` if it is active) added to `NATIVE_LINTERS`: Go is checked on
-  your machine too
+- **`GO_REVIVE`** added to `NATIVE_LINTERS`: Go is checked on your machine too. **`GO_GOLANGCI_LINT`**
+  joins it when your machine has a Go at least as recent as the one golangci-lint is built with
 - **`.golangci.yml`**, if the agent configures golangci-lint: each rule it turns off, with a comment
 - no **`_DISABLE_ERRORS_IF_LESS_THAN`** left, for Go or any other linter: the first error of every linter
   but lychee fails the run again
@@ -98,6 +123,8 @@ made the feedback fast: on commit and in CI. And the debt you accepted in Level 
 
 - **revive asks for a comment on an exported name**: write one that starts with the name, as Go
   documentation does. Make the name unexported only if no other package uses it
+- **golangci-lint fails on your machine and passes in CI**: it loads the packages with your Go, which is
+  older than `go.mod` asks for. Install a recent Go, or keep golangci-lint in CI only
 - **A finding about an unchecked error looks pointless**: decide whether the error can really be
   ignored, then handle it explicitly in the code, which is the Go way
 
@@ -108,12 +135,22 @@ Check my work on Level 2:
 npx -y github:oxsecurity/megalinter-training check --level 2
 ```
 
-Then claim your **MegaLinter Setup Expert** badge:
+When every lab passes, claim your **MegaLinter Setup Expert** badge **(11)**:
 
 ```text title="Ask your agent"
 Give me the link to claim my Level 2 badge:
 npx -y github:oxsecurity/megalinter-training claim --level 2
 ```
+
+The agent gives you the link of the claim form **(12)**:
+
+![Claude Code runs the claim command, which prints the link of the claim form for Level 2](../../_assets/annotated/agent/2-10-claim.png)
+
+Open the link, pick **Level 2** **(13)** in the list (a Level 2 claim also checks Level 1), add your LinkedIn
+profile URL **(14)** if you want the badge on it, tick the box under **About the badge** **(15)**, and click
+**Create** **(16)**. The audit answers in the issue within a few minutes.
+
+![The badge claim form on GitHub with Level 2 picked: the level list, your fork, the LinkedIn URL, the About the badge box and Create](../../_assets/annotated/web/claim-form-2.png)
 
 ## Go deeper
 

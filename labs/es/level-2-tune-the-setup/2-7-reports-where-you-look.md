@@ -14,7 +14,11 @@ depends_on:
   ci: [gitHubActions]
   docs: [reporters]
   hooks: []
-source_rev: c39e208edcad
+screenshots:
+  - annotated/web/pr-sarif-files
+  - annotated/web/code-scanning
+  - annotated/agent/2-7-reporters
+source_rev: "4c13e01c7d7e"
 ---
 
 # Laboratorio 2.7 - Informes donde usted mira
@@ -74,15 +78,18 @@ permissions:
 
 #### Lo que debería ver ahora
 
-El workflow define `SARIF_REPORTER: true` (o lo hace `.mega-linter.yml`) y tiene un paso de subida.
+El workflow define `SARIF_REPORTER: true` (o lo hace `.mega-linter.yml`) y tiene un paso de subida. En la
+pestaña **Files changed** de la pull request:
+
+![Los archivos modificados por la pull request: el permiso security-events y el paso de subida en el workflow, SARIF_REPORTER en .mega-linter.yml](../../_assets/annotated/web/pr-sarif-files.png)
 
 Las claves que hay que leer:
 
-- **`SARIF_REPORTER: true`**: MegaLinter escribe `megalinter-reports/megalinter-report.sarif`, todos los
-  hallazgos de todos los linters en SARIF, el formato que lee el code scanning de GitHub
-- **`github/codeql-action/upload-sarif`**: el paso que envía ese archivo a la pestaña Security, con
-  `if: always()` para que una ejecución en rojo también envíe sus hallazgos
-- **`security-events: write`** en los `permissions` del job: permite al paso enviarlos
+- **`SARIF_REPORTER: true`** **(3)**: MegaLinter escribe `megalinter-reports/megalinter-report.sarif`,
+  todos los hallazgos de todos los linters en SARIF, el formato que lee el code scanning de GitHub
+- **`github/codeql-action/upload-sarif`** **(2)**: el paso que envía ese archivo a la pestaña Security,
+  con `if: success() || failure()` para que una ejecución en rojo también envíe sus hallazgos
+- **`security-events: write`** **(1)** en los `permissions` del job: permite al paso enviarlos
 
 ### 2. Lea la pestaña Security
 
@@ -101,7 +108,20 @@ un laboratorio posterior cierra su alerta.
 
 #### Lo que debería ver ahora
 
-La página de code scanning con **MegaLinter** entre las herramientas, bajo **Tool**.
+La página de code scanning lista los resultados que MegaLinter envió desde `main`:
+
+![Las alertas de code scanning de main, todas detectadas por MegaLinter: un enlace roto, avisos de YAML y controles de infraestructura](../../_assets/annotated/web/code-scanning.png)
+
+Las claves que hay que leer:
+
+- **Tool** **(4)**: una sola herramienta, **MegaLinter**. Los resultados de todos los linters llegan en un
+  único envío, y la regla de cada alerta empieza por la clave del linter (`SPELL_LYCHEE/broken-link`,
+  `REPOSITORY_CHECKOV/CKV_AWS_18`)
+- **El enlace roto** **(5)**: un **Error**, y sin embargo `main` está en verde. lychee está en
+  `DISABLE_ERRORS_LINTERS`: informa sin bloquear, y la pestaña Security mantiene el resultado a la vista
+- **Detected by MegaLinter** **(6)**, con el archivo y la línea del resultado
+- **Los controles de infraestructura** **(7)**: avisos de checkov sobre `infra/terraform/main.tf`, que
+  tampoco bloquean. Abra uno para leer la regla, su ayuda y la línea
 
 ### 3. Lea los ajustes del comentario de pull request
 
@@ -123,13 +143,35 @@ Conocerlos le indica dónde mirar.
 
 #### Lo que debería ver ahora
 
-Como mínimo la consola, el comentario de GitHub (un comentario, actualizado en cada ejecución; el
-workflow del instalador se ejecuta en `push` y en `pull_request`, y cuando ambas ejecuciones terminan a
-la vez, cada una puede publicar el suyo), los informes en archivo en `megalinter-reports/`, y SARIF.
+El agente lista los reporters que se ejecutaron en la última ejecución de CI, y lo que escribe cada uno:
+
+![La respuesta del agente: una tabla de los reporters activos, junto a .mega-linter.yml abierto en SARIF_REPORTER](../../_assets/annotated/agent/2-7-reporters.png)
+
+Las claves que hay que leer:
+
+- **Su pregunta** **(8)**
+- **Console** **(9)**: los resultados de cada linter y la tabla resumen, en el log del job
+- **SARIF** **(10)**: un archivo por linter, fusionados en `megalinter-reports/megalinter-report.sarif`, el
+  archivo que el workflow envía a la pestaña Security. Está activo gracias a **`SARIF_REPORTER: true`** **(12)**
+- **GitHub comment** **(11)**: la tabla de resultados en la pull request, un comentario actualizado en cada
+  ejecución. El workflow del instalador se ejecuta en `push` y en `pull_request`: cuando ambas ejecuciones
+  terminan a la vez, cada una puede publicar el suyo
+
+La respuesta nombra también los informes en archivo de `megalinter-reports/` (los logs de texto, el resumen
+Markdown mostrado como resumen del job, la configuración del IDE) y los reporters que siguen inactivos
+(e-mail, API, JSON).
 
 ## Si algo sale mal
 
 - **"Resource not accessible by integration" al subir**: al job le falta `security-events: write`
+- **"No more than 25 items are allowed"** al subir: GitHub acepta como máximo 25 ejecuciones SARIF en
+  una misma subida, y las versiones de MegaLinter anteriores a la corrección de
+  [#9784](https://github.com/oxsecurity/megalinter/pull/9784) escribían una ejecución por linter. Use
+  la imagen beta, que escribe una sola ejecución **MegaLinter**
+- **Ninguna alerta de zizmor en la pestaña Security**, y `[Sarif] ERROR: there is no SARIF output file found`
+  para ACTION_ZIZMOR en el log: con `APPLY_FIXES`, `zizmor --fix` escribe un mensaje en medio de su SARIF, y
+  MegaLinter lo descartaba. Corregido por [#9786](https://github.com/oxsecurity/megalinter/pull/9786): use
+  la imagen beta una vez fusionada la corrección. Los resultados de los demás linters no se ven afectados
 - **"Code scanning is not enabled"**: su fork es privado. El curso lo necesita público
 
 ## Verifique su trabajo
