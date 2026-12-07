@@ -606,7 +606,7 @@
       "frozen": "Lab 2.5 step 3: the teammate pull request, green and not merged yet"
     },
     "web/pr-fix-commits.png": {
-      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/5/commits",
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/6/commits",
       "viewport": [
         1440,
         1200
@@ -623,13 +623,25 @@
         },
         {
           "setText": [
-            "xpath=(//li[.//*[contains(text(),'Add a badly formatted Python helper')]]//*[normalize-space(text())='4 / 4'])[1]",
+            "xpath=(//li[.//*[contains(text(),'Add a deliberately badly formatted format helper')] and not(.//li)]//*[normalize-space(text())='2 / 4'])[1]",
+            "0 / 2"
+          ]
+        },
+        {
+          "setText": [
+            "xpath=(//li[.//*[contains(text(),'Rename ambiguous variable in format helper')] and not(.//li)]//*[normalize-space(text())='4 / 4'])[1]",
             "2 / 2"
           ]
         },
         {
           "setText": [
-            "xpath=(//li[.//*[contains(text(),'Run MegaLinter on the formatted helper')]]//*[normalize-space(text())='4 / 4'])[1]",
+            "xpath=(//li[.//*[contains(text(),'Trigger MegaLinter on the fix commit')] and not(.//li)]//*[normalize-space(text())='4 / 4'])[1]",
+            "2 / 2"
+          ]
+        },
+        {
+          "setText": [
+            "xpath=(//li[.//*[contains(text(),'Trigger MegaLinter on the second fix commit')] and not(.//li)]//*[normalize-space(text())='4 / 4'])[1]",
             "2 / 2"
           ]
         },
@@ -643,14 +655,14 @@
       "clip": {
         "selectors": [
           "h1",
-          "xpath=//li[.//*[contains(text(),\"Run MegaLinter on the formatted helper\")] and not(.//li)]"
+          "xpath=//li[.//*[contains(text(),\"Trigger MegaLinter on the second fix commit\")] and not(.//li)]"
         ],
         "pad": 16
       },
       "pills": [
         {
           "n": 6,
-          "selector": "xpath=//li[.//*[contains(text(),\"Add a badly formatted Python helper\")] and not(.//li)]"
+          "selector": "xpath=//li[.//*[contains(text(),\"Add a deliberately badly formatted format helper\")] and not(.//li)]"
         },
         {
           "n": 7,
@@ -658,13 +670,13 @@
         },
         {
           "n": 8,
-          "selector": "xpath=//li[.//*[contains(text(),\"Run MegaLinter on the formatted helper\")] and not(.//li)]"
+          "selector": "xpath=//li[.//*[contains(text(),\"Trigger MegaLinter on the fix commit\")] and not(.//li)]"
         }
       ],
       "frozen": "Lab 2.6 step 3: the commits of the formatting pull request, before it is merged"
     },
     "web/pr-sarif-files.png": {
-      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/6/files",
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/7/files",
       "viewport": [
         1440,
         1600
@@ -678,8 +690,8 @@
         },
         {
           "setText": [
-            "xpath=(//a[contains(@href,'/checks')]//*[normalize-space(text())='4'])[1]",
-            "2"
+            "xpath=(//a[contains(@href,'/checks')]//*[normalize-space(text())='5'])[1]",
+            "3"
           ]
         }
       ],
@@ -702,14 +714,14 @@
         {
           "n": 2,
           "selectors": [
-            "text=# Send MegaLinter findings to the GitHub Security tab",
+            "text=# Send MegaLinter findings (SARIF report) to the GitHub Security tab",
             "text=sarif_file: megalinter-reports/megalinter-report.sarif"
           ]
         },
         {
           "n": 3,
           "selectors": [
-            "text=# Write megalinter-reports/megalinter-report.sarif",
+            "text=# Generate the SARIF report, uploaded to the GitHub Security tab by the workflow",
             "text=SARIF_REPORTER: true"
           ]
         }
@@ -717,7 +729,7 @@
       "frozen": "Lab 2.7 step 1: the files of the SARIF pull request"
     },
     "web/pr-hooks-green.png": {
-      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/8",
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/9",
       "viewport": [
         1440,
         2000
@@ -748,7 +760,7 @@
       "frozen": "Lab 2.8 step 3: the MegaLinter comment of the hooks pull request"
     },
     "web/pr-diff-green.png": {
-      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/9",
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/10",
       "viewport": [
         1440,
         2000
@@ -783,7 +795,7 @@
       "frozen": "Lab 2.9 step 1: the MegaLinter comment of the pull request that lints only the changed files"
     },
     "web/pr-go-errors.png": {
-      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/10",
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/11",
       "viewport": [
         1440,
         2000
@@ -828,7 +840,7 @@
       "frozen": "Lab 2.10 step 1: the first MegaLinter comment of Ravi's Go pull request"
     },
     "web/pr-go-green.png": {
-      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/10",
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/11",
       "viewport": [
         1440,
         2000
@@ -938,6 +950,167 @@
         }
       ],
       "frozen": "Lab 2.10: the claim form with Level 2 picked"
+    },
+    "web/cli-required.png": {
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training-cli/pull/2",
+      "steps": [
+        {
+          "wait": "[data-testid='mergebox-partial']"
+        },
+        {
+          "remove": "[data-testid='mergebox-partial'] li:has-text('Socket Security')"
+        },
+        {
+          "remove": "[data-testid='mergebox-partial'] div:has(> div[class*='groupHeader']:has-text('successful checks'))"
+        },
+        {
+          "setText": [
+            "[data-testid='mergebox-partial'] p:has-text('successful checks')",
+            "3 failing checks"
+          ]
+        },
+        {
+          "scrollTop": "[data-testid='mergebox-partial']"
+        }
+      ],
+      "clip": {
+        "selectors": [
+          "[data-testid='mergebox-partial']"
+        ],
+        "pad": 6
+      },
+      "pills": [
+        {
+          "n": 1,
+          "selector": "[data-testid='mergebox-partial'] :text-is('Required') >> nth=1"
+        },
+        {
+          "n": 2,
+          "selector": "button:has-text('Merge pull request')"
+        }
+      ],
+      "frozen": "Lab 3.3 step 1: the setup pull request of megalinter-training-cli, red, after the ruleset requires MegaLinter"
+    },
+    "web/cli-required-green.png": {
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training-cli/pull/2",
+      "steps": [
+        {
+          "wait": "[data-testid='mergebox-partial']"
+        },
+        {
+          "click": "[data-testid='mergebox-partial'] button[class*='button__'][aria-expanded='false']"
+        },
+        {
+          "wait": 1500
+        },
+        {
+          "remove": "[data-testid='mergebox-partial'] li:has-text('Socket Security')"
+        },
+        {
+          "setText": [
+            "[data-testid='mergebox-partial'] p:has-text('successful checks')",
+            "3 successful checks"
+          ]
+        },
+        {
+          "scrollTop": "[data-testid='mergebox-partial']"
+        }
+      ],
+      "clip": {
+        "selectors": [
+          "[data-testid='mergebox-partial']"
+        ],
+        "pad": 6
+      },
+      "pills": [
+        {
+          "n": 3,
+          "selector": "h3:has-text('All checks have passed')"
+        },
+        {
+          "n": 4,
+          "selector": "[data-testid='mergebox-partial'] :text-is('Required') >> nth=1"
+        },
+        {
+          "n": 5,
+          "selector": "button:has-text('Merge pull request')"
+        }
+      ],
+      "frozen": "Lab 3.3 step 2: the setup pull request of megalinter-training-cli, green, not merged yet"
+    },
+    "web/flavor-package.png": {
+      "url": "https://github.com/users/{{FORK_OWNER}}/packages/container/package/megalinter-custom-flavor-patchwork%2Fmegalinter-custom-flavor",
+      "viewport": [
+        1280,
+        900
+      ],
+      "steps": [
+        {
+          "wait": "h1.mb-2"
+        },
+        {
+          "scrollTop": "h1.mb-2"
+        }
+      ],
+      "clip": {
+        "selectors": [
+          "h1.mb-2",
+          "clipboard-copy:has-text('docker pull') >> visible=true"
+        ],
+        "pad": 14
+      },
+      "pills": [
+        {
+          "n": 5,
+          "selector": "h1.mb-2 span.Label:has-text('Public')"
+        },
+        {
+          "n": 6,
+          "selector": "clipboard-copy:has-text('docker pull') >> visible=true"
+        }
+      ],
+      "frozen": "Lab 3.6 step 2: the custom flavor package of the walk's account, once built"
+    },
+    "web/legacy-debt.png": {
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training-legacy/pull/2",
+      "viewport": [
+        1440,
+        2000
+      ],
+      "steps": [
+        {
+          "scrollTop": "xpath=//h2[contains(.,'MegaLinter analysis')]"
+        },
+        {
+          "wait": 2000
+        }
+      ],
+      "clip": {
+        "selectors": [
+          "xpath=//h2[contains(.,'MegaLinter analysis')]",
+          "xpath=((//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='betterleaks']])[1]",
+          "xpath=((//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='trivy']])[1]",
+          "xpath=((//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='cspell']])[1]"
+        ],
+        "pad": 14,
+        "x": 160,
+        "width": 840
+      },
+      "pills": [
+        {
+          "n": 3,
+          "selector": "xpath=//h2[contains(.,'MegaLinter analysis')]"
+        },
+        {
+          "n": 4,
+          "selectors": [
+            "xpath=((//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='betterleaks']])[1]",
+            "xpath=((//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='trivy']])[1]",
+            "xpath=((//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='cspell']])[1]"
+          ]
+        }
+      ],
+      "frozen": "Lab 3.9 step 2: the setup pull request of megalinter-training-legacy, green, the linters in debt as warnings"
     }
   }
 }
