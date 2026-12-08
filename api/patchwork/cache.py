@@ -1,4 +1,5 @@
 """Caches the reviewer suggestions of a repository for a few minutes."""
+
 import hashlib
 import time
 
@@ -8,12 +9,12 @@ _CACHE: dict[str, tuple[float, list]] = {}
 
 
 def cache_key(repo, author):
-    return hashlib.md5(f"{repo}:{author}".encode()).hexdigest()
+    return hashlib.sha256(f"{repo}:{author}".encode()).hexdigest()
 
 
 def load_rules(path):
     with open(path, encoding="utf-8") as rules:
-        return yaml.load(rules)
+        return yaml.safe_load(rules)
 
 
 def remember(repo, author, suggestions):

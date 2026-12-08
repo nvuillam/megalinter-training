@@ -4,12 +4,6 @@
   "ignore": [
     "**/node_modules/**",
     "**/.git/**",
-    "**/.rbenv/**",
-    "**/.venv/**",
-    "**/*cache*/**",
-    "**/.github/**",
-    "**/.idea/**",
-    "**/report/**",
-    "**/*.svg"
+    "**/.github/workflows/mega-linter.yml"
   ]
 }

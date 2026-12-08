@@ -65,7 +65,8 @@ jobs:
           #   - Push another commit on the branch to trigger workflows again.
           # Only define `secrets.PAT` if you fully understand the trade-off.
           token: ${{ secrets.PAT || secrets.GITHUB_TOKEN }}
-          # persist-credentials: false # Comment this line and uncomment the next one if you use APPLY_FIXES
+          # Credentials stay after checkout because APPLY_FIXES_MODE is commit:
+          # the step that pushes the fixes needs them
           persist-credentials: true # zizmor: ignore[artipacked]
 
           # If you use VALIDATE_ALL_CODEBASE = true, you can remove this line to

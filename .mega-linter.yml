@@ -27,6 +27,11 @@ FILTER_REGEX_EXCLUDE: (web/dist/|web/vendor/)
 
 SHOW_ELAPSED_TIME: true
 
+# Paths ignored by .jscpd.json, which accepts no comment:
+# - node_modules: third-party code
+# - .git: Git internals
+# - .github/workflows/mega-linter.yml: comes from the MegaLinter template, whose steps repeat their conditions
+
 # Uncomment if you want MegaLinter to detect errors but not block CI to pass
 # DISABLE_ERRORS: true
 
@@ -57,12 +62,11 @@ NATIVE_LINTERS:
   - YAML_PRETTIER
   - YAML_YAMLLINT
 
-# Accepted lint debt: today's errors pass, one more fails. Lower each threshold as errors are fixed, remove it at 0
-COPYPASTE_JSCPD_DISABLE_ERRORS_IF_LESS_THAN: 2 # 1 today: drafts.ts duplicates api.ts
-PYTHON_FLAKE8_DISABLE_ERRORS_IF_LESS_THAN: 3 # 2 today: long line and "== None" in app.py
-PYTHON_RUFF_DISABLE_ERRORS_IF_LESS_THAN: 2 # 1 today: "== None" in app.py
-SPELL_CSPELL_DISABLE_ERRORS_IF_LESS_THAN: 3 # 2 today: typos in README.md
-TYPESCRIPT_ES_DISABLE_ERRORS_IF_LESS_THAN: 2 # 1 today: unused variable in main.ts
+# MegaLinter does not install the project's dependencies: pylint needs them to resolve the imports
+PYTHON_PYLINT_PRE_COMMANDS:
+  - command: pip install requests pyyaml
+    venv: pylint
+    continue_if_failed: false
 
 # lychee checks external websites: its count can change without any code change, so it reports without blocking
 DISABLE_ERRORS_LINTERS:
