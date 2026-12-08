@@ -9,8 +9,9 @@ type Message struct {
 	Pulls    []string
 }
 
+// Render returns the text of the digest.
 func Render(m Message) string {
-	text := fmt.Sprintf("Hello %s, %d pull requests wait for you:\n", m.Reviewer, m.Pulls)
+	text := fmt.Sprintf("Hello %s, %d pull requests wait for you:\n", m.Reviewer, len(m.Pulls))
 	for _, pull := range m.Pulls {
 		text += "- " + pull + "\n"
 	}
