@@ -76,9 +76,9 @@ jobs:
       # MegaLinter
       - name: MegaLinter
 
-        # You can override MegaLinter flavor used to have faster performances
-        # More info at https://megalinter.io/latest/flavors/
-        uses: oxsecurity/megalinter@331108469f4b174c6ad77f8231249b331bcdb056 # beta
+        # Patchwork custom flavor: only the linters this repository uses
+        # https://github.com/nvuillam/megalinter-custom-flavor-patchwork
+        uses: nvuillam/megalinter-custom-flavor-patchwork@e4fa1e9eee98f9194ccc1a552d109df65d0c57f3 # main
 
         id: ml
 
