@@ -70,3 +70,23 @@ PYTHON_PYLINT_PRE_COMMANDS:
   - command: pip install requests pyyaml
     venv: pylint
     continue_if_failed: false
+
+# MegaLinter does not install the project's dependencies: mypy needs them, and the stubs of the untyped ones, to check their types
+PYTHON_MYPY_PRE_COMMANDS:
+  # No "venv: mypy" here: it moves into /venvs/mypy first, where api/requirements.txt does not exist
+  - command: /venvs/mypy/bin/pip install -r api/requirements.txt types-requests types-PyYAML
+    cwd: workspace
+    continue_if_failed: false
+
+# One-line summary at the end of the run. Post-commands run before the global reports are written,
+# so it counts the log that each linter has already written, named <LINTER_KEY>-<STATUS>.log
+POST_COMMANDS:
+  - command: |
+      logs="${REPORT_OUTPUT_FOLDER:-megalinter-reports}/linters_logs"
+      count() { find "$logs" -name "*-$1.log" | wc -l; }
+      if [ -d "$logs" ]; then
+        echo "Run summary: $(count SUCCESS) linters passed, $(count WARNING) with warnings, $(count ERROR) failed"
+      else
+        echo "Run summary: not available, no linter logs (TEXT_REPORTER is off or no linter ran)"
+      fi
+    cwd: workspace
