@@ -66,6 +66,9 @@ NATIVE_LINTERS:
   - YAML_PRETTIER
   - YAML_YAMLLINT
 
+# The patchwork package lives under api/: without this, linting a test file alone can not resolve its imports
+PYTHON_PYLINT_ARGUMENTS: --source-roots=api
+
 # MegaLinter does not install the project's dependencies: pylint needs them to resolve the imports
 PYTHON_PYLINT_PRE_COMMANDS:
   - command: pip install requests pyyaml
