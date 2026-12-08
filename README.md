@@ -46,6 +46,9 @@ Git Bash on Windows. Activate them once per clone:
 
 ```
 npx mega-linter-runner@beta --install-linters
+npm install --no-save @eslint/js globals typescript@5.9.3 @typescript-eslint/parser @typescript-eslint/eslint-plugin
+uv venv .venv
+uv pip install -r api/requirements.txt
 pre-commit install --hook-type pre-commit --hook-type pre-push
 ```
 

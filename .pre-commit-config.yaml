@@ -6,14 +6,14 @@ repos:
     hooks:
       - id: megalinter-native-incremental
         name: MegaLinter native (files of the commit)
-        entry: npx --yes mega-linter-runner@beta --native --fix --env CLEAR_REPORT_FOLDER=true --env LOG_LEVEL=warning --filesonly
+        entry: npx --yes mega-linter-runner@beta --native --fix --env CLEAR_REPORT_FOLDER=true --env LOG_LEVEL=warning --env PYTHON_TY_ARGUMENTS=--python=.venv --filesonly
         language: system
         require_serial: true
         stages:
           - pre-commit
       - id: megalinter-native-full
         name: MegaLinter native
-        entry: npx --yes mega-linter-runner@beta --native --fix --env CLEAR_REPORT_FOLDER=true --env LOG_LEVEL=warning
+        entry: npx --yes mega-linter-runner@beta --native --fix --env CLEAR_REPORT_FOLDER=true --env LOG_LEVEL=warning --env PYTHON_TY_ARGUMENTS=--python=.venv
         language: system
         require_serial: true
         stages:
