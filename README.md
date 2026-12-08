@@ -44,7 +44,7 @@ whole repository on push. They fix what they can and stop the commit or the push
 They need [pre-commit](https://pre-commit.com/), [uv](https://docs.astral.sh/uv/) and Node.js, plus
 Git Bash on Windows. Activate them once per clone:
 
-```
+```shell
 npx mega-linter-runner@beta --install-linters
 npm install --no-save @eslint/js globals typescript@5.9.3 @typescript-eslint/parser @typescript-eslint/eslint-plugin
 uv venv .venv
