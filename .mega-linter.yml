@@ -10,6 +10,9 @@ MEGALINTER_VERSION: beta
 # all, none, or list of linter keys
 APPLY_FIXES: all
 
+# Generated and vendored code we do not maintain
+FILTER_REGEX_EXCLUDE: (web/dist/|web/vendor/)
+
 # If you use ENABLE variable, all other languages/formats/tooling-formats will
 # be disabled by default
 # ENABLE:
