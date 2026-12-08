@@ -1,1 +1,4 @@
-requests==2.32.4
+requests==2.33.0
+# Dependencies of requests, with the minimum versions that fix known vulnerabilities
+certifi>=2026.10.18
+idna>=3.15
