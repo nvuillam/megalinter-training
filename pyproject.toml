@@ -1,4 +1,7 @@
 # The patchwork package lives under api/, where it is run and tested from.
-# Without this, pyright reports its imports as unresolved.
+# Without these settings, pyright and ty report its imports as unresolved.
 [tool.pyright]
 extraPaths = ["api"]
+
+[tool.ty.environment]
+extra-paths = ["api"]
