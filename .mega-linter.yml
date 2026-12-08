@@ -11,8 +11,15 @@ EXTENDS:
 MEGALINTER_FLAVOR: all
 MEGALINTER_VERSION: beta
 
-# Generated and vendored code we do not maintain
-FILTER_REGEX_EXCLUDE: (web/dist/|web/vendor/)
+# Generated and vendored code we do not maintain.
+# The MegaLinter skills are copied from oxsecurity/megalinter by "npx skills": fixes belong upstream
+# and updates overwrite local edits. Each is installed twice (.claude for Claude Code, .agents for
+# the other agents). Our own skills in these folders are still linted
+FILTER_REGEX_EXCLUDE: "(web/dist/|web/vendor/|\
+  .agents/skills/megalinter/|.claude/skills/megalinter/|\
+  .agents/skills/megalinter-check/|.claude/skills/megalinter-check/|\
+  .agents/skills/megalinter-fix/|.claude/skills/megalinter-fix/|\
+  .agents/skills/megalinter-setup/|.claude/skills/megalinter-setup/)"
 
 # If you use ENABLE variable, all other languages/formats/tooling-formats will
 # be disabled by default
