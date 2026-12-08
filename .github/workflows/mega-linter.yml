@@ -70,8 +70,7 @@ jobs:
           # the step that pushes the fixes needs them
           persist-credentials: true # zizmor: ignore[artipacked]
 
-          # If you use VALIDATE_ALL_CODEBASE = true, you can remove this line to
-          # improve performance
+          # Full history, needed to list the files changed since main
           fetch-depth: 0
 
       # MegaLinter
@@ -86,19 +85,8 @@ jobs:
         # All available variables are described in documentation
         # https://megalinter.io/latest/config-file/
         env:
-          # Validates all source when push on main, else just the git diff with
-          # main. Override with true if you always want to lint all sources
-          #
-          # To validate the entire codebase, set to:
-          # VALIDATE_ALL_CODEBASE: true
-          #
-          # To validate only diff with main, set to:
-          # VALIDATE_ALL_CODEBASE: >-
-          #   ${{
-          #     github.event_name == 'push' &&
-          #     github.ref == 'refs/heads/main'
-          #   }}
-          VALIDATE_ALL_CODEBASE: true
+          # Validates all source on main, else just the git diff with main
+          VALIDATE_ALL_CODEBASE: ${{ github.ref == 'refs/heads/main' }}
 
           # Disable LLM Advisor for bot PRs (dependabot, renovate, etc.)
           LLM_ADVISOR_ENABLED: >-
