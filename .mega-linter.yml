@@ -11,8 +11,15 @@ EXTENDS:
 MEGALINTER_FLAVOR: all
 MEGALINTER_VERSION: beta
 
-# Generated and vendored code we do not maintain
-FILTER_REGEX_EXCLUDE: (web/dist/|web/vendor/)
+# Generated and vendored code we do not maintain.
+# The MegaLinter skills are copied from oxsecurity/megalinter by "npx skills": fixes belong upstream
+# and updates overwrite local edits. Each is installed twice (.claude for Claude Code, .agents for
+# the other agents). Our own skills in these folders are still linted
+FILTER_REGEX_EXCLUDE: "(web/dist/|web/vendor/|\
+  .agents/skills/megalinter/|.claude/skills/megalinter/|\
+  .agents/skills/megalinter-check/|.claude/skills/megalinter-check/|\
+  .agents/skills/megalinter-fix/|.claude/skills/megalinter-fix/|\
+  .agents/skills/megalinter-setup/|.claude/skills/megalinter-setup/)"
 
 # If you use ENABLE variable, all other languages/formats/tooling-formats will
 # be disabled by default
@@ -30,6 +37,10 @@ FILTER_REGEX_EXCLUDE: (web/dist/|web/vendor/)
 # - node_modules: third-party code
 # - .git: Git internals
 # - .github/workflows/mega-linter.yml: comes from the MegaLinter template, whose steps repeat their conditions
+
+# Files skipped by .devskim.json, which accepts no comment:
+# - .git and megalinter-reports: Git internals and reports, as in MegaLinter's default file
+# - skills-lock.json: written by "npx skills". DevSkim reads its commit IDs and content hashes as secrets (DS173237)
 
 # Uncomment if you want MegaLinter to detect errors but not block CI to pass
 # DISABLE_ERRORS: true
