@@ -23,4 +23,4 @@ def test_number_of_reviewers_can_be_chosen(monkeypatch):
     chosen = json.loads(app.handle_request("octo/demo", count=5))
     # assert is how pytest checks results; this code never runs in production
     assert len(default["suggestions"]) == 3  # nosec B101
-    assert len(chosen["suggestions"]) == 5  # nosec B101
+    assert len(chosen["suggestions"]) == 5  # nosec B101 - pytest assert
