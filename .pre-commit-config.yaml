@@ -1,0 +1,20 @@
+# MegaLinter native hooks: they run NATIVE_LINTERS from .mega-linter.yml, without Docker, and apply fixes
+# Activate them once per clone: pre-commit install --hook-type pre-commit --hook-type pre-push
+---
+repos:
+  - repo: local
+    hooks:
+      - id: megalinter-native-incremental
+        name: MegaLinter native (files of the commit)
+        entry: npx --yes mega-linter-runner@beta --native --fix --env CLEAR_REPORT_FOLDER=true --env LOG_LEVEL=warning --filesonly
+        language: system
+        require_serial: true
+        stages:
+          - pre-commit
+      - id: megalinter-native-full
+        name: MegaLinter native
+        entry: npx --yes mega-linter-runner@beta --native --fix --env CLEAR_REPORT_FOLDER=true --env LOG_LEVEL=warning
+        language: system
+        require_serial: true
+        stages:
+          - pre-push
