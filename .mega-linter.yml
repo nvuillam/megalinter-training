@@ -4,8 +4,7 @@
 # linters documentation
 ---
 # Settings shared by every Patchwork repository. The values of this file override them
-EXTENDS:
-  - https://raw.githubusercontent.com/nvuillam/megalinter-training-config/main/mega-linter-base.yml
+EXTENDS: https://raw.githubusercontent.com/nvuillam/megalinter-training-config/main/mega-linter-fast.yml
 
 # MegaLinter Docker image flavor and version, used by mega-linter-runner and coding agents
 MEGALINTER_FLAVOR: all
@@ -90,3 +89,7 @@ POST_COMMANDS:
         echo "Run summary: not available, no linter logs (TEXT_REPORTER is off or no linter ran)"
       fi
     cwd: workspace
+
+
+# Faster: one shared ruff configuration for Patchwork and the CLI
+PYTHON_RUFF_CONFIG_FILE: .ruff-ci.toml
