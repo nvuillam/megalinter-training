@@ -38,6 +38,10 @@ FILTER_REGEX_EXCLUDE: "(web/dist/|web/vendor/|\
 # - .git: Git internals
 # - .github/workflows/mega-linter.yml: comes from the MegaLinter template, whose steps repeat their conditions
 
+# Files skipped by .devskim.json, which accepts no comment:
+# - .git and megalinter-reports: Git internals and reports, as in MegaLinter's default file
+# - skills-lock.json: written by "npx skills". DevSkim reads its commit IDs and content hashes as secrets (DS173237)
+
 # Uncomment if you want MegaLinter to detect errors but not block CI to pass
 # DISABLE_ERRORS: true
 
