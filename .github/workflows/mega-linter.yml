@@ -86,7 +86,7 @@ jobs:
         # https://megalinter.io/latest/config-file/
         env:
           # Validates all source on main, else just the git diff with main
-          VALIDATE_ALL_CODEBASE: true
+          VALIDATE_ALL_CODEBASE: ${{ github.ref == 'refs/heads/main' }}
 
           # Disable LLM Advisor for bot PRs (dependabot, renovate, etc.)
           LLM_ADVISOR_ENABLED: >-
