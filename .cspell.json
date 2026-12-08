@@ -1,0 +1,35 @@
+{
+  "ignorePaths": [
+    "**/node_modules/**",
+    "**/vscode-extension/**",
+    "**/.git/**",
+    "**/.pnpm-lock.json",
+    ".vscode",
+    "megalinter",
+    "package-lock.json",
+    "report"
+  ],
+  "description": "Words accepted on purpose. artipacked, isort, jsonlint, shellcheck, shfmt, sqlfluff, stefanzweifel, zizmor: linters, rules and action authors named in the CI configuration. pycache, venv: standard Python folders. hackathon: where Patchwork was born. octo: placeholder organization of the demo repositories. certifi, idna: Python packages. healthcheck: Dockerfile instruction.",
+  "language": "en",
+  "noConfigSearch": true,
+  "words": [
+    "megalinter",
+    "oxsecurity",
+    "artipacked",
+    "isort",
+    "jsonlint",
+    "shellcheck",
+    "shfmt",
+    "sqlfluff",
+    "stefanzweifel",
+    "zizmor",
+    "pycache",
+    "venv",
+    "hackathon",
+    "octo",
+    "certifi",
+    "idna",
+    "healthcheck"
+  ],
+  "version": "0.2"
+}

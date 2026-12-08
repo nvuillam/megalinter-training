@@ -1,0 +1,3 @@
+# DS-0026 (no HEALTHCHECK): the Patchwork container runs one command and exits,
+# so there is no running service whose health could be checked.
+DS-0026

@@ -1,6 +1,6 @@
 """Patchwork API: lists the open pull requests of a repository and suggests reviewers."""
+
 import json
-import os
 import sys
 
 from .db import find_pull_requests
