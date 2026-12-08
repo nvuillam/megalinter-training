@@ -49,6 +49,7 @@ jobs:
       contents: write
       issues: write
       pull-requests: write
+      security-events: write
 
     steps:
       # Git Checkout
@@ -135,6 +136,16 @@ jobs:
           path: |
             megalinter-reports
             mega-linter.log
+
+      # Send the findings to the GitHub Security tab (code scanning)
+      - name: Upload MegaLinter findings to the Security tab
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4
+        # Runs on a failed lint too, but not when MegaLinter stopped before writing the report
+        if: >-
+          (success() || failure()) &&
+          hashFiles('megalinter-reports/megalinter-report.sarif') != ''
+        with:
+          sarif_file: megalinter-reports/megalinter-report.sarif
 
       # Create pull request if applicable
       # (for now works only on PR from same repository, not from forks)

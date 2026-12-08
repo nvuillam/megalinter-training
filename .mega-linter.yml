@@ -27,6 +27,9 @@ FILTER_REGEX_EXCLUDE: (web/dist/|web/vendor/)
 
 SHOW_ELAPSED_TIME: true
 
+# Writes megalinter-reports/megalinter-report.sarif, uploaded by CI to the GitHub Security tab
+SARIF_REPORTER: true
+
 # Paths ignored by .jscpd.json, which accepts no comment:
 # - node_modules: third-party code
 # - .git: Git internals
