@@ -3,4 +3,5 @@
 digest:
   enabled: true
   hour: 9
-  webhook: https://patchwork:Hk7mQ2xR9vL4tB8n@hooks.patchwork.test/digest
+  # The URL holds a password: this names the environment variable that provides it
+  webhook_env: PATCHWORK_DIGEST_WEBHOOK

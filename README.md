@@ -16,6 +16,15 @@ should review each of them. It won the internal 48-hour hackathon.
 - `db/`: the database schema
 - `config/`: the settings and the list of reviewers
 
+### Environment variables
+
+Secrets are not stored in the repository. Set them in the environment:
+
+| Variable                   | Content                                                          |
+|----------------------------|------------------------------------------------------------------|
+| `PATCHWORK_API_KEY`        | Key sent to the code host to read the open pull requests         |
+| `PATCHWORK_DIGEST_WEBHOOK` | Webhook URL of the daily digest, including its user and password |
+
 ### Run it
 
 ```
