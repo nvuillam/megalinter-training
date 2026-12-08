@@ -3,12 +3,13 @@
 # See all available variables at https://megalinter.io/latest/config-file/ and in
 # linters documentation
 ---
+# Settings shared by every Patchwork repository. The values of this file override them
+EXTENDS:
+  - https://raw.githubusercontent.com/nvuillam/megalinter-training-config/main/mega-linter-base.yml
+
 # MegaLinter Docker image flavor and version, used by mega-linter-runner and coding agents
 MEGALINTER_FLAVOR: all
 MEGALINTER_VERSION: beta
-
-# all, none, or list of linter keys
-APPLY_FIXES: all
 
 # Generated and vendored code we do not maintain
 FILTER_REGEX_EXCLUDE: (web/dist/|web/vendor/)
@@ -24,11 +25,6 @@ FILTER_REGEX_EXCLUDE: (web/dist/|web/vendor/)
 # DISABLE:
 # - COPYPASTE # Uncomment to disable checks of excessive copy-pastes
 # - SPELL # Uncomment to disable checks of spelling mistakes
-
-SHOW_ELAPSED_TIME: true
-
-# Writes megalinter-reports/megalinter-report.sarif, uploaded by CI to the GitHub Security tab
-SARIF_REPORTER: true
 
 # Paths ignored by .jscpd.json, which accepts no comment:
 # - node_modules: third-party code
@@ -74,7 +70,3 @@ PYTHON_PYLINT_PRE_COMMANDS:
   - command: pip install requests pyyaml
     venv: pylint
     continue_if_failed: false
-
-# lychee checks external websites: its count can change without any code change, so it reports without blocking
-DISABLE_ERRORS_LINTERS:
-  - SPELL_LYCHEE
