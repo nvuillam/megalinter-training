@@ -1,3 +1,9 @@
 # DS-0026 (no HEALTHCHECK): the Patchwork container runs one command and exits,
 # so there is no running service whose health could be checked.
 DS-0026
+
+# KSV-0013 (image tag "latest"): the demo cluster runs the newest hackathon build
+# on purpose, until Patchwork has a release pipeline.
+KSV-0013
+# KSV-0125 (untrusted registry): we trust ghcr.io, our images live there.
+KSV-0125

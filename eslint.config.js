@@ -30,6 +30,7 @@ module.exports = [
     },
     rules: {
       ...tsPlugin.configs.recommended.rules,
+      // The base rule misreads TypeScript syntax: @typescript-eslint/no-unused-vars replaces it
       'no-unused-vars': 'off'
     }
   }

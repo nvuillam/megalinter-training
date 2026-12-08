@@ -1,7 +1,5 @@
 import { fetchPulls, PullRequest } from "./api";
 
-const refreshSeconds = 30;
-
 export function render(repo: string): void {
     fetchPulls(repo).then((pulls: PullRequest[]) => {
         const list = document.getElementById("pulls")

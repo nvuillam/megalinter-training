@@ -16,6 +16,15 @@ should review each of them. It won the internal 48-hour hackathon.
 - `db/`: the database schema
 - `config/`: the settings and the list of reviewers
 
+### Environment variables
+
+Secrets are not stored in the repository. Set them in the environment:
+
+| Variable                   | Content                                                          |
+|----------------------------|------------------------------------------------------------------|
+| `PATCHWORK_API_KEY`        | Key sent to the code host to read the open pull requests         |
+| `PATCHWORK_DIGEST_WEBHOOK` | Webhook URL of the daily digest, including its user and password |
+
 ### Run it
 
 ```
@@ -25,6 +34,6 @@ cd api && python -m patchwork.app octo/demo
 Add a number to choose how many reviewers are suggested (default: 3):
 `python -m patchwork.app octo/demo 5`.
 
-The API will recieve the repository name and return the suggested reviewrs.
+The API will receive the repository name and return the suggested reviewers.
 
 The design notes are in the [hackathon wiki](https://github.com/oxsecurity/patchwork-hackathon-notes/wiki).
