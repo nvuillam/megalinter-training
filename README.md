@@ -8,7 +8,7 @@
 Patchwork gathers the open pull requests of all your repositories in one place and suggests who
 should review each of them. It won the internal 48-hour hackathon.
 
-### What is inside
+## What is inside
 
 - `api/`: the Python service that reads the pull requests and scores the reviewers
 - `web/`: the TypeScript page that lists them
@@ -16,7 +16,7 @@ should review each of them. It won the internal 48-hour hackathon.
 - `db/`: the database schema
 - `config/`: the settings and the list of reviewers
 
-### Environment variables
+## Environment variables
 
 Secrets are not stored in the repository. Set them in the environment:
 
@@ -25,9 +25,9 @@ Secrets are not stored in the repository. Set them in the environment:
 | `PATCHWORK_API_KEY`        | Key sent to the code host to read the open pull requests         |
 | `PATCHWORK_DIGEST_WEBHOOK` | Webhook URL of the daily digest, including its user and password |
 
-### Run it
+## Run it
 
-```
+```bash
 cd api && python -m patchwork.app octo/demo
 ```
 
@@ -36,7 +36,7 @@ Add a number to choose how many reviewers are suggested (default: 3):
 
 The API will receive the repository name and return the suggested reviewers.
 
-### Lint before you commit
+## Lint before you commit
 
 Git hooks run MegaLinter on your machine, without Docker: on the files of each commit, then on the
 whole repository on push. They fix what they can and stop the commit or the push on an error.
