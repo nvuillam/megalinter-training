@@ -9,7 +9,7 @@ depends_on:
   variables: [NATIVE_LINTERS, MEGALINTER_FLAVOR, NATIVE_RESULTS_CACHE, LINTER_TIMEOUT_SECONDS]
   runner_options: [--native, --prerun, --native-setup, --install-linters]
   skills: [megalinter-setup#native-mode]
-  linters: [TYPESCRIPT_ES, REPOSITORY_TRIVY, REPOSITORY_GRYPE, REPOSITORY_OSV_SCANNER, REPOSITORY_CHECKOV, SPELL_LYCHEE, COPYPASTE_JSCPD, KUBERNETES_KUBESCAPE, TERRAFORM_TFLINT, KUBERNETES_KUBECONFORM]
+  linters: [TYPESCRIPT_ES, REPOSITORY_TRIVY, REPOSITORY_OSV_SCANNER, REPOSITORY_CHECKOV, SPELL_LYCHEE, COPYPASTE_JSCPD, KUBERNETES_KUBESCAPE, TERRAFORM_TFLINT, KUBERNETES_KUBECONFORM]
   reporters: []
   ci: []
   docs: [install-native]
@@ -46,8 +46,8 @@ Goal: see which linters suit your machine now.
 1. Send **(1)**:
 
     ```text title="Ask your agent"
-    Which linters should MegaLinter run on my machine, now that this branch brings new file
-    types?
+    This branch brings new file types. Run the native prerun of MegaLinter again, and
+    propose which linters to add to my machine.
     ```
 
 2. The `megalinter-setup` skill runs the native prerun, then proposes, each linter with its reason, the

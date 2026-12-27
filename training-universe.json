@@ -721,9 +721,9 @@
       "marker": "PyYAML==5.3"
     },
     {
-      "id": "p2-grype-jinja",
+      "id": "p2-osv-jinja",
       "state": "patchwork-2",
-      "linter": "REPOSITORY_GRYPE",
+      "linter": "REPOSITORY_OSV_SCANNER",
       "file": "api/requirements.txt",
       "rule": "GHSA-462w-v97r-4m45|GHSA-hj2j-77xm-mc5v|CVE-2019-10906|GHSA-g3rq-g295-4j3m",
       "kind": "fix",

@@ -225,7 +225,9 @@ report what the first one reported.
 
 A MegaLinter comment where the workflow **(18)**, the infrastructure **(19)** and Terraform **(22)**
 linters pass. Only the secrets **(21)** and the vulnerable dependencies **(20)** still fail: they are Lab
-2.5. DevSkim fails too, on the `TODO` comment next to the hard-coded key, which goes with the key.
+2.5. DevSkim fails too, on the `TODO` comment next to the hard-coded key, which goes with the key. A few
+findings of the linters that only run in CI, such as pylint or checkov, may be left: the agent fixes them in
+Lab 2.5, before the merge.
 
 ![The MegaLinter comment after the fixes: actionlint, checkov and tflint pass, the secret and dependency scanners still fail](../../_assets/annotated/web/pr-teammate-fixed.png)
 

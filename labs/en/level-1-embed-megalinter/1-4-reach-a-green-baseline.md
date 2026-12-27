@@ -194,7 +194,7 @@ Goal: the remaining findings written down, and unable to grow.
       number of errors plus one, with a comment
     - **Accept, rarely**: `DISABLE_ERRORS_LINTERS` for a linter whose count changes without any change of
       your code, such as `SPELL_LYCHEE` (a website can go down any day), with a comment
-    - **Refuse**: `DISABLE_LINTERS` or `DISABLE`. They hide the linter: its findings disappear from the
+    - **Refuse**: another linter in `DISABLE_LINTERS` or `DISABLE`. They hide the linter: its findings disappear from the
       report, and nobody pays that debt back
     - **Refuse**: any debt on a security linter (bandit, checkov, zizmor, the secret and dependency
       scanners). A security finding is fixed today, never accepted: the badge audit refuses it
@@ -230,8 +230,8 @@ The linters and numbers depend on what is left in your repository.
 
 #### You should now see
 
-`.mega-linter.yml` with one threshold per linter still in error, each with a comment, and no linter in
-`DISABLE_LINTERS`. The agent commits, pushes (it may ask you first: say yes), and sums up the accepted debt
+`.mega-linter.yml` with one threshold per linter still in error, each with a comment, and no other
+linter than grype in `DISABLE_LINTERS`. The agent commits, pushes (it may ask you first: say yes), and sums up the accepted debt
 **(9)**: no threshold on a security linter.
 
 ![VS Code shows the thresholds in .mega-linter.yml beside Claude Code's summary of the accepted debt](../../_assets/annotated/agent/1-4-debt.png)

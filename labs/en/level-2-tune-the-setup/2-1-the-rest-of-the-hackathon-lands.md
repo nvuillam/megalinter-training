@@ -84,8 +84,9 @@ Goal: understand what MegaLinter says about code you did not write.
 1. Wait for the MegaLinter check to finish, then send **(4)**:
 
     ```text title="Ask your agent"
-    Sort the MegaLinter findings of my teammates' pull request into four groups: files
-    not to lint, settings that do not fit, real problems, and security. Change nothing.
+    Read the MegaLinter check of my teammates' pull request in CI, and sort its findings into
+    four groups: files not to lint, settings that do not fit, real problems, and security.
+    Change nothing.
     ```
 
     A watcher sub-agent reads the CI logs, then the agent sorts every finding: the files not to lint

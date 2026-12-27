@@ -9,7 +9,7 @@ depends_on:
   variables: [REPOSITORY_TRIVY_ARGUMENTS]
   runner_options: []
   skills: [megalinter-fix, megalinter-check]
-  linters: [REPOSITORY_BETTERLEAKS, REPOSITORY_SECRETLINT, REPOSITORY_TRIVY, REPOSITORY_OSV_SCANNER, REPOSITORY_GRYPE]
+  linters: [REPOSITORY_BETTERLEAKS, REPOSITORY_SECRETLINT, REPOSITORY_TRIVY, REPOSITORY_OSV_SCANNER]
   reporters: []
   ci: [gitHubActions]
   docs: [config-variables-security]
@@ -31,7 +31,7 @@ request green.
 
 Aiko pasted the code host key in `github_client.py` "just for the demo". Tomás put the webhook password
 in its URL. And `PyYAML 5.3`, `Jinja2 2.10`, `lodash 4.17.15` and `axios 0.21.1` were the versions in an
-old tutorial. Five scanners found all this: betterleaks, secretlint, trivy, osv-scanner and grype.
+old tutorial. Four scanners found all this: betterleaks, secretlint, trivy and osv-scanner.
 
 ## Before you start
 
@@ -102,7 +102,7 @@ Goal: the whole hackathon on `main`, green.
 1. Send:
 
     ```text title="Ask your agent"
-    Push, and tell me when MegaLinter is green on my teammates' pull request.
+    Push, and tell me when MegaLinter is green on the pull request of this branch.
     ```
 
 2. When the agent says MegaLinter is green **(10)**, open the pull request on GitHub: all checks have
