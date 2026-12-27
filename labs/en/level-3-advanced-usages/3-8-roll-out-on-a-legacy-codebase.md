@@ -77,6 +77,8 @@ Goal: MegaLinter on, nothing blocking yet, new code held to the standard.
     ```
 
 2. The `megalinter-setup` skill may ask you, or decide from your prompt:
+    - **Which failing linters go to the debt**: **all of them**, the security linters too. They keep
+      reporting, and they are the first to pay back
     - **Where MegaLinter runs**: **CI only**. The native hooks come with the capstone, Lab 3.9
     - **Create a pull request or run MegaLinter locally**: **Create a pull request**
 
@@ -111,8 +113,8 @@ Goal: the list one entry shorter.
 1. Send:
 
     ```text title="Ask your agent"
-    On megalinter-training-legacy, fix the linter of DISABLE_ERRORS_LINTERS with the fewest
-    errors, take it off the list, and get the pull request green.
+    I merged it. In a new pull request on megalinter-training-legacy, fix the linter of
+    DISABLE_ERRORS_LINTERS with the fewest errors, take it off the list, and get it green.
     ```
 
 2. Merge it.
@@ -134,6 +136,8 @@ changes with it **(8)**:
 
 - **The agent pushes the fix to the branch of the setup pull request, already merged**: no pull request
   carries it. Ask for a new pull request from `main`
+- **The last commit, "[MegaLinter] Apply linters fixes", waits for an approval or has no check**: as in Lab
+  2.7, ask your agent to pull it and push an empty commit
 - **The diff mode lints nothing**: the checkout must fetch the history (`fetch-depth: 0`)
 - **The agent wants to fix everything at once**: refuse; a 300-line diff across a whole service is the
   review nobody does well
