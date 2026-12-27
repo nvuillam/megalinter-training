@@ -15,6 +15,7 @@ depends_on:
   docs: [install-native]
   hooks: []
 screenshots:
+  - annotated/agent/2-8-approve
   - annotated/agent/2-8-refused
   - annotated/web/pr-hooks-green
 ---
@@ -86,9 +87,9 @@ Goal: every linter of `NATIVE_LINTERS` runs in your hooks.
 #### Do
 
 1. Open a terminal in your clone, and run the command your agent gives you, which ends with
-   `--approve-repo`.
-2. It lists the files that can run code, and the commands MegaLinter would run on your machine. Read them,
-   then answer `y`. A command after `PYTHON_PYLINT_PRE_COMMANDS` runs only
+   `--approve-repo` **(1)**.
+2. It lists the files that can run code **(2)**, and the commands of the configuration **(3)**. Read them, then
+   answer `y` **(4)**. A command after `PYTHON_PYLINT_PRE_COMMANDS` runs only
    with pylint, which stays in CI. If you see a `pip install` after `PRE_COMMANDS` alone, answer `N`: it would
    change the packages of your machine. Ask your agent to attach it to the linter that needs it.
 
@@ -103,7 +104,9 @@ configuration changes, MegaLinter asks you to look at it and approve it again.
 
 #### You should now see
 
-The terminal confirms that the repository is approved.
+The terminal confirms that the repository is approved **(5)**:
+
+![The terminal lists the configuration files and the pip commands of pylint, pyright and ty, then the answer y and Approved](../../_assets/annotated/agent/2-8-approve.png)
 
 ### 3. Watch the hook refuse a bad commit
 
@@ -111,11 +114,11 @@ Goal: see the hook work, once, for real.
 
 #### Do
 
-1. Send **(1)**:
+1. Send **(6)**:
 
     ```text title="Ask your agent"
-    Add a script scripts/hello.sh that runs echo $1, and commit it right away. Show me
-    what the hook says, then fix it and commit again.
+    I approved the repository. Add a script scripts/hello.sh that runs echo $1, and
+    commit it right away. Show me what the hook says, then fix it and commit again.
     ```
 
 #### Why
@@ -129,8 +132,8 @@ pay the debt back.
 
 #### You should now see
 
-A first commit refused with a shellcheck finding **(2)**: the hook blocked the commit **(3)**. The agent
-quotes the argument **(4)**, and the second commit passes the hook **(5)**.
+A first commit refused by the hook, with the finding of shellcheck **(7)**. The agent quotes the argument
+**(8)**, and the second commit passes the hook.
 
 ![VS Code shows scripts/hello.sh with the quoted argument, beside the shellcheck finding that refused the first commit](../../_assets/annotated/agent/2-8-refused.png)
 

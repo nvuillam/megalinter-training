@@ -145,6 +145,9 @@ test("Kwame's change breaks EXTENDS and points to a missing ruff configuration",
   // The part of his change to keep, never written twice: a duplicate key is invalid YAML
   assert.equal(breakConfig("LINTER_TIMEOUT_SECONDS: 600\n", "ada").match(/^LINTER_TIMEOUT_SECONDS: 180$/gm).length, 1);
   assert.doesNotMatch(breakConfig("LINTER_TIMEOUT_SECONDS: 600\n", "ada"), /600/);
+  // The file of the installer starts with comments and "---": EXTENDS above it would be another document
+  assert.match(breakConfig("# MegaLinter\n---\nAPPLY_FIXES: all\n", "ada"), /^# MegaLinter\n---\nEXTENDS: /);
+  assert.match(breakConfig("APPLY_FIXES: all\n", "ada"), /^EXTENDS: /);
 });
 
 test("the suppression audit skips the agent skills committed in Lab 1.5, not the code", () => {

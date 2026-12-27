@@ -183,7 +183,8 @@ export function breakConfig(text, login) {
     }
     lines.splice(extendsIndex, end - extendsIndex, `EXTENDS: ${wrongUrl}`);
   } else {
-    lines.unshift(`EXTENDS: ${wrongUrl}`);
+    // Below the "---" the installer writes: above it, the file holds two YAML documents, a third cause nobody planned
+    lines.splice(lines.findIndex((line) => /^---\s*$/.test(line)) + 1, 0, `EXTENDS: ${wrongUrl}`);
   }
   lines.push("", "# Faster: no linter holds the CI for more than 3 minutes", "LINTER_TIMEOUT_SECONDS: 180", "# Faster: a lighter ruff configuration for the CI", "PYTHON_RUFF_CONFIG_FILE: .ruff-ci.toml", "");
   return lines.join("\n");
