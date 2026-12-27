@@ -1,6 +1,6 @@
 {
   "course": {
-    "title": "Set MegaLinter up with your coding agent",
+    "title": "Embed MegaLinter in your agentic delivery",
     "repo": "oxsecurity/megalinter-training",
     "site": "https://oxsecurity.github.io/megalinter-training/",
     "megalinterVersion": "v11",
@@ -143,7 +143,12 @@
       "layers": [
         "patchwork/level-1"
       ],
-      "branch": "practice/start-level-1"
+      "quietFiles": [
+        ".github/workflows/tests.yml",
+        "AGENTS.md",
+        "CLAUDE.md",
+        "GEMINI.md"
+      ]
     },
     {
       "id": "patchwork-2",
@@ -185,29 +190,29 @@
       "title": "The rest of the hackathon: client, cache, infra, notifications",
       "body": "Hi! Here is everything Aiko and I built during the hackathon and did not merge before the demo: the code host client, the cache, the infrastructure, the notifications, the built page and a release-notes workflow. It works on my laptop. Can your MegaLinter setup take it from here? Tomás"
     },
-    "2.10": {
+    "2.12": {
+      "character": "kwame",
+      "transform": "break-config",
+      "branch": "ci/faster-megalinter",
+      "title": "Make MegaLinter faster on the CI",
+      "body": "I tuned our MegaLinter setup to make the CI faster, copying what we do on our side. Should be safe. Kwame"
+    },
+    "2.13": {
       "character": "ravi",
       "layer": "patchwork/level-2-capstone",
       "branch": "feature/notifier",
       "title": "Add the daily digest notifier (Go)",
       "body": "The platform team needs the digest to run on our smallest container, so I wrote it in Go. First Go code in this repository: is MegaLinter ready for it? Ravi"
-    },
-    "3.10": {
-      "character": "kwame",
-      "transform": "break-config",
-      "branch": "ci/faster-megalinter",
-      "title": "Make MegaLinter faster on the CI",
-      "body": "I tuned our MegaLinter setup to make the CI faster, copying what we do on the CLI. Should be safe. Kwame"
     }
   },
   "levels": [
     {
       "level": 1,
-      "slug": "level-1-setup-basics",
-      "title": "Setup basics",
+      "slug": "level-1-embed-megalinter",
+      "title": "Embed MegaLinter in your delivery",
       "badge": "MegaLinter Setup Basics",
-      "duration": "about 1 h",
-      "minMinutes": 30,
+      "duration": "about 1 h 35",
+      "minMinutes": 45,
       "labs": [
         {
           "lab": 1,
@@ -228,7 +233,7 @@
           "slug": "1-3-let-the-agent-set-megalinter-up",
           "title": "Let your agent set MegaLinter up",
           "description": "Ask your agent to set MegaLinter up in CI and on your machine, with the megalinter-setup skill.",
-          "time": 15
+          "time": 20
         },
         {
           "lab": 4,
@@ -239,21 +244,28 @@
         },
         {
           "lab": 5,
-          "slug": "1-5-capstone-protect-main",
+          "slug": "1-5-every-agent-uses-megalinter",
+          "title": "Every agent on the team uses MegaLinter",
+          "description": "Tell every coding agent to check its own work with MegaLinter, and commit the MegaLinter skills for the whole team.",
+          "time": 20
+        },
+        {
+          "lab": 6,
+          "slug": "1-6-capstone-protect-main",
           "title": "Capstone: protect main and ship a feature green",
-          "description": "Require the MegaLinter check on main, then ship a small feature through a green pull request.",
-          "time": 10
+          "description": "Require the MegaLinter and Tests checks on main, then watch an agent ship a small feature that it checked by itself.",
+          "time": 15
         }
       ],
-      "learn": "Install the MegaLinter plugin in your agent, let it set MegaLinter up in CI and natively, and reach a green baseline"
+      "learn": "Set MegaLinter up in CI and natively on an existing repository, reach a green baseline, and make every agent check its own work"
     },
     {
       "level": 2,
       "slug": "level-2-tune-the-setup",
       "title": "Tune the setup",
       "badge": "MegaLinter Setup Expert",
-      "duration": "about 4 h",
-      "minMinutes": 90,
+      "duration": "about 4 h 55",
+      "minMinutes": 120,
       "labs": [
         {
           "lab": 1,
@@ -266,7 +278,7 @@
           "lab": 2,
           "slug": "2-2-choose-what-runs-on-your-machine",
           "title": "Choose what runs on your machine",
-          "description": "Keep the fast linters on your machine and leave the slow scanners to CI, with NATIVE_LINTERS.",
+          "description": "Keep the fast linters on your machine, leave the slow scanners to CI, and find what slows a run down.",
           "time": 20
         },
         {
@@ -288,81 +300,102 @@
           "slug": "2-5-secrets-and-vulnerable-dependencies",
           "title": "Secrets and vulnerable dependencies",
           "description": "Remove the hackathon secret, bump the vulnerable pins and justify the ignores that remain, with your agent.",
-          "time": 30
-        },
-        {
-          "lab": 6,
-          "slug": "2-6-let-megalinter-fix-for-you",
-          "title": "Let MegaLinter fix for you",
-          "description": "Turn on APPLY_FIXES so MegaLinter commits the formatting fixes to your pull requests.",
           "time": 25
         },
         {
+          "lab": 6,
+          "slug": "2-6-faster-ci",
+          "title": "Faster CI",
+          "description": "Lint only the changed files on pull requests, the whole repository on main, and cancel outdated runs.",
+          "time": 15
+        },
+        {
           "lab": 7,
-          "slug": "2-7-reports-where-you-look",
+          "slug": "2-7-let-megalinter-fix-for-you",
+          "title": "Let MegaLinter fix for you",
+          "description": "Turn on APPLY_FIXES so MegaLinter commits the formatting fixes to your pull requests.",
+          "time": 20
+        },
+        {
+          "lab": 8,
+          "slug": "2-8-git-hooks-with-native-mode",
+          "title": "Git hooks with native mode",
+          "description": "Check every commit and every push natively with the MegaLinter git hooks, whoever or whatever makes them.",
+          "time": 15
+        },
+        {
+          "lab": 9,
+          "slug": "2-9-reports-where-you-look",
           "title": "Reports where you look",
           "description": "Send MegaLinter results to the GitHub Security tab with SARIF, and to your pull requests as a comment.",
           "time": 20
         },
         {
-          "lab": 8,
-          "slug": "2-8-pre-commit-hooks-with-native-mode",
-          "title": "Pre-commit hooks with native mode",
-          "description": "Run MegaLinter natively on every commit with the pre-commit hooks, without Docker.",
+          "lab": 10,
+          "slug": "2-10-ai-fix-suggestions",
+          "title": "AI fix suggestions in pull request comments",
+          "description": "Turn on the LLM advisor with a free Google AI Studio key and read its suggestions in a pull request.",
+          "time": 35
+        },
+        {
+          "lab": 11,
+          "slug": "2-11-keep-megalinter-up-to-date",
+          "title": "Keep MegaLinter up to date",
+          "description": "Let Dependabot or Renovate propose MegaLinter updates, and upgrade with your agent.",
           "time": 25
         },
         {
-          "lab": 9,
-          "slug": "2-9-faster-ci",
-          "title": "Faster CI",
-          "description": "Lint only the changed files on pull requests, the whole repository on main, and cancel outdated runs.",
-          "time": 20
+          "lab": 12,
+          "slug": "2-12-troubleshoot-a-broken-setup",
+          "title": "Troubleshoot a broken setup",
+          "description": "A teammate's pull request breaks the MegaLinter setup. Find out why with your agent and repair it.",
+          "time": 25
         },
         {
-          "lab": 10,
-          "slug": "2-10-capstone-a-new-language",
+          "lab": 13,
+          "slug": "2-13-capstone-a-new-language",
           "title": "Capstone: a teammate adds a new language",
           "description": "A teammate adds a Go service. Make MegaLinter ready for it and merge it green, without hiding a problem.",
-          "time": 35
+          "time": 30
         }
       ],
-      "learn": "Choose native linters, exclude what is not yours, configure instead of disabling, handle secrets, auto-fix, reports, hooks"
+      "learn": "Tune the native runs and the CI job, exclude what is not yours, configure instead of disabling, handle secrets, auto-fix, git hooks, reports, AI suggestions, upgrades"
     },
     {
       "level": 3,
-      "slug": "level-3-platform-setup",
-      "title": "Platform setup",
+      "slug": "level-3-advanced-usages",
+      "title": "Advanced usages",
       "badge": "MegaLinter Platform Engineer",
-      "duration": "about 8 h 30",
-      "minMinutes": 240,
+      "duration": "about 5 h 20",
+      "minMinutes": 180,
       "labs": [
         {
           "lab": 1,
           "slug": "3-1-one-configuration-for-every-repository",
           "title": "One configuration for every repository",
           "description": "Move the shared settings to a configuration repository and extend it with EXTENDS.",
-          "time": 40
+          "time": 30
         },
         {
           "lab": 2,
           "slug": "3-2-a-second-repository-on-the-shared-configuration",
           "title": "A second repository on the shared configuration",
           "description": "Bring the Patchwork command-line client into its own repository and let your agent set MegaLinter up there, on the shared configuration.",
-          "time": 45
+          "time": 30
         },
         {
           "lab": 3,
           "slug": "3-3-a-required-check-on-every-repository",
           "title": "A required check on every repository",
           "description": "Let your agent require the MegaLinter check with a ruleset, then land the CLI fixes through a green pull request.",
-          "time": 30
+          "time": 25
         },
         {
           "lab": 4,
           "slug": "3-4-your-own-rule-as-a-plugin",
           "title": "Your own rule as a MegaLinter plugin",
           "description": "Write a MegaLinter plugin that catches the hackathon shortcuts, share it, then fix what it finds.",
-          "time": 50
+          "time": 35
         },
         {
           "lab": 5,
@@ -376,7 +409,7 @@
           "slug": "3-6-a-custom-flavor-on-ghcr",
           "title": "A custom flavor on ghcr.io",
           "description": "Build your own MegaLinter image with only the linters Patchwork needs, and use it in CI.",
-          "time": 50
+          "time": 35
         },
         {
           "lab": 7,
@@ -387,48 +420,20 @@
         },
         {
           "lab": 8,
-          "slug": "3-8-ai-fix-suggestions",
-          "title": "AI fix suggestions in pull request comments",
-          "description": "Turn on the LLM advisor with a free Google AI Studio key and read its suggestions in a pull request.",
+          "slug": "3-8-roll-out-on-a-legacy-codebase",
+          "title": "Roll out on a legacy codebase without blocking the team",
+          "description": "Bring MegaLinter to an old service: new errors block, old ones shrink pull request after pull request.",
           "time": 35
         },
         {
           "lab": 9,
-          "slug": "3-9-roll-out-on-a-legacy-codebase",
-          "title": "Roll out on a legacy codebase without blocking the team",
-          "description": "Bring MegaLinter to an old service: new errors block, old ones shrink pull request after pull request.",
-          "time": 45
-        },
-        {
-          "lab": 10,
-          "slug": "3-10-troubleshoot-a-broken-setup",
-          "title": "Troubleshoot a broken setup",
-          "description": "A teammate's pull request breaks the MegaLinter setup. Find out why with your agent and repair it.",
-          "time": 30
-        },
-        {
-          "lab": 11,
-          "slug": "3-11-every-agent-uses-megalinter",
-          "title": "Every agent on the team uses MegaLinter",
-          "description": "Commit the MegaLinter skills and the agent instructions, so every teammate's agent checks its own work.",
-          "time": 30
-        },
-        {
-          "lab": 12,
-          "slug": "3-12-keep-megalinter-up-to-date",
-          "title": "Keep MegaLinter up to date",
-          "description": "Let Dependabot or Renovate propose MegaLinter updates, and upgrade with your agent.",
-          "time": 25
-        },
-        {
-          "lab": 13,
-          "slug": "3-13-capstone-the-legacy-service-on-the-platform",
+          "slug": "3-9-capstone-the-legacy-service-on-the-platform",
           "title": "Capstone: the legacy service on the full platform setup",
           "description": "Put reviewer-stats on the shared configuration, the custom flavor and the hooks, with no error left.",
           "time": 60
         }
       ],
-      "learn": "Share one configuration across repositories, write a plugin, build a custom flavor, observability, roll out on a legacy codebase"
+      "learn": "Share one configuration across repositories, write a plugin, build a custom flavor, send results to Grafana, roll out on a legacy codebase"
     }
   ],
   "seededIssues": [
@@ -468,7 +473,8 @@
       "linter": "PYTHON_BLACK",
       "file": "api/patchwork/db.py",
       "kind": "fix",
-      "lab": "1.4"
+      "lab": "1.4",
+      "knownIssue": "oxsecurity/megalinter#9763"
     },
     {
       "id": "p1-bandit-sql-injection",
@@ -498,7 +504,7 @@
       "rule": "operator|Unsupported operand",
       "kind": "fix",
       "lab": "1.4",
-      "marker": "+ \"1\""
+      "marker": "\"Reviews: \" + count"
     },
     {
       "id": "p1-ts-explicit-any",
@@ -715,9 +721,9 @@
       "marker": "PyYAML==5.3"
     },
     {
-      "id": "p2-grype-jinja",
+      "id": "p2-osv-jinja",
       "state": "patchwork-2",
-      "linter": "REPOSITORY_GRYPE",
+      "linter": "REPOSITORY_OSV_SCANNER",
       "file": "api/requirements.txt",
       "rule": "GHSA-462w-v97r-4m45|GHSA-hj2j-77xm-mc5v|CVE-2019-10906|GHSA-g3rq-g295-4j3m",
       "kind": "fix",
@@ -817,16 +823,6 @@
       "lab": "2.3"
     },
     {
-      "id": "p2-tflint-unused-variable",
-      "state": "patchwork-2",
-      "linter": "TERRAFORM_TFLINT",
-      "file": "infra/terraform/variables.tf",
-      "rule": "terraform_unused_declarations",
-      "kind": "fix",
-      "lab": "2.4",
-      "marker": "variable \"environment\""
-    },
-    {
       "id": "p2-checkov-public-bucket",
       "state": "patchwork-2",
       "linter": "REPOSITORY_CHECKOV",
@@ -845,16 +841,6 @@
       "kind": "fix",
       "lab": "2.4",
       "marker": "privileged: true"
-    },
-    {
-      "id": "p2-kubeconform-replicas",
-      "state": "patchwork-2",
-      "linter": "KUBERNETES_KUBECONFORM",
-      "file": "kubernetes/deployment.yaml",
-      "rule": "replicas",
-      "kind": "fix",
-      "lab": "2.4",
-      "marker": "replicas: \"2\""
     },
     {
       "id": "p2-actionlint-shellcheck",
@@ -912,7 +898,7 @@
       "file": "notifier/digest/digest.go",
       "rule": "printf|wrong type",
       "kind": "fix",
-      "lab": "2.10",
+      "lab": "2.13",
       "marker": "m.Reviewer, m.Pulls)"
     },
     {
@@ -922,7 +908,7 @@
       "file": "notifier/digest/digest.go",
       "rule": "exported",
       "kind": "fix",
-      "lab": "2.10",
+      "lab": "2.13",
       "marker": "}\n\nfunc Render(m Message)"
     },
     {
@@ -980,7 +966,7 @@
       "file": "stats/compute.py",
       "rule": "E722",
       "kind": "fix",
-      "lab": "3.13"
+      "lab": "3.9"
     },
     {
       "id": "l3-ruff-star-import",
@@ -989,7 +975,7 @@
       "file": "stats/compute.py",
       "rule": "F403",
       "kind": "fix",
-      "lab": "3.13"
+      "lab": "3.9"
     },
     {
       "id": "l3-bandit-shell-true",
@@ -998,7 +984,7 @@
       "file": "stats/compute.py",
       "rule": "B602",
       "kind": "fix",
-      "lab": "3.13"
+      "lab": "3.9"
     },
     {
       "id": "l3-bandit-hardcoded-password",
@@ -1007,7 +993,7 @@
       "file": "stats/compute.py",
       "rule": "B105",
       "kind": "fix",
-      "lab": "3.13"
+      "lab": "3.9"
     },
     {
       "id": "l3-bandit-pickle",
@@ -1016,7 +1002,7 @@
       "file": "stats/export.py",
       "rule": "B301",
       "kind": "fix",
-      "lab": "3.13"
+      "lab": "3.9"
     },
     {
       "id": "l3-shellcheck-backticks",
@@ -1025,7 +1011,7 @@
       "file": "scripts/nightly.sh",
       "rule": "SC2006",
       "kind": "fix",
-      "lab": "3.13"
+      "lab": "3.9"
     },
     {
       "id": "l3-shellcheck-ls-loop",
@@ -1034,7 +1020,7 @@
       "file": "scripts/rotate-logs.sh",
       "rule": "SC2045",
       "kind": "fix",
-      "lab": "3.13"
+      "lab": "3.9"
     },
     {
       "id": "l3-hadolint-untagged",
@@ -1043,7 +1029,7 @@
       "file": "Dockerfile",
       "rule": "DL3006",
       "kind": "fix",
-      "lab": "3.13"
+      "lab": "3.9"
     },
     {
       "id": "l3-hadolint-add",
@@ -1052,7 +1038,7 @@
       "file": "Dockerfile",
       "rule": "DL3020",
       "kind": "fix",
-      "lab": "3.13"
+      "lab": "3.9"
     },
     {
       "id": "l3-sqlfluff-keywords",
@@ -1061,7 +1047,7 @@
       "file": "reports/waiting_times.sql",
       "rule": "CP01",
       "kind": "fix",
-      "lab": "3.13"
+      "lab": "3.9"
     },
     {
       "id": "l3-markdownlint-heading-space",
@@ -1070,7 +1056,7 @@
       "file": "README.md",
       "rule": "MD018",
       "kind": "fix",
-      "lab": "3.13"
+      "lab": "3.9"
     },
     {
       "id": "l3-cspell-failes",
@@ -1079,7 +1065,7 @@
       "file": "docs/operations.md",
       "rule": "failes",
       "kind": "fix",
-      "lab": "3.13"
+      "lab": "3.9"
     }
   ]
 }

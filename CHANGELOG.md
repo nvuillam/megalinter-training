@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+- **The course is reorganized around your agentic delivery process**, and most labs have a new number:
+    - **Level 1, Embed MegaLinter in your delivery**: CI, native mode, and instructions that make every agent
+      check its own work
+    - **Level 2, Tune the setup**: also holds the AI fix suggestions, the upgrades and the troubleshooting
+    - **Level 3, Advanced usages**: several repositories, plugins, custom flavor, Grafana
+    - The entries below this one, from the walks made before, use the previous numbers
+    - The announced times follow the shorter runs: about 1 h 35, 4 h 55 and 5 h 20
+- **Patchwork now starts with a delivery process**: tests in GitHub Actions, and an `AGENTS.md` that Claude Code
+  and Gemini CLI find through `CLAUDE.md` and `GEMINI.md`
+- **Shorter CI runs, and no random failure**: Lab 1.3 leaves out grype, which downloads its database on each run
+  (nearly 2 minutes), and TFLint, kubeconform and v8r, which fail when the website they download from does
+- **`AGENTS.md` of Patchwork** asks agents to start each change from an up to date `main`
+- On Windows, Patchwork is checked out with LF line endings: the native linters report what CI reports
 - Lab 3.1 explains why native runs and hooks ignore the shared configuration on your machine, and how to
   trust the repository (`--trust-repo-commands`); Lab 3.13 pictures how the agent checks each merge
 - The Lab 2.4 check skips the agent skills committed in Lab 3.11: their documentation examples carry

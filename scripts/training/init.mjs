@@ -1,4 +1,9 @@
 import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { writeState } from "../lib/start-state.mjs";
+import { isWalk } from "../lib/util.mjs";
 import { forkFromCwd, git, learner, sleep } from "./context.mjs";
 
 const WAIT_FOR_ACTIONS_MS = 10 * 60 * 1000;
@@ -22,7 +27,7 @@ export async function init() {
     throw new Error(`This clone is ${fork.owner}/${fork.name}, not your fork ${login}/${fork.name}`);
   }
   const repo = await gh.repo(fork.owner, fork.name);
-  if (!repo?.fork || repo.parent?.full_name !== universe.course.repo) {
+  if (!isWalk() && (!repo?.fork || repo.parent?.full_name !== universe.course.repo)) {
     throw new Error(`${fork.owner}/${fork.name} is not a fork of ${universe.course.repo}. Fork it from https://github.com/${universe.course.repo}/fork`);
   }
 
@@ -63,15 +68,22 @@ export async function init() {
   }
 
   console.log("Creating main from the Patchwork start state...");
-  const startBranch = universe.startStates.find((state) => state.id === "patchwork-1").branch;
-  git(["fetch", "--no-tags", `https://github.com/${universe.course.repo}.git`, startBranch]);
-  git(["push", "origin", "FETCH_HEAD:refs/heads/main"]);
+  // Written from the files of this package, and pushed by the learner: main holds a workflow, that the token
+  // of a GitHub Actions job may not push
+  const work = fs.mkdtempSync(path.join(os.tmpdir(), "patchwork-"));
+  try {
+    writeState(universe, "patchwork-1", work);
+    git(["fetch", "-q", "--no-tags", work, "HEAD"]);
+    git(["push", "origin", "FETCH_HEAD:refs/heads/main"]);
+  } finally {
+    fs.rmSync(work, { recursive: true, force: true });
+  }
   await gh.request(`/repos/${fork.owner}/${fork.name}`, { method: "PATCH", body: { default_branch: "main" }, allow404: false });
 
   syncLocal(fork);
   console.log(`
 Done. Your fork is now the Patchwork repository:
-  main    Patchwork, as the hackathon left it (no MegaLinter yet)
+  main    Patchwork, with its tests in GitHub Actions and its AGENTS.md (no MegaLinter yet)
   course  the course itself, which you never need to touch
 
 Open https://github.com/${fork.owner}/${fork.name} to see it.`);

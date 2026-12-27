@@ -9,7 +9,7 @@ depends_on:
   variables: [REPOSITORY_TRIVY_ARGUMENTS]
   runner_options: []
   skills: [megalinter-fix, megalinter-check]
-  linters: [REPOSITORY_BETTERLEAKS, REPOSITORY_SECRETLINT, REPOSITORY_TRIVY, REPOSITORY_OSV_SCANNER, REPOSITORY_GRYPE]
+  linters: [REPOSITORY_BETTERLEAKS, REPOSITORY_SECRETLINT, REPOSITORY_TRIVY, REPOSITORY_OSV_SCANNER]
   reporters: []
   ci: [gitHubActions]
   docs: [config-variables-security]
@@ -31,7 +31,7 @@ request green.
 
 Aiko pasted the code host key in `github_client.py` "just for the demo". Tomás put the webhook password
 in its URL. And `PyYAML 5.3`, `Jinja2 2.10`, `lodash 4.17.15` and `axios 0.21.1` were the versions in an
-old tutorial. Five scanners found all this: betterleaks, secretlint, trivy, osv-scanner and grype.
+old tutorial. Four scanners found all this: betterleaks, secretlint, trivy and osv-scanner.
 
 ## Before you start
 
@@ -102,11 +102,21 @@ Goal: the whole hackathon on `main`, green.
 1. Send:
 
     ```text title="Ask your agent"
-    Push, and tell me when MegaLinter is green on my teammates' pull request.
+    Push, and tell me when MegaLinter is green on the pull request of this branch.
     ```
 
-2. When the agent says MegaLinter is green **(10)**, open the pull request on GitHub: all checks have
-   passed **(11)**. Click **Merge pull request** **(12)**, then **Confirm merge**.
+2. If something is still red, usually from the linters that only run in CI, send:
+
+    ```text title="Ask your agent"
+    Fix what is still red, as in Lab 2.4: a fix first, otherwise a configuration or an
+    exception with its reason. The packages pylint, pyright and ty miss are installed in
+    CI only, with the PRE_COMMANDS of each linter: these three linters stay in CI.
+    Push, and watch the pull request until it is green.
+    ```
+
+3. When the agent says MegaLinter is green **(10)**, open the pull request on GitHub: all checks have
+   passed **(11)**. Click **Merge pull request** **(12)**, then **Confirm merge**, and tell your agent to go back to an up
+   to date `main`.
 
     ![The MegaLinter comment of the teammate pull request: Success with warnings](../../_assets/annotated/web/pr-teammate-green.png)
 
@@ -115,8 +125,8 @@ Goal: the whole hackathon on `main`, green.
 #### Why
 
 This is the moment Tomás asked for: his code on `main`, without lowering the bar set in Level 1. The
-ruleset of Lab 1.5 would have refused anything else. If something is still red, the agent handles it the
-way Labs 2.3 and 2.4 did: exclude, fix, or configure with a reason, never a higher threshold.
+ruleset of Lab 1.6 would have refused anything else. What is still red is handled the way
+Labs 2.3 and 2.4 did: exclude, fix, or configure with a reason, never a higher threshold.
 
 #### You should now see
 

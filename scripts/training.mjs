@@ -15,7 +15,7 @@ const HELP = `MegaLinter training, the course CLI
   check --lab <N.M>        Check one lab of your work
   check --level <N>        Check every lab of a level
   status                   Show which labs pass
-  teammate <N.M>           Open the pull request of a teammate (Labs 2.1, 2.10, 3.10)
+  teammate <N.M>           Open the pull request of a teammate (Labs 2.1, 2.12, 2.13)
   scaffold <cli|legacy> <folder>
                            Write a Level 3 project into a new folder
   claim --level <N>        Open the badge claim form

@@ -6,10 +6,10 @@ level: 2
 lab: 4
 lang: en
 depends_on:
-  variables: [TERRAFORM_TFLINT_UNSECURED_ENV_VARIABLES, PYTHON_PYLINT_PRE_COMMANDS, DISABLE_LINTERS, DISABLE_ERRORS_LINTERS, LINTER_RULES_PATH]
+  variables: [PYTHON_PYLINT_PRE_COMMANDS, PYTHON_PYRIGHT_PRE_COMMANDS, PYTHON_TY_PRE_COMMANDS, DISABLE_LINTERS, DISABLE_ERRORS_LINTERS, LINTER_RULES_PATH]
   runner_options: [--native]
   skills: [megalinter-fix, megalinter-check]
-  linters: [PYTHON_BANDIT, PYTHON_PYLINT, PYTHON_RUFF, PYTHON_FLAKE8, TYPESCRIPT_ES, TERRAFORM_TFLINT, REPOSITORY_CHECKOV, KUBERNETES_KUBECONFORM, ACTION_ACTIONLINT, ACTION_ZIZMOR, SPELL_CSPELL, MARKDOWN_MARKDOWNLINT, REPOSITORY_TRIVY]
+  linters: [PYTHON_BANDIT, PYTHON_PYLINT, PYTHON_RUFF, PYTHON_FLAKE8, TYPESCRIPT_ES, REPOSITORY_CHECKOV, ACTION_ACTIONLINT, ACTION_ZIZMOR, SPELL_CSPELL, MARKDOWN_MARKDOWNLINT, REPOSITORY_TRIVY]
   reporters: []
   ci: [gitHubActions]
   docs: [config-linters, config-activation]
@@ -59,11 +59,10 @@ Goal: the code problems fixed, in every language.
 #### Why
 
 Each of these is a real risk or a real bug: an HTTP call without a timeout that can hang forever, an MD5
-cache key and a YAML loader that runs code (bandit), an unused Terraform variable (tflint), a bucket
-anyone can read and a container with root on the node (checkov), a number of replicas written as a
-string (kubeconform), a workflow input pasted into a shell (actionlint, zizmor). The fix guide of each
-linter, loaded by the skill, says how to fix rather than silence. The secrets and the dependencies wait
-for Lab 2.5: they need decisions beyond the code.
+cache key and a YAML loader that runs code (bandit), a bucket anyone can read and a container with root on
+the node (checkov), a workflow input pasted into a shell (actionlint, zizmor). The fix guide of each linter,
+loaded by the skill, says how to fix rather than silence. The secrets and the dependencies wait for Lab 2.5:
+they need decisions beyond the code.
 
 One finding never reaches the error list: the Markdown list of `docs/hackathon.md`. `APPLY_FIXES` fixed it
 during the run, so the report counts it in the **Fixed** column, and your native run fixes it in your
@@ -86,7 +85,8 @@ Goal: false positives handled by configuration, each with a reason.
 
 #### Do
 
-1. The skill asks you before it disables or skips anything, or lists what needs your decision **(7)**. For the demo infrastructure, answer:
+1. The skill asks you before it disables or skips anything, or lists what needs your decision **(7)**. For the
+   demo infrastructure, answer:
     - the public bucket of `infra/terraform/main.tf`: **make it private and harden it** **(8)**, and skip
       the checks that need a second region, with a reason
     - the image tag and digest of `kubernetes/deployment.yaml`: **skip them with a reason**, the demo
@@ -100,9 +100,10 @@ Goal: false positives handled by configuration, each with a reason.
     - the team's names in `config/team.yml` (cspell): **add them to the project dictionary**
     - `random.choice` in `github_client.py` (bandit B311): **justify it inline**. It picks a backup reviewer,
       it is not security
-    - `import-error` on `yaml` and `requests` (pylint): **install them for pylint**, with a comment:
-      MegaLinter does not install the API's dependencies
-    - the unused `environment` variable (tflint): **delete it**
+    - `import-error` on `yaml` and `requests` (pylint, pyright, ty): **install them with
+      `PYTHON_PYLINT_PRE_COMMANDS`, `PYTHON_PYRIGHT_PRE_COMMANDS` and `PYTHON_TY_PRE_COMMANDS`**, with a
+      comment: MegaLinter does not install the API's dependencies. Refuse a `PRE_COMMANDS` alone: it runs
+      before every run, whatever the linters
 
 #### Why
 
@@ -128,7 +129,7 @@ The keys to read:
 - **`PYTHON_PYLINT_PRE_COMMANDS`**: a command MegaLinter runs before pylint. In the MegaLinter image,
   pylint has its own virtual environment: the command installs `requests` and `PyYAML` there, with the
   `pip` of that environment (`/venvs/pylint/bin/pip`) or with `venv: pylint`, so pylint can read the
-  modules the API imports
+  modules the API imports. It runs only when pylint does, so in CI: pylint is not in `NATIVE_LINTERS`
 - **`# checkov:skip=<ID>:<reason>`** in the resource: checkov skips that check on that resource only,
   and prints the reason in its report
 
@@ -194,7 +195,7 @@ A short list where every exception has a reason **(14)**: `DISABLE`, `DISABLE_LI
 `DISABLE_ERRORS_LINTERS`, the thresholds, and the inline suppressions (`noqa`, `nosec`, `eslint-disable`,
 `checkov:skip`...). The ones without a reason get one **(15)**:
 
-![Claude Code lists the exceptions of the repository in tables, each with its reason, and adds the missing reason of an ESLint rule](../../_assets/annotated/agent/2-4-exceptions.png)
+![Claude Code lists the exceptions of the repository in a table, each with its reason, and records the missing reason of an ignored path](../../_assets/annotated/agent/2-4-exceptions.png)
 
 ### 5. Commit and watch the pull request
 
@@ -223,30 +224,25 @@ report what the first one reported.
 
 #### You should now see
 
-A MegaLinter comment where the workflow **(18)**, the infrastructure **(19)** and Terraform **(22)**
-linters pass. Only the secrets **(21)** and the vulnerable dependencies **(20)** still fail: they are Lab
-2.5. DevSkim fails too, on the `TODO` comment next to the hard-coded key, which goes with the key.
+A MegaLinter comment where the workflow **(18)** and the infrastructure **(19)** linters pass. Only the
+secrets **(21)** and the vulnerable dependencies **(20)** still fail: they are Lab 2.5. DevSkim fails too, on
+the `TODO` comment next to the hard-coded key, which goes with the key. A few findings of the linters that
+only run in CI, such as pylint or checkov, may be left: the agent fixes them in Lab 2.5, before the merge.
 
-![The MegaLinter comment after the fixes: actionlint, checkov and tflint pass, the secret and dependency scanners still fail](../../_assets/annotated/web/pr-teammate-fixed.png)
+![The MegaLinter comment after the fixes: actionlint and checkov pass, the secret and dependency scanners still fail](../../_assets/annotated/web/pr-teammate-fixed.png)
 
 ## If it goes wrong
 
-- **TFLint fails with `Failed to install a plugin` and `401 Bad credentials`**: MegaLinter hides
-  `GITHUB_TOKEN` from the linters, so `tflint --init` downloads its plugins anonymously and can hit the rate
-  limit of the GitHub API. Ask the agent to let tflint read the token:
-  **`TERRAFORM_TFLINT_UNSECURED_ENV_VARIABLES: [GITHUB_TOKEN]`** hands it to tflint alone.
-  `<LINTER_KEY>_UNSECURED_ENV_VARIABLES` works the same way for any linter
 - **The check says `docs/hackathon.md` still holds the MD030 problem**: the agent discarded the fix of your
   native run with the line-ending changes of other files. Ask it to keep the fixes MegaLinter made
-- **The agent swaps `random.choice` for `secrets.choice`, or finds a use for the unused variable**: both
-  only silence the linter, and the check of this lab says so. Ask for `# nosec B311` with its reason, and
-  for the variable to be deleted
+- **The agent swaps `random.choice` for `secrets.choice`**: it only silences the linter, and the check of
+  this lab says so. Ask for `# nosec B311` with its reason
 - **cspell reports dozens of words in a configuration file the agent copied**, such as a whole
   `.pylintrc`: ask for a short file with only the settings you need
 - **pylint fails with `E0015 Unrecognized option found: suggestion-mode`**: MegaLinter's default pylint
   configuration sets an option pylint 4 removed, fixed in recent beta images. Until your image has the
   fix, a `.pylintrc` holding `errors-only=yes` keeps the same rules
-- **kubeconform and checkov still report the deployment**: ask the agent to run both on the file again; a
+- **checkov still reports the deployment**: ask the agent to run it on the file again; a
   Kubernetes fix often needs the `securityContext` and the resource limits together
 - **zizmor still reports the workflow**: the input must go through an environment variable, not be
   pasted with `${{ }}` inside `run:`

@@ -21,7 +21,7 @@ screenshots:
   - annotated/agent/2-1-sort-security
   - annotated/web/pr-teammate-error
   - annotated/agent/2-1-plan
-source_rev: "1f30094eb960"
+source_rev: "6d0ee533393d"
 ---
 
 # Laboratorio 2.1 - Llega el resto del hackathon
@@ -87,9 +87,9 @@ Objetivo: entender lo que MegaLinter dice de un código que usted no escribió.
 1. Espere a que termine la comprobación de MegaLinter y luego envíe **(4)**:
 
     ```text title="Pídale a su agente"
-    Clasifique los hallazgos de MegaLinter de la pull request de mis compañeros de equipo en
-    cuatro grupos: archivos que no analizar, ajustes que no encajan, problemas reales y
-    seguridad. No cambie nada.
+    Lea la comprobación de MegaLinter de la pull request de mis compañeros de equipo en la
+    CI, y clasifique sus hallazgos en cuatro grupos: archivos que no analizar, ajustes que
+    no encajan, problemas reales y seguridad. No cambie nada.
     ```
 
     Un subagente vigilante lee los logs de la CI, y luego el agente clasifica cada hallazgo: los archivos
@@ -143,11 +143,12 @@ código.
 
 #### Lo que debería ver ahora
 
-Su clon en la rama `hackathon/the-rest-of-patchwork` **(12)**, que se muestra en la barra de estado de
-VS Code **(13)**, y un plan de tres líneas **(14)**. Las nuevas carpetas de la rama (`infra`, `kubernetes`,
-`docs`) aparecen en el Explorador.
+La barra de estado de VS Code muestra la rama `hackathon/the-rest-of-patchwork` **(12)**, y sus nuevas
+carpetas (`infra`, `kubernetes`, `docs`) aparecen en el Explorador. El plan tiene tres partes: su máquina,
+luego las exclusiones, las correcciones y la configuración **(13)**, y luego la seguridad **(14)**. Su agente
+puede querer empezar por la seguridad: los siguientes laboratorios mantienen el orden del plan.
 
-![VS Code en la rama de los compañeros de equipo, con las nuevas carpetas en el Explorador, junto al plan de tres líneas del agente](../../_assets/annotated/agent/2-1-plan.png)
+![VS Code en la rama de los compañeros de equipo, con las nuevas carpetas en el Explorador, junto al plan del agente](../../_assets/annotated/agent/2-1-plan.png)
 
 ## Si algo sale mal
 
@@ -155,8 +156,6 @@ VS Code **(13)**, y un plan de tres líneas **(14)**. Las nuevas carpetas de la 
   sin fusionarla, el comando la abre de nuevo, a partir de su `main` actual
 - **La comprobación de MegaLinter no empieza en la pull request**: Actions está desactivado en su fork,
   vea el Laboratorio 1.2
-- **TFLint falla con `401 Bad credentials`** y no analiza nada: MegaLinter oculta `GITHUB_TOKEN` a los
-  linters, y `tflint --init` no puede descargar sus plugins. El Lab 2.4 le entrega el token a TFLint
 
 ## Verifique su trabajo
 

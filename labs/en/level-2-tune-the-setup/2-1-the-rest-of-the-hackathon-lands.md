@@ -84,8 +84,9 @@ Goal: understand what MegaLinter says about code you did not write.
 1. Wait for the MegaLinter check to finish, then send **(4)**:
 
     ```text title="Ask your agent"
-    Sort the MegaLinter findings of my teammates' pull request into four groups: files
-    not to lint, settings that do not fit, real problems, and security. Change nothing.
+    Read the MegaLinter check of my teammates' pull request in CI, and sort its findings into
+    four groups: files not to lint, settings that do not fit, real problems, and security.
+    Change nothing.
     ```
 
     A watcher sub-agent reads the CI logs, then the agent sorts every finding: the files not to lint
@@ -135,19 +136,18 @@ security problems come last because they need decisions beyond the code.
 
 #### You should now see
 
-Your clone on the `hackathon/the-rest-of-patchwork` branch **(12)**, shown in the VS Code status bar **(13)**,
-and a three-line plan **(14)**. The new folders of the branch (`infra`, `kubernetes`, `docs`) appear in the
-Explorer.
+The VS Code status bar shows the `hackathon/the-rest-of-patchwork` branch **(12)**, and its new folders
+(`infra`, `kubernetes`, `docs`) appear in the Explorer. The plan has three parts: your machine, then the
+exclusions, fixes and configuration **(13)**, then the security **(14)**. Your agent may want to start with the
+security: the next labs keep the order of the plan.
 
-![VS Code on the teammates' branch, with the new folders in the Explorer, beside the agent's three-line plan](../../_assets/annotated/agent/2-1-plan.png)
+![VS Code on the teammates' branch, with the new folders in the Explorer, beside the agent's plan](../../_assets/annotated/agent/2-1-plan.png)
 
 ## If it goes wrong
 
 - **The command says the pull request is already open or merged**: nothing to do. If you closed it
   without merging, the command opens it again, from your current `main`
 - **The MegaLinter check does not start on the pull request**: Actions is off in your fork, see Lab 1.2
-- **TFLint fails with `401 Bad credentials`** and lints nothing: MegaLinter hides `GITHUB_TOKEN` from the
-  linters, and `tflint --init` can not download its plugins. Lab 2.4 hands the token to TFLint
 
 ## Check your work
 

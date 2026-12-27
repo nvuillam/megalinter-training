@@ -9,7 +9,7 @@ depends_on:
   variables: [REPOSITORY_TRIVY_ARGUMENTS]
   runner_options: []
   skills: [megalinter-fix, megalinter-check]
-  linters: [REPOSITORY_BETTERLEAKS, REPOSITORY_SECRETLINT, REPOSITORY_TRIVY, REPOSITORY_OSV_SCANNER, REPOSITORY_GRYPE]
+  linters: [REPOSITORY_BETTERLEAKS, REPOSITORY_SECRETLINT, REPOSITORY_TRIVY, REPOSITORY_OSV_SCANNER]
   reporters: []
   ci: [gitHubActions]
   docs: [config-variables-security]
@@ -19,7 +19,7 @@ screenshots:
   - annotated/agent/2-5-deps
   - annotated/web/pr-teammate-green
   - annotated/web/pr-teammate-mergebox
-source_rev: "3370088c00e0"
+source_rev: "06c4ed087310"
 ---
 
 # Lab 2.5 - Secrets et dépendances vulnérables
@@ -32,8 +32,8 @@ paquets, et merge la pull request au vert.
 
 Aiko a collé la clé de l'hébergeur de code dans `github_client.py` « juste pour la démo ». Tomás a mis
 le mot de passe du webhook dans son URL. Et `PyYAML 5.3`, `Jinja2 2.10`, `lodash 4.17.15` et
-`axios 0.21.1` étaient les versions d'un vieux tutoriel. Cinq scanners ont trouvé tout cela :
-betterleaks, secretlint, trivy, osv-scanner et grype.
+`axios 0.21.1` étaient les versions d'un vieux tutoriel. Quatre scanners ont trouvé tout cela :
+betterleaks, secretlint, trivy et osv-scanner.
 
 ## Avant de commencer
 
@@ -110,12 +110,21 @@ Objectif : tout le hackathon sur `main`, au vert.
 1. Envoyez :
 
     ```text title="Demandez à votre agent"
-    Poussez, et dites-moi quand MegaLinter est au vert sur la pull request de mes coéquipiers.
+    Poussez, et dites-moi quand MegaLinter est au vert sur la pull request de cette branche.
     ```
 
-2. Quand l'agent dit que MegaLinter est au vert **(10)**, ouvrez la pull request sur GitHub : toutes les
+2. S'il reste du rouge, en général à cause des linters qui ne tournent qu'en CI, envoyez :
+
+    ```text title="Demandez à votre agent"
+    Corrigez ce qui est encore rouge, comme au Lab 2.4 : d'abord une correction, sinon une
+    configuration ou une exception avec sa raison. Les paquets qui manquent à pylint, pyright
+    et ty s'installent en CI seulement, avec les PRE_COMMANDS de chaque linter : ces
+    trois linters restent en CI. Poussez, et surveillez la pull request jusqu'au vert.
+    ```
+
+3. Quand l'agent dit que MegaLinter est au vert **(10)**, ouvrez la pull request sur GitHub : toutes les
    vérifications sont passées **(11)**. Cliquez sur **Merge pull request** **(12)**, puis sur
-   **Confirm merge**.
+   **Confirm merge**, et dites à votre agent de revenir sur un `main` à jour.
 
     ![Le commentaire MegaLinter de la pull request des coéquipiers : Success with warnings](../../_assets/annotated/web/pr-teammate-green.png)
 
@@ -124,7 +133,7 @@ Objectif : tout le hackathon sur `main`, au vert.
 #### Pourquoi
 
 C'est le moment que Tomás attendait : son code sur `main`, sans baisser la barre fixée au Niveau 1. Le
-ruleset du Lab 1.5 aurait refusé toute autre chose. Si quelque chose est encore rouge, l'agent le traite
+ruleset du Lab 1.6 aurait refusé toute autre chose. Ce qui est encore rouge se traite
 comme aux Labs 2.3 et 2.4 : exclure, corriger, ou configurer avec une raison, jamais relever un seuil.
 
 #### Vous devriez maintenant voir

@@ -2,7 +2,7 @@
 title: "Badges"
 description: "Un badge par niveau, décerné par un audit automatique de vos dépôts publics."
 lang: fr
-source_rev: 2cb66532a222
+source_rev: "2cb66532a222"
 ---
 
 # Badges

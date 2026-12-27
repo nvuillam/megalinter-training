@@ -17,7 +17,7 @@
       "level": 1,
       "title": "Install your agent and the MegaLinter plugin",
       "time": 15,
-      "file": "labs/en/level-1-setup-basics/1-1-install-your-tools.md",
+      "file": "labs/en/level-1-embed-megalinter/1-1-install-your-tools.md",
       "depends_on": {
         "variables": [],
         "runner_options": [],
@@ -38,11 +38,11 @@
       },
       "translations": {
         "fr": {
-          "file": "labs/fr/level-1-setup-basics/1-1-install-your-tools.md",
+          "file": "labs/fr/level-1-embed-megalinter/1-1-install-your-tools.md",
           "status": "current"
         },
         "es": {
-          "file": "labs/es/level-1-setup-basics/1-1-install-your-tools.md",
+          "file": "labs/es/level-1-embed-megalinter/1-1-install-your-tools.md",
           "status": "current"
         }
       }
@@ -53,7 +53,7 @@
       "level": 1,
       "title": "Fork the training and meet Patchwork",
       "time": 10,
-      "file": "labs/en/level-1-setup-basics/1-2-fork-and-meet-patchwork.md",
+      "file": "labs/en/level-1-embed-megalinter/1-2-fork-and-meet-patchwork.md",
       "depends_on": {
         "variables": [],
         "runner_options": [],
@@ -68,11 +68,11 @@
       },
       "translations": {
         "fr": {
-          "file": "labs/fr/level-1-setup-basics/1-2-fork-and-meet-patchwork.md",
+          "file": "labs/fr/level-1-embed-megalinter/1-2-fork-and-meet-patchwork.md",
           "status": "current"
         },
         "es": {
-          "file": "labs/es/level-1-setup-basics/1-2-fork-and-meet-patchwork.md",
+          "file": "labs/es/level-1-embed-megalinter/1-2-fork-and-meet-patchwork.md",
           "status": "current"
         }
       }
@@ -82,15 +82,16 @@
       "number": "1.3",
       "level": 1,
       "title": "Let your agent set MegaLinter up",
-      "time": 15,
-      "file": "labs/en/level-1-setup-basics/1-3-let-the-agent-set-megalinter-up.md",
+      "time": 20,
+      "file": "labs/en/level-1-embed-megalinter/1-3-let-the-agent-set-megalinter-up.md",
       "depends_on": {
         "variables": [
           "MEGALINTER_FLAVOR",
           "MEGALINTER_VERSION",
           "NATIVE_LINTERS",
           "APPLY_FIXES",
-          "VALIDATE_ALL_CODEBASE"
+          "VALIDATE_ALL_CODEBASE",
+          "DISABLE_LINTERS"
         ],
         "runner_options": [
           "--install",
@@ -103,7 +104,9 @@
           "megalinter-setup#native-mode"
         ],
         "linters": [],
-        "reporters": [],
+        "reporters": [
+          "GitHubComment"
+        ],
         "ci": [
           "gitHubActions"
         ],
@@ -117,11 +120,11 @@
       },
       "translations": {
         "fr": {
-          "file": "labs/fr/level-1-setup-basics/1-3-let-the-agent-set-megalinter-up.md",
+          "file": "labs/fr/level-1-embed-megalinter/1-3-let-the-agent-set-megalinter-up.md",
           "status": "current"
         },
         "es": {
-          "file": "labs/es/level-1-setup-basics/1-3-let-the-agent-set-megalinter-up.md",
+          "file": "labs/es/level-1-embed-megalinter/1-3-let-the-agent-set-megalinter-up.md",
           "status": "current"
         }
       }
@@ -132,7 +135,7 @@
       "level": 1,
       "title": "Read the report and reach a green baseline",
       "time": 15,
-      "file": "labs/en/level-1-setup-basics/1-4-reach-a-green-baseline.md",
+      "file": "labs/en/level-1-embed-megalinter/1-4-reach-a-green-baseline.md",
       "depends_on": {
         "variables": [
           "DISABLE_LINTERS",
@@ -182,11 +185,11 @@
       },
       "translations": {
         "fr": {
-          "file": "labs/fr/level-1-setup-basics/1-4-reach-a-green-baseline.md",
+          "file": "labs/fr/level-1-embed-megalinter/1-4-reach-a-green-baseline.md",
           "status": "current"
         },
         "es": {
-          "file": "labs/es/level-1-setup-basics/1-4-reach-a-green-baseline.md",
+          "file": "labs/es/level-1-embed-megalinter/1-4-reach-a-green-baseline.md",
           "status": "current"
         }
       }
@@ -195,9 +198,46 @@
       "id": "lab-1-5",
       "number": "1.5",
       "level": 1,
+      "title": "Every agent on the team uses MegaLinter",
+      "time": 20,
+      "file": "labs/en/level-1-embed-megalinter/1-5-every-agent-uses-megalinter.md",
+      "depends_on": {
+        "variables": [],
+        "runner_options": [],
+        "skills": [
+          "megalinter",
+          "megalinter-check",
+          "megalinter-fix",
+          "megalinter-setup"
+        ],
+        "linters": [],
+        "reporters": [],
+        "ci": [],
+        "docs": [
+          "install-agent-skills",
+          "agent-plugins",
+          "agentic-engineering"
+        ],
+        "hooks": []
+      },
+      "translations": {
+        "fr": {
+          "file": "labs/fr/level-1-embed-megalinter/1-5-every-agent-uses-megalinter.md",
+          "status": "current"
+        },
+        "es": {
+          "file": "labs/es/level-1-embed-megalinter/1-5-every-agent-uses-megalinter.md",
+          "status": "current"
+        }
+      }
+    },
+    {
+      "id": "lab-1-6",
+      "number": "1.6",
+      "level": 1,
       "title": "Capstone: protect main and ship a feature green",
-      "time": 10,
-      "file": "labs/en/level-1-setup-basics/1-5-capstone-protect-main.md",
+      "time": 15,
+      "file": "labs/en/level-1-embed-megalinter/1-6-capstone-protect-main.md",
       "depends_on": {
         "variables": [],
         "runner_options": [
@@ -221,11 +261,11 @@
       },
       "translations": {
         "fr": {
-          "file": "labs/fr/level-1-setup-basics/1-5-capstone-protect-main.md",
+          "file": "labs/fr/level-1-embed-megalinter/1-6-capstone-protect-main.md",
           "status": "current"
         },
         "es": {
-          "file": "labs/es/level-1-setup-basics/1-5-capstone-protect-main.md",
+          "file": "labs/es/level-1-embed-megalinter/1-6-capstone-protect-main.md",
           "status": "current"
         }
       }
@@ -276,7 +316,9 @@
       "depends_on": {
         "variables": [
           "NATIVE_LINTERS",
-          "MEGALINTER_FLAVOR"
+          "MEGALINTER_FLAVOR",
+          "NATIVE_RESULTS_CACHE",
+          "LINTER_TIMEOUT_SECONDS"
         ],
         "runner_options": [
           "--native",
@@ -290,14 +332,11 @@
         "linters": [
           "TYPESCRIPT_ES",
           "REPOSITORY_TRIVY",
-          "REPOSITORY_GRYPE",
           "REPOSITORY_OSV_SCANNER",
           "REPOSITORY_CHECKOV",
           "SPELL_LYCHEE",
           "COPYPASTE_JSCPD",
-          "KUBERNETES_KUBESCAPE",
-          "TERRAFORM_TFLINT",
-          "KUBERNETES_KUBECONFORM"
+          "KUBERNETES_KUBESCAPE"
         ],
         "reporters": [],
         "ci": [],
@@ -368,8 +407,9 @@
       "file": "labs/en/level-2-tune-the-setup/2-4-configure-instead-of-disabling.md",
       "depends_on": {
         "variables": [
-          "TERRAFORM_TFLINT_UNSECURED_ENV_VARIABLES",
           "PYTHON_PYLINT_PRE_COMMANDS",
+          "PYTHON_PYRIGHT_PRE_COMMANDS",
+          "PYTHON_TY_PRE_COMMANDS",
           "DISABLE_LINTERS",
           "DISABLE_ERRORS_LINTERS",
           "LINTER_RULES_PATH"
@@ -387,9 +427,7 @@
           "PYTHON_RUFF",
           "PYTHON_FLAKE8",
           "TYPESCRIPT_ES",
-          "TERRAFORM_TFLINT",
           "REPOSITORY_CHECKOV",
-          "KUBERNETES_KUBECONFORM",
           "ACTION_ACTIONLINT",
           "ACTION_ZIZMOR",
           "SPELL_CSPELL",
@@ -422,7 +460,7 @@
       "number": "2.5",
       "level": 2,
       "title": "Secrets and vulnerable dependencies",
-      "time": 30,
+      "time": 25,
       "file": "labs/en/level-2-tune-the-setup/2-5-secrets-and-vulnerable-dependencies.md",
       "depends_on": {
         "variables": [
@@ -437,8 +475,7 @@
           "REPOSITORY_BETTERLEAKS",
           "REPOSITORY_SECRETLINT",
           "REPOSITORY_TRIVY",
-          "REPOSITORY_OSV_SCANNER",
-          "REPOSITORY_GRYPE"
+          "REPOSITORY_OSV_SCANNER"
         ],
         "reporters": [],
         "ci": [
@@ -464,9 +501,47 @@
       "id": "lab-2-6",
       "number": "2.6",
       "level": 2,
+      "title": "Faster CI",
+      "time": 15,
+      "file": "labs/en/level-2-tune-the-setup/2-6-faster-ci.md",
+      "depends_on": {
+        "variables": [
+          "VALIDATE_ALL_CODEBASE",
+          "MEGALINTER_FLAVOR"
+        ],
+        "runner_options": [],
+        "skills": [
+          "megalinter-setup"
+        ],
+        "linters": [],
+        "reporters": [],
+        "ci": [
+          "gitHubActions"
+        ],
+        "docs": [
+          "config-variables",
+          "flavors"
+        ],
+        "hooks": []
+      },
+      "translations": {
+        "fr": {
+          "file": "labs/fr/level-2-tune-the-setup/2-6-faster-ci.md",
+          "status": "current"
+        },
+        "es": {
+          "file": "labs/es/level-2-tune-the-setup/2-6-faster-ci.md",
+          "status": "current"
+        }
+      }
+    },
+    {
+      "id": "lab-2-7",
+      "number": "2.7",
+      "level": 2,
       "title": "Let MegaLinter fix for you",
-      "time": 25,
-      "file": "labs/en/level-2-tune-the-setup/2-6-let-megalinter-fix-for-you.md",
+      "time": 20,
+      "file": "labs/en/level-2-tune-the-setup/2-7-let-megalinter-fix-for-you.md",
       "depends_on": {
         "variables": [
           "APPLY_FIXES",
@@ -494,22 +569,62 @@
       },
       "translations": {
         "fr": {
-          "file": "labs/fr/level-2-tune-the-setup/2-6-let-megalinter-fix-for-you.md",
+          "file": "labs/fr/level-2-tune-the-setup/2-7-let-megalinter-fix-for-you.md",
           "status": "current"
         },
         "es": {
-          "file": "labs/es/level-2-tune-the-setup/2-6-let-megalinter-fix-for-you.md",
+          "file": "labs/es/level-2-tune-the-setup/2-7-let-megalinter-fix-for-you.md",
           "status": "current"
         }
       }
     },
     {
-      "id": "lab-2-7",
-      "number": "2.7",
+      "id": "lab-2-8",
+      "number": "2.8",
+      "level": 2,
+      "title": "Git hooks with native mode",
+      "time": 15,
+      "file": "labs/en/level-2-tune-the-setup/2-8-git-hooks-with-native-mode.md",
+      "depends_on": {
+        "variables": [
+          "NATIVE_LINTERS"
+        ],
+        "runner_options": [
+          "--install-hooks",
+          "--approve-repo",
+          "--native"
+        ],
+        "skills": [
+          "megalinter-setup#native-mode"
+        ],
+        "linters": [
+          "BASH_SHELLCHECK"
+        ],
+        "reporters": [],
+        "ci": [],
+        "docs": [
+          "install-native"
+        ],
+        "hooks": []
+      },
+      "translations": {
+        "fr": {
+          "file": "labs/fr/level-2-tune-the-setup/2-8-git-hooks-with-native-mode.md",
+          "status": "current"
+        },
+        "es": {
+          "file": "labs/es/level-2-tune-the-setup/2-8-git-hooks-with-native-mode.md",
+          "status": "current"
+        }
+      }
+    },
+    {
+      "id": "lab-2-9",
+      "number": "2.9",
       "level": 2,
       "title": "Reports where you look",
       "time": 20,
-      "file": "labs/en/level-2-tune-the-setup/2-7-reports-where-you-look.md",
+      "file": "labs/en/level-2-tune-the-setup/2-9-reports-where-you-look.md",
       "depends_on": {
         "variables": [
           "SARIF_REPORTER",
@@ -534,68 +649,72 @@
       },
       "translations": {
         "fr": {
-          "file": "labs/fr/level-2-tune-the-setup/2-7-reports-where-you-look.md",
+          "file": "labs/fr/level-2-tune-the-setup/2-9-reports-where-you-look.md",
           "status": "current"
         },
         "es": {
-          "file": "labs/es/level-2-tune-the-setup/2-7-reports-where-you-look.md",
+          "file": "labs/es/level-2-tune-the-setup/2-9-reports-where-you-look.md",
           "status": "current"
         }
       }
     },
     {
-      "id": "lab-2-8",
-      "number": "2.8",
+      "id": "lab-2-10",
+      "number": "2.10",
       "level": 2,
-      "title": "Pre-commit hooks with native mode",
-      "time": 25,
-      "file": "labs/en/level-2-tune-the-setup/2-8-pre-commit-hooks-with-native-mode.md",
+      "title": "AI fix suggestions in pull request comments",
+      "time": 35,
+      "file": "labs/en/level-2-tune-the-setup/2-10-ai-fix-suggestions.md",
       "depends_on": {
         "variables": [
-          "NATIVE_LINTERS"
+          "LLM_ADVISOR_ENABLED",
+          "LLM_PROVIDER",
+          "LLM_MODEL_NAME",
+          "LLM_ADVISOR_LEVEL",
+          "GOOGLE_API_KEY"
         ],
-        "runner_options": [
-          "--install-linters",
-          "--native"
-        ],
+        "runner_options": [],
         "skills": [
-          "megalinter-setup#native-mode"
+          "megalinter-setup"
         ],
         "linters": [],
-        "reporters": [],
-        "ci": [],
-        "docs": [
-          "install-native"
+        "reporters": [
+          "GitHubComment"
         ],
-        "hooks": [
-          "megalinter-native-incremental",
-          "megalinter-native-full"
-        ]
+        "ci": [
+          "gitHubActions"
+        ],
+        "docs": [
+          "llm-advisor",
+          "llm-providers"
+        ],
+        "hooks": []
       },
       "translations": {
         "fr": {
-          "file": "labs/fr/level-2-tune-the-setup/2-8-pre-commit-hooks-with-native-mode.md",
+          "file": "labs/fr/level-2-tune-the-setup/2-10-ai-fix-suggestions.md",
           "status": "current"
         },
         "es": {
-          "file": "labs/es/level-2-tune-the-setup/2-8-pre-commit-hooks-with-native-mode.md",
+          "file": "labs/es/level-2-tune-the-setup/2-10-ai-fix-suggestions.md",
           "status": "current"
         }
       }
     },
     {
-      "id": "lab-2-9",
-      "number": "2.9",
+      "id": "lab-2-11",
+      "number": "2.11",
       "level": 2,
-      "title": "Faster CI",
-      "time": 20,
-      "file": "labs/en/level-2-tune-the-setup/2-9-faster-ci.md",
+      "title": "Keep MegaLinter up to date",
+      "time": 25,
+      "file": "labs/en/level-2-tune-the-setup/2-11-keep-megalinter-up-to-date.md",
       "depends_on": {
         "variables": [
-          "VALIDATE_ALL_CODEBASE",
-          "MEGALINTER_FLAVOR"
+          "MEGALINTER_VERSION"
         ],
-        "runner_options": [],
+        "runner_options": [
+          "--upgrade"
+        ],
         "skills": [
           "megalinter-setup"
         ],
@@ -605,29 +724,70 @@
           "gitHubActions"
         ],
         "docs": [
-          "config-variables",
-          "flavors"
+          "install-version"
         ],
         "hooks": []
       },
       "translations": {
         "fr": {
-          "file": "labs/fr/level-2-tune-the-setup/2-9-faster-ci.md",
+          "file": "labs/fr/level-2-tune-the-setup/2-11-keep-megalinter-up-to-date.md",
           "status": "current"
         },
         "es": {
-          "file": "labs/es/level-2-tune-the-setup/2-9-faster-ci.md",
+          "file": "labs/es/level-2-tune-the-setup/2-11-keep-megalinter-up-to-date.md",
           "status": "current"
         }
       }
     },
     {
-      "id": "lab-2-10",
-      "number": "2.10",
+      "id": "lab-2-12",
+      "number": "2.12",
+      "level": 2,
+      "title": "Troubleshoot a broken setup",
+      "time": 25,
+      "file": "labs/en/level-2-tune-the-setup/2-12-troubleshoot-a-broken-setup.md",
+      "depends_on": {
+        "variables": [
+          "EXTENDS",
+          "PYTHON_RUFF_CONFIG_FILE",
+          "LINTER_TIMEOUT_SECONDS"
+        ],
+        "runner_options": [],
+        "skills": [
+          "megalinter-check",
+          "megalinter-setup"
+        ],
+        "linters": [
+          "PYTHON_RUFF"
+        ],
+        "reporters": [],
+        "ci": [
+          "gitHubActions"
+        ],
+        "docs": [
+          "config-file",
+          "config-linters"
+        ],
+        "hooks": []
+      },
+      "translations": {
+        "fr": {
+          "file": "labs/fr/level-2-tune-the-setup/2-12-troubleshoot-a-broken-setup.md",
+          "status": "current"
+        },
+        "es": {
+          "file": "labs/es/level-2-tune-the-setup/2-12-troubleshoot-a-broken-setup.md",
+          "status": "current"
+        }
+      }
+    },
+    {
+      "id": "lab-2-13",
+      "number": "2.13",
       "level": 2,
       "title": "Capstone: a teammate adds a new language",
-      "time": 35,
-      "file": "labs/en/level-2-tune-the-setup/2-10-capstone-a-new-language.md",
+      "time": 30,
+      "file": "labs/en/level-2-tune-the-setup/2-13-capstone-a-new-language.md",
       "depends_on": {
         "variables": [
           "NATIVE_LINTERS",
@@ -654,17 +814,15 @@
         "docs": [
           "config-linters"
         ],
-        "hooks": [
-          "megalinter-native-incremental"
-        ]
+        "hooks": []
       },
       "translations": {
         "fr": {
-          "file": "labs/fr/level-2-tune-the-setup/2-10-capstone-a-new-language.md",
+          "file": "labs/fr/level-2-tune-the-setup/2-13-capstone-a-new-language.md",
           "status": "current"
         },
         "es": {
-          "file": "labs/es/level-2-tune-the-setup/2-10-capstone-a-new-language.md",
+          "file": "labs/es/level-2-tune-the-setup/2-13-capstone-a-new-language.md",
           "status": "current"
         }
       }
@@ -674,8 +832,8 @@
       "number": "3.1",
       "level": 3,
       "title": "One configuration for every repository",
-      "time": 40,
-      "file": "labs/en/level-3-platform-setup/3-1-one-configuration-for-every-repository.md",
+      "time": 30,
+      "file": "labs/en/level-3-advanced-usages/3-1-one-configuration-for-every-repository.md",
       "depends_on": {
         "variables": [
           "EXTENDS",
@@ -701,11 +859,11 @@
       },
       "translations": {
         "fr": {
-          "file": "labs/fr/level-3-platform-setup/3-1-one-configuration-for-every-repository.md",
+          "file": "labs/fr/level-3-advanced-usages/3-1-one-configuration-for-every-repository.md",
           "status": "current"
         },
         "es": {
-          "file": "labs/es/level-3-platform-setup/3-1-one-configuration-for-every-repository.md",
+          "file": "labs/es/level-3-advanced-usages/3-1-one-configuration-for-every-repository.md",
           "status": "current"
         }
       }
@@ -715,8 +873,8 @@
       "number": "3.2",
       "level": 3,
       "title": "A second repository on the shared configuration",
-      "time": 45,
-      "file": "labs/en/level-3-platform-setup/3-2-a-second-repository-on-the-shared-configuration.md",
+      "time": 30,
+      "file": "labs/en/level-3-advanced-usages/3-2-a-second-repository-on-the-shared-configuration.md",
       "depends_on": {
         "variables": [
           "EXTENDS",
@@ -744,11 +902,11 @@
       },
       "translations": {
         "fr": {
-          "file": "labs/fr/level-3-platform-setup/3-2-a-second-repository-on-the-shared-configuration.md",
+          "file": "labs/fr/level-3-advanced-usages/3-2-a-second-repository-on-the-shared-configuration.md",
           "status": "current"
         },
         "es": {
-          "file": "labs/es/level-3-platform-setup/3-2-a-second-repository-on-the-shared-configuration.md",
+          "file": "labs/es/level-3-advanced-usages/3-2-a-second-repository-on-the-shared-configuration.md",
           "status": "current"
         }
       }
@@ -758,8 +916,8 @@
       "number": "3.3",
       "level": 3,
       "title": "A required check on every repository",
-      "time": 30,
-      "file": "labs/en/level-3-platform-setup/3-3-a-required-check-on-every-repository.md",
+      "time": 25,
+      "file": "labs/en/level-3-advanced-usages/3-3-a-required-check-on-every-repository.md",
       "depends_on": {
         "variables": [],
         "runner_options": [],
@@ -787,11 +945,11 @@
       },
       "translations": {
         "fr": {
-          "file": "labs/fr/level-3-platform-setup/3-3-a-required-check-on-every-repository.md",
+          "file": "labs/fr/level-3-advanced-usages/3-3-a-required-check-on-every-repository.md",
           "status": "current"
         },
         "es": {
-          "file": "labs/es/level-3-platform-setup/3-3-a-required-check-on-every-repository.md",
+          "file": "labs/es/level-3-advanced-usages/3-3-a-required-check-on-every-repository.md",
           "status": "current"
         }
       }
@@ -801,8 +959,8 @@
       "number": "3.4",
       "level": 3,
       "title": "Your own rule as a MegaLinter plugin",
-      "time": 50,
-      "file": "labs/en/level-3-platform-setup/3-4-your-own-rule-as-a-plugin.md",
+      "time": 35,
+      "file": "labs/en/level-3-advanced-usages/3-4-your-own-rule-as-a-plugin.md",
       "depends_on": {
         "variables": [
           "PLUGINS"
@@ -824,11 +982,11 @@
       },
       "translations": {
         "fr": {
-          "file": "labs/fr/level-3-platform-setup/3-4-your-own-rule-as-a-plugin.md",
+          "file": "labs/fr/level-3-advanced-usages/3-4-your-own-rule-as-a-plugin.md",
           "status": "current"
         },
         "es": {
-          "file": "labs/es/level-3-platform-setup/3-4-your-own-rule-as-a-plugin.md",
+          "file": "labs/es/level-3-advanced-usages/3-4-your-own-rule-as-a-plugin.md",
           "status": "current"
         }
       }
@@ -839,7 +997,7 @@
       "level": 3,
       "title": "Pre and post commands",
       "time": 25,
-      "file": "labs/en/level-3-platform-setup/3-5-pre-and-post-commands.md",
+      "file": "labs/en/level-3-advanced-usages/3-5-pre-and-post-commands.md",
       "depends_on": {
         "variables": [
           "PRE_COMMANDS",
@@ -864,11 +1022,11 @@
       },
       "translations": {
         "fr": {
-          "file": "labs/fr/level-3-platform-setup/3-5-pre-and-post-commands.md",
+          "file": "labs/fr/level-3-advanced-usages/3-5-pre-and-post-commands.md",
           "status": "current"
         },
         "es": {
-          "file": "labs/es/level-3-platform-setup/3-5-pre-and-post-commands.md",
+          "file": "labs/es/level-3-advanced-usages/3-5-pre-and-post-commands.md",
           "status": "current"
         }
       }
@@ -878,8 +1036,8 @@
       "number": "3.6",
       "level": 3,
       "title": "A custom flavor on ghcr.io",
-      "time": 50,
-      "file": "labs/en/level-3-platform-setup/3-6-a-custom-flavor-on-ghcr.md",
+      "time": 35,
+      "file": "labs/en/level-3-advanced-usages/3-6-a-custom-flavor-on-ghcr.md",
       "depends_on": {
         "variables": [
           "MEGALINTER_FLAVOR"
@@ -904,11 +1062,11 @@
       },
       "translations": {
         "fr": {
-          "file": "labs/fr/level-3-platform-setup/3-6-a-custom-flavor-on-ghcr.md",
+          "file": "labs/fr/level-3-advanced-usages/3-6-a-custom-flavor-on-ghcr.md",
           "status": "current"
         },
         "es": {
-          "file": "labs/es/level-3-platform-setup/3-6-a-custom-flavor-on-ghcr.md",
+          "file": "labs/es/level-3-advanced-usages/3-6-a-custom-flavor-on-ghcr.md",
           "status": "current"
         }
       }
@@ -919,7 +1077,7 @@
       "level": 3,
       "title": "Observability with Grafana Cloud",
       "time": 45,
-      "file": "labs/en/level-3-platform-setup/3-7-observability-with-grafana-cloud.md",
+      "file": "labs/en/level-3-advanced-usages/3-7-observability-with-grafana-cloud.md",
       "depends_on": {
         "variables": [
           "API_REPORTER",
@@ -951,11 +1109,11 @@
       },
       "translations": {
         "fr": {
-          "file": "labs/fr/level-3-platform-setup/3-7-observability-with-grafana-cloud.md",
+          "file": "labs/fr/level-3-advanced-usages/3-7-observability-with-grafana-cloud.md",
           "status": "current"
         },
         "es": {
-          "file": "labs/es/level-3-platform-setup/3-7-observability-with-grafana-cloud.md",
+          "file": "labs/es/level-3-advanced-usages/3-7-observability-with-grafana-cloud.md",
           "status": "current"
         }
       }
@@ -964,52 +1122,9 @@
       "id": "lab-3-8",
       "number": "3.8",
       "level": 3,
-      "title": "AI fix suggestions in pull request comments",
-      "time": 35,
-      "file": "labs/en/level-3-platform-setup/3-8-ai-fix-suggestions.md",
-      "depends_on": {
-        "variables": [
-          "LLM_ADVISOR_ENABLED",
-          "LLM_PROVIDER",
-          "LLM_MODEL_NAME",
-          "LLM_ADVISOR_LEVEL",
-          "GOOGLE_API_KEY"
-        ],
-        "runner_options": [],
-        "skills": [
-          "megalinter-setup"
-        ],
-        "linters": [],
-        "reporters": [
-          "GitHubComment"
-        ],
-        "ci": [
-          "gitHubActions"
-        ],
-        "docs": [
-          "llm-advisor",
-          "llm-providers"
-        ],
-        "hooks": []
-      },
-      "translations": {
-        "fr": {
-          "file": "labs/fr/level-3-platform-setup/3-8-ai-fix-suggestions.md",
-          "status": "current"
-        },
-        "es": {
-          "file": "labs/es/level-3-platform-setup/3-8-ai-fix-suggestions.md",
-          "status": "current"
-        }
-      }
-    },
-    {
-      "id": "lab-3-9",
-      "number": "3.9",
-      "level": 3,
       "title": "Roll out on a legacy codebase without blocking the team",
-      "time": 45,
-      "file": "labs/en/level-3-platform-setup/3-9-roll-out-on-a-legacy-codebase.md",
+      "time": 35,
+      "file": "labs/en/level-3-advanced-usages/3-8-roll-out-on-a-legacy-codebase.md",
       "depends_on": {
         "variables": [
           "VALIDATE_ALL_CODEBASE",
@@ -1037,140 +1152,22 @@
       },
       "translations": {
         "fr": {
-          "file": "labs/fr/level-3-platform-setup/3-9-roll-out-on-a-legacy-codebase.md",
+          "file": "labs/fr/level-3-advanced-usages/3-8-roll-out-on-a-legacy-codebase.md",
           "status": "current"
         },
         "es": {
-          "file": "labs/es/level-3-platform-setup/3-9-roll-out-on-a-legacy-codebase.md",
+          "file": "labs/es/level-3-advanced-usages/3-8-roll-out-on-a-legacy-codebase.md",
           "status": "current"
         }
       }
     },
     {
-      "id": "lab-3-10",
-      "number": "3.10",
-      "level": 3,
-      "title": "Troubleshoot a broken setup",
-      "time": 30,
-      "file": "labs/en/level-3-platform-setup/3-10-troubleshoot-a-broken-setup.md",
-      "depends_on": {
-        "variables": [
-          "EXTENDS",
-          "PYTHON_RUFF_CONFIG_FILE"
-        ],
-        "runner_options": [],
-        "skills": [
-          "megalinter-check",
-          "megalinter-setup"
-        ],
-        "linters": [
-          "PYTHON_RUFF"
-        ],
-        "reporters": [],
-        "ci": [
-          "gitHubActions"
-        ],
-        "docs": [
-          "config-file",
-          "config-linters"
-        ],
-        "hooks": []
-      },
-      "translations": {
-        "fr": {
-          "file": "labs/fr/level-3-platform-setup/3-10-troubleshoot-a-broken-setup.md",
-          "status": "current"
-        },
-        "es": {
-          "file": "labs/es/level-3-platform-setup/3-10-troubleshoot-a-broken-setup.md",
-          "status": "current"
-        }
-      }
-    },
-    {
-      "id": "lab-3-11",
-      "number": "3.11",
-      "level": 3,
-      "title": "Every agent on the team uses MegaLinter",
-      "time": 30,
-      "file": "labs/en/level-3-platform-setup/3-11-every-agent-uses-megalinter.md",
-      "depends_on": {
-        "variables": [],
-        "runner_options": [],
-        "skills": [
-          "megalinter",
-          "megalinter-check",
-          "megalinter-fix",
-          "megalinter-setup"
-        ],
-        "linters": [],
-        "reporters": [],
-        "ci": [],
-        "docs": [
-          "install-agent-skills",
-          "agent-plugins",
-          "agentic-engineering"
-        ],
-        "hooks": []
-      },
-      "translations": {
-        "fr": {
-          "file": "labs/fr/level-3-platform-setup/3-11-every-agent-uses-megalinter.md",
-          "status": "current"
-        },
-        "es": {
-          "file": "labs/es/level-3-platform-setup/3-11-every-agent-uses-megalinter.md",
-          "status": "current"
-        }
-      }
-    },
-    {
-      "id": "lab-3-12",
-      "number": "3.12",
-      "level": 3,
-      "title": "Keep MegaLinter up to date",
-      "time": 25,
-      "file": "labs/en/level-3-platform-setup/3-12-keep-megalinter-up-to-date.md",
-      "depends_on": {
-        "variables": [
-          "MEGALINTER_VERSION"
-        ],
-        "runner_options": [
-          "--upgrade"
-        ],
-        "skills": [
-          "megalinter-setup"
-        ],
-        "linters": [],
-        "reporters": [],
-        "ci": [
-          "gitHubActions"
-        ],
-        "docs": [
-          "install-version"
-        ],
-        "hooks": [
-          "megalinter-native-incremental"
-        ]
-      },
-      "translations": {
-        "fr": {
-          "file": "labs/fr/level-3-platform-setup/3-12-keep-megalinter-up-to-date.md",
-          "status": "current"
-        },
-        "es": {
-          "file": "labs/es/level-3-platform-setup/3-12-keep-megalinter-up-to-date.md",
-          "status": "current"
-        }
-      }
-    },
-    {
-      "id": "lab-3-13",
-      "number": "3.13",
+      "id": "lab-3-9",
+      "number": "3.9",
       "level": 3,
       "title": "Capstone: the legacy service on the full platform setup",
       "time": 60,
-      "file": "labs/en/level-3-platform-setup/3-13-capstone-the-legacy-service-on-the-platform.md",
+      "file": "labs/en/level-3-advanced-usages/3-9-capstone-the-legacy-service-on-the-platform.md",
       "depends_on": {
         "variables": [
           "EXTENDS",
@@ -1202,17 +1199,15 @@
           "custom-flavors",
           "install-native"
         ],
-        "hooks": [
-          "megalinter-native-incremental"
-        ]
+        "hooks": []
       },
       "translations": {
         "fr": {
-          "file": "labs/fr/level-3-platform-setup/3-13-capstone-the-legacy-service-on-the-platform.md",
+          "file": "labs/fr/level-3-advanced-usages/3-9-capstone-the-legacy-service-on-the-platform.md",
           "status": "current"
         },
         "es": {
-          "file": "labs/es/level-3-platform-setup/3-13-capstone-the-legacy-service-on-the-platform.md",
+          "file": "labs/es/level-3-advanced-usages/3-9-capstone-the-legacy-service-on-the-platform.md",
           "status": "current"
         }
       }
@@ -1249,13 +1244,13 @@
       ],
       "APPLY_FIXES": [
         "lab-1-3",
-        "lab-2-6"
+        "lab-2-7"
       ],
       "APPLY_FIXES_EVENT": [
-        "lab-2-6"
+        "lab-2-7"
       ],
       "APPLY_FIXES_MODE": [
-        "lab-2-6"
+        "lab-2-7"
       ],
       "CONFIG_PROPERTIES_TO_APPEND": [
         "lab-3-1"
@@ -1266,23 +1261,24 @@
       "DISABLE_ERRORS_LINTERS": [
         "lab-1-4",
         "lab-2-4",
-        "lab-3-9",
-        "lab-3-13"
+        "lab-3-8",
+        "lab-3-9"
       ],
       "DISABLE_LINTERS": [
+        "lab-1-3",
         "lab-1-4",
         "lab-2-4",
-        "lab-2-10"
+        "lab-2-13"
       ],
       "EXCLUDED_DIRECTORIES": [
         "lab-2-3"
       ],
       "EXTENDS": [
+        "lab-2-12",
         "lab-3-1",
         "lab-3-2",
-        "lab-3-9",
-        "lab-3-10",
-        "lab-3-13"
+        "lab-3-8",
+        "lab-3-9"
       ],
       "FILTER_REGEX_EXCLUDE": [
         "lab-2-3"
@@ -1291,43 +1287,50 @@
         "lab-2-3"
       ],
       "GITHUB_COMMENT_REPORTER": [
-        "lab-2-7"
+        "lab-2-9"
       ],
       "GOOGLE_API_KEY": [
-        "lab-3-8"
+        "lab-2-10"
       ],
       "LINTER_RULES_PATH": [
         "lab-2-4"
       ],
+      "LINTER_TIMEOUT_SECONDS": [
+        "lab-2-2",
+        "lab-2-12"
+      ],
       "LLM_ADVISOR_ENABLED": [
-        "lab-3-8"
+        "lab-2-10"
       ],
       "LLM_ADVISOR_LEVEL": [
-        "lab-3-8"
+        "lab-2-10"
       ],
       "LLM_MODEL_NAME": [
-        "lab-3-8"
+        "lab-2-10"
       ],
       "LLM_PROVIDER": [
-        "lab-3-8"
+        "lab-2-10"
       ],
       "MEGALINTER_FLAVOR": [
         "lab-1-3",
         "lab-2-2",
-        "lab-2-9",
+        "lab-2-6",
         "lab-3-6"
       ],
       "MEGALINTER_VERSION": [
         "lab-1-3",
-        "lab-3-2",
-        "lab-3-12"
+        "lab-2-11",
+        "lab-3-2"
       ],
       "NATIVE_LINTERS": [
         "lab-1-3",
         "lab-2-2",
         "lab-2-8",
-        "lab-2-10",
-        "lab-3-13"
+        "lab-2-13",
+        "lab-3-9"
+      ],
+      "NATIVE_RESULTS_CACHE": [
+        "lab-2-2"
       ],
       "NATIVE_TRUST_REPO_COMMANDS": [
         "lab-3-1"
@@ -1347,25 +1350,31 @@
       "PYTHON_PYLINT_PRE_COMMANDS": [
         "lab-2-4"
       ],
+      "PYTHON_PYRIGHT_PRE_COMMANDS": [
+        "lab-2-4"
+      ],
       "PYTHON_RUFF_CONFIG_FILE": [
-        "lab-3-10"
+        "lab-2-12"
+      ],
+      "PYTHON_TY_PRE_COMMANDS": [
+        "lab-2-4"
       ],
       "REPOSITORY_TRIVY_ARGUMENTS": [
         "lab-2-5"
       ],
       "SARIF_REPORTER": [
-        "lab-2-7"
-      ],
-      "TERRAFORM_TFLINT_UNSECURED_ENV_VARIABLES": [
-        "lab-2-4"
+        "lab-2-9"
       ],
       "VALIDATE_ALL_CODEBASE": [
         "lab-1-3",
-        "lab-2-9",
-        "lab-3-9"
+        "lab-2-6",
+        "lab-3-8"
       ]
     },
     "runner_options": {
+      "--approve-repo": [
+        "lab-2-8"
+      ],
       "--custom-flavor-linters": [
         "lab-3-6"
       ],
@@ -1373,7 +1382,7 @@
         "lab-3-6"
       ],
       "--fix": [
-        "lab-2-6"
+        "lab-2-7"
       ],
       "--flavor": [
         "lab-3-2"
@@ -1381,16 +1390,18 @@
       "--install": [
         "lab-1-3",
         "lab-3-2",
-        "lab-3-9"
+        "lab-3-8"
+      ],
+      "--install-hooks": [
+        "lab-2-8"
       ],
       "--install-linters": [
-        "lab-2-2",
-        "lab-2-8"
+        "lab-2-2"
       ],
       "--native": [
         "lab-1-3",
         "lab-1-4",
-        "lab-1-5",
+        "lab-1-6",
         "lab-2-2",
         "lab-2-3",
         "lab-2-4",
@@ -1399,8 +1410,8 @@
       "--native-setup": [
         "lab-1-3",
         "lab-2-2",
-        "lab-2-10",
-        "lab-3-13"
+        "lab-2-13",
+        "lab-3-9"
       ],
       "--prerun": [
         "lab-1-3",
@@ -1413,7 +1424,7 @@
         "lab-3-1"
       ],
       "--upgrade": [
-        "lab-3-12"
+        "lab-2-11"
       ],
       "--upload-dashboards": [
         "lab-3-7"
@@ -1421,42 +1432,46 @@
     },
     "skills": {
       "megalinter": [
-        "lab-3-11"
+        "lab-1-5"
       ],
       "megalinter-check": [
         "lab-1-1",
         "lab-1-4",
         "lab-1-5",
+        "lab-1-6",
         "lab-2-1",
         "lab-2-4",
         "lab-2-5",
-        "lab-2-10",
+        "lab-2-12",
+        "lab-2-13",
         "lab-3-3",
-        "lab-3-9",
-        "lab-3-10",
-        "lab-3-11",
-        "lab-3-13"
+        "lab-3-8",
+        "lab-3-9"
       ],
       "megalinter-fix": [
         "lab-1-1",
         "lab-1-4",
         "lab-1-5",
+        "lab-1-6",
         "lab-2-4",
         "lab-2-5",
-        "lab-2-10",
+        "lab-2-13",
         "lab-3-3",
         "lab-3-4",
-        "lab-3-9",
-        "lab-3-11",
-        "lab-3-13"
+        "lab-3-8",
+        "lab-3-9"
       ],
       "megalinter-setup": [
         "lab-1-1",
         "lab-1-3",
+        "lab-1-5",
         "lab-2-3",
         "lab-2-6",
         "lab-2-7",
         "lab-2-9",
+        "lab-2-10",
+        "lab-2-11",
+        "lab-2-12",
         "lab-3-1",
         "lab-3-2",
         "lab-3-4",
@@ -1464,17 +1479,13 @@
         "lab-3-6",
         "lab-3-7",
         "lab-3-8",
-        "lab-3-9",
-        "lab-3-10",
-        "lab-3-11",
-        "lab-3-12",
-        "lab-3-13"
+        "lab-3-9"
       ],
       "megalinter-setup#native-mode": [
         "lab-1-3",
         "lab-2-2",
         "lab-2-8",
-        "lab-2-10"
+        "lab-2-13"
       ]
     },
     "linters": {
@@ -1486,11 +1497,12 @@
       ],
       "BASH_SHELLCHECK": [
         "lab-1-4",
-        "lab-3-13"
+        "lab-2-8",
+        "lab-3-9"
       ],
       "BASH_SHFMT": [
         "lab-1-4",
-        "lab-2-6"
+        "lab-2-7"
       ],
       "COPYPASTE_JSCPD": [
         "lab-1-4",
@@ -1498,13 +1510,13 @@
       ],
       "DOCKERFILE_HADOLINT": [
         "lab-1-4",
-        "lab-3-13"
+        "lab-3-9"
       ],
       "GO_GOLANGCI_LINT": [
-        "lab-2-10"
+        "lab-2-13"
       ],
       "GO_REVIVE": [
-        "lab-2-10"
+        "lab-2-13"
       ],
       "JAVASCRIPT_ES": [
         "lab-2-3",
@@ -1517,10 +1529,6 @@
       "JSON_JSONLINT": [
         "lab-1-4"
       ],
-      "KUBERNETES_KUBECONFORM": [
-        "lab-2-2",
-        "lab-2-4"
-      ],
       "KUBERNETES_KUBESCAPE": [
         "lab-2-2"
       ],
@@ -1528,16 +1536,16 @@
         "lab-1-4",
         "lab-2-4",
         "lab-3-3",
-        "lab-3-13"
+        "lab-3-9"
       ],
       "PYTHON_BANDIT": [
         "lab-1-4",
         "lab-2-4",
-        "lab-3-13"
+        "lab-3-9"
       ],
       "PYTHON_BLACK": [
         "lab-1-4",
-        "lab-2-6"
+        "lab-2-7"
       ],
       "PYTHON_FLAKE8": [
         "lab-1-4",
@@ -1553,8 +1561,8 @@
       "PYTHON_RUFF": [
         "lab-1-4",
         "lab-2-4",
-        "lab-3-10",
-        "lab-3-13"
+        "lab-2-12",
+        "lab-3-9"
       ],
       "REPOSITORY_BETTERLEAKS": [
         "lab-2-5"
@@ -1563,10 +1571,6 @@
         "lab-1-4",
         "lab-2-2",
         "lab-2-4"
-      ],
-      "REPOSITORY_GRYPE": [
-        "lab-2-2",
-        "lab-2-5"
       ],
       "REPOSITORY_OSV_SCANNER": [
         "lab-2-2",
@@ -1583,7 +1587,7 @@
       "SPELL_CSPELL": [
         "lab-1-4",
         "lab-2-4",
-        "lab-3-13"
+        "lab-3-9"
       ],
       "SPELL_LYCHEE": [
         "lab-1-4",
@@ -1591,11 +1595,7 @@
       ],
       "SQL_SQLFLUFF": [
         "lab-1-4",
-        "lab-3-13"
-      ],
-      "TERRAFORM_TFLINT": [
-        "lab-2-2",
-        "lab-2-4"
+        "lab-3-9"
       ],
       "TYPESCRIPT_ES": [
         "lab-1-4",
@@ -1615,16 +1615,17 @@
         "lab-1-4"
       ],
       "GitHubComment": [
+        "lab-1-3",
         "lab-1-4",
-        "lab-1-5",
+        "lab-1-6",
         "lab-2-1",
-        "lab-2-7",
+        "lab-2-9",
         "lab-2-10",
-        "lab-3-3",
-        "lab-3-8"
+        "lab-2-13",
+        "lab-3-3"
       ],
       "Sarif": [
-        "lab-2-7"
+        "lab-2-9"
       ]
     },
     "ci": {
@@ -1632,7 +1633,7 @@
         "lab-1-2",
         "lab-1-3",
         "lab-1-4",
-        "lab-1-5",
+        "lab-1-6",
         "lab-2-1",
         "lab-2-4",
         "lab-2-5",
@@ -1640,6 +1641,9 @@
         "lab-2-7",
         "lab-2-9",
         "lab-2-10",
+        "lab-2-11",
+        "lab-2-12",
+        "lab-2-13",
         "lab-3-1",
         "lab-3-2",
         "lab-3-3",
@@ -1648,19 +1652,16 @@
         "lab-3-6",
         "lab-3-7",
         "lab-3-8",
-        "lab-3-9",
-        "lab-3-10",
-        "lab-3-12",
-        "lab-3-13"
+        "lab-3-9"
       ]
     },
     "docs": {
       "agent-plugins": [
         "lab-1-1",
-        "lab-3-11"
+        "lab-1-5"
       ],
       "agentic-engineering": [
-        "lab-3-11"
+        "lab-1-5"
       ],
       "coding-agents": [
         "lab-1-1"
@@ -1670,11 +1671,11 @@
         "lab-2-4"
       ],
       "config-apply-fixes": [
-        "lab-2-6"
+        "lab-2-7"
       ],
       "config-file": [
-        "lab-3-1",
-        "lab-3-10"
+        "lab-2-12",
+        "lab-3-1"
       ],
       "config-filtering": [
         "lab-2-3"
@@ -1682,8 +1683,8 @@
       "config-linters": [
         "lab-1-4",
         "lab-2-4",
-        "lab-2-10",
-        "lab-3-10"
+        "lab-2-12",
+        "lab-2-13"
       ],
       "config-postcommands": [
         "lab-3-5"
@@ -1693,52 +1694,52 @@
       ],
       "config-variables": [
         "lab-1-4",
-        "lab-2-9",
+        "lab-2-6",
         "lab-3-1",
         "lab-3-2",
-        "lab-3-9"
+        "lab-3-8"
       ],
       "config-variables-security": [
         "lab-2-5"
       ],
       "custom-flavors": [
         "lab-3-6",
-        "lab-3-13"
+        "lab-3-9"
       ],
       "flavors": [
         "lab-1-3",
-        "lab-2-9",
+        "lab-2-6",
         "lab-3-2",
         "lab-3-6"
       ],
       "install-agent-skills": [
-        "lab-3-11"
+        "lab-1-5"
       ],
       "install-assisted": [
         "lab-1-3"
       ],
       "install-github": [
         "lab-1-3",
-        "lab-1-5",
+        "lab-1-6",
         "lab-3-2",
         "lab-3-3",
-        "lab-3-9"
+        "lab-3-8"
       ],
       "install-native": [
         "lab-1-1",
         "lab-1-3",
         "lab-2-2",
         "lab-2-8",
-        "lab-3-13"
+        "lab-3-9"
       ],
       "install-version": [
-        "lab-3-12"
+        "lab-2-11"
       ],
       "llm-advisor": [
-        "lab-3-8"
+        "lab-2-10"
       ],
       "llm-providers": [
-        "lab-3-8"
+        "lab-2-10"
       ],
       "observability": [
         "lab-3-7"
@@ -1748,21 +1749,11 @@
       ],
       "reporters": [
         "lab-2-1",
-        "lab-2-7",
+        "lab-2-9",
         "lab-3-3"
       ]
     },
-    "hooks": {
-      "megalinter-native-full": [
-        "lab-2-8"
-      ],
-      "megalinter-native-incremental": [
-        "lab-2-8",
-        "lab-2-10",
-        "lab-3-12",
-        "lab-3-13"
-      ]
-    }
+    "hooks": {}
   },
   "seeds": [
     {
@@ -2081,8 +2072,8 @@
       ]
     },
     {
-      "id": "p2-grype-jinja",
-      "linter": "REPOSITORY_GRYPE",
+      "id": "p2-osv-jinja",
+      "linter": "REPOSITORY_OSV_SCANNER",
       "file": "api/requirements.txt",
       "rule": "GHSA-462w-v97r-4m45|GHSA-hj2j-77xm-mc5v|CVE-2019-10906|GHSA-g3rq-g295-4j3m",
       "kind": "fix",
@@ -2199,17 +2190,6 @@
       ]
     },
     {
-      "id": "p2-tflint-unused-variable",
-      "linter": "TERRAFORM_TFLINT",
-      "file": "infra/terraform/variables.tf",
-      "rule": "terraform_unused_declarations",
-      "kind": "fix",
-      "state": "patchwork-2",
-      "labs": [
-        "lab-2-4"
-      ]
-    },
-    {
       "id": "p2-checkov-public-bucket",
       "linter": "REPOSITORY_CHECKOV",
       "file": "infra/terraform/main.tf",
@@ -2225,17 +2205,6 @@
       "linter": "REPOSITORY_CHECKOV",
       "file": "kubernetes/deployment.yaml",
       "rule": "CKV_K8S_16",
-      "kind": "fix",
-      "state": "patchwork-2",
-      "labs": [
-        "lab-2-4"
-      ]
-    },
-    {
-      "id": "p2-kubeconform-replicas",
-      "linter": "KUBERNETES_KUBECONFORM",
-      "file": "kubernetes/deployment.yaml",
-      "rule": "replicas",
       "kind": "fix",
       "state": "patchwork-2",
       "labs": [
@@ -2305,7 +2274,7 @@
       "kind": "fix",
       "state": "patchwork-2c",
       "labs": [
-        "lab-2-10"
+        "lab-2-13"
       ]
     },
     {
@@ -2316,7 +2285,7 @@
       "kind": "fix",
       "state": "patchwork-2c",
       "labs": [
-        "lab-2-10"
+        "lab-2-13"
       ]
     },
     {
@@ -2382,7 +2351,7 @@
       "kind": "fix",
       "state": "legacy-3",
       "labs": [
-        "lab-3-13"
+        "lab-3-9"
       ]
     },
     {
@@ -2393,7 +2362,7 @@
       "kind": "fix",
       "state": "legacy-3",
       "labs": [
-        "lab-3-13"
+        "lab-3-9"
       ]
     },
     {
@@ -2404,7 +2373,7 @@
       "kind": "fix",
       "state": "legacy-3",
       "labs": [
-        "lab-3-13"
+        "lab-3-9"
       ]
     },
     {
@@ -2415,7 +2384,7 @@
       "kind": "fix",
       "state": "legacy-3",
       "labs": [
-        "lab-3-13"
+        "lab-3-9"
       ]
     },
     {
@@ -2426,7 +2395,7 @@
       "kind": "fix",
       "state": "legacy-3",
       "labs": [
-        "lab-3-13"
+        "lab-3-9"
       ]
     },
     {
@@ -2437,7 +2406,7 @@
       "kind": "fix",
       "state": "legacy-3",
       "labs": [
-        "lab-3-13"
+        "lab-3-9"
       ]
     },
     {
@@ -2448,7 +2417,7 @@
       "kind": "fix",
       "state": "legacy-3",
       "labs": [
-        "lab-3-13"
+        "lab-3-9"
       ]
     },
     {
@@ -2459,7 +2428,7 @@
       "kind": "fix",
       "state": "legacy-3",
       "labs": [
-        "lab-3-13"
+        "lab-3-9"
       ]
     },
     {
@@ -2470,7 +2439,7 @@
       "kind": "fix",
       "state": "legacy-3",
       "labs": [
-        "lab-3-13"
+        "lab-3-9"
       ]
     },
     {
@@ -2481,7 +2450,7 @@
       "kind": "fix",
       "state": "legacy-3",
       "labs": [
-        "lab-3-13"
+        "lab-3-9"
       ]
     },
     {
@@ -2492,7 +2461,7 @@
       "kind": "fix",
       "state": "legacy-3",
       "labs": [
-        "lab-3-13"
+        "lab-3-9"
       ]
     },
     {
@@ -2503,7 +2472,7 @@
       "kind": "fix",
       "state": "legacy-3",
       "labs": [
-        "lab-3-13"
+        "lab-3-9"
       ]
     }
   ]

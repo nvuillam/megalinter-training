@@ -1,22 +1,21 @@
 ---
 id: lab-2-2
 title: "Lab 2.2 - Choose what runs on your machine"
-description: "Keep the fast linters on your machine and leave the slow scanners to CI, with NATIVE_LINTERS."
+description: "Keep the fast linters on your machine, leave the slow scanners to CI, and find what slows a run down."
 level: 2
 lab: 2
 lang: en
 depends_on:
-  variables: [NATIVE_LINTERS, MEGALINTER_FLAVOR]
+  variables: [NATIVE_LINTERS, MEGALINTER_FLAVOR, NATIVE_RESULTS_CACHE, LINTER_TIMEOUT_SECONDS]
   runner_options: [--native, --prerun, --native-setup, --install-linters]
   skills: [megalinter-setup#native-mode]
-  linters: [TYPESCRIPT_ES, REPOSITORY_TRIVY, REPOSITORY_GRYPE, REPOSITORY_OSV_SCANNER, REPOSITORY_CHECKOV, SPELL_LYCHEE, COPYPASTE_JSCPD, KUBERNETES_KUBESCAPE, TERRAFORM_TFLINT, KUBERNETES_KUBECONFORM]
+  linters: [TYPESCRIPT_ES, REPOSITORY_TRIVY, REPOSITORY_OSV_SCANNER, REPOSITORY_CHECKOV, SPELL_LYCHEE, COPYPASTE_JSCPD, KUBERNETES_KUBESCAPE]
   reporters: []
   ci: []
   docs: [install-native]
   hooks: []
 screenshots:
   - annotated/agent/2-2-proposal
-  - annotated/agent/2-2-proposal-ci
   - annotated/agent/2-2-config
 ---
 
@@ -27,8 +26,9 @@ your machine, some do not. This lab tunes `NATIVE_LINTERS` so a local check stay
 
 ## The situation
 
-Your native check took a few seconds in Level 1. Aiko asks whether she can run it before each push.
-She can, if it stays fast, and if everyone understands that CI still runs more.
+Since Level 1, every agent runs the native check before it says it is done, several times for one change.
+Aiko's agent now waits for it more than it writes. The check must stay a matter of seconds, and everyone
+must understand that CI still runs more.
 
 ## Before you start
 
@@ -45,19 +45,14 @@ Goal: see which linters suit your machine now.
 1. Send **(1)**:
 
     ```text title="Ask your agent"
-    Which linters should MegaLinter run on my machine, now that this branch brings new file
-    types?
+    This branch brings new file types. Run the native prerun of MegaLinter again, and
+    propose which linters to add to my machine.
     ```
 
-2. The `megalinter-setup` skill runs the native prerun, then proposes, each linter with its reason, the
-   linters to add to your machine **(2)**, then what happens to the ones already listed **(3)**: a linter
-   that measured too slow on your last run leaves the list:
+2. The native prerun runs, then the agent says which new files your list already covers **(2)**, which linters
+   to add to your machine **(3)**, and which ones to leave to CI, with the reason **(4)**:
 
-    ![Claude Code proposes to add KUBERNETES_KUBECONFORM and TERRAFORM_TERRAFORM_FMT to NATIVE_LINTERS, and keeps the linters already listed](../../_assets/annotated/agent/2-2-proposal.png)
-
-    and the linters left to CI **(4)**:
-
-    ![The linters left to CI: cspell, lychee, v8r and the type checkers are slow, TFLint, jscpd and the repository scanners read the whole repository](../../_assets/annotated/agent/2-2-proposal-ci.png)
+    ![Claude Code proposes to add TERRAFORM_TERRAFORM_FMT to the native list, and leaves the slow linters and the repository scanners to CI](../../_assets/annotated/agent/2-2-proposal.png)
 
     It asks whether to go ahead: go to step 2 before answering.
 
@@ -80,10 +75,10 @@ active linter with `recommended`, `reason`, `in_flavor` and `measured_seconds`.
 
 #### You should now see
 
-New candidates for the new file types, such as `KUBERNETES_KUBECONFORM` and `TERRAFORM_TERRAFORM_FMT`,
-maybe a linter to remove because it measured too slow on your last run, and in the CI list
-`TERRAFORM_TFLINT`, `REPOSITORY_TRIVY`, `REPOSITORY_CHECKOV`, `SPELL_CSPELL` and `COPYPASTE_JSCPD`. The skill
-may also suggest excluding the built and vendored code: that is the next lab.
+A new candidate for the new file types, `TERRAFORM_TERRAFORM_FMT`, maybe a linter to
+remove because it measured too slow on your last run, and in the CI list `REPOSITORY_TRIVY`,
+`REPOSITORY_CHECKOV`, `SPELL_CSPELL` and `COPYPASTE_JSCPD`. The skill may also suggest excluding the built
+and vendored code: that is the next lab.
 
 ### 2. Apply it
 
@@ -97,20 +92,16 @@ Goal: `NATIVE_LINTERS` updated, the new linters installed.
     Apply the linter list. Leave the exclusions for later.
     ```
 
-    Every scanner that reads the whole repository stays in CI. If the skill offers pre-commit hooks,
+    Every scanner that reads the whole repository stays in CI. If the skill offers git hooks,
     answer **No hooks**: you add them in Lab 2.8.
 
-    It writes `NATIVE_LINTERS`, installs the new linters and runs a native check. In
-    `.mega-linter.yml`, `KUBERNETES_KUBECONFORM` **(5)** and `TERRAFORM_TERRAFORM_FMT` **(6)** join the list.
-    The agent reports what the first native run found **(7)**. The run also applies the fixes of the
-    formatters (`APPLY_FIXES: all`) to the teammates' files, and leaves them uncommitted for you to review
-    **(8)**:
+    `TERRAFORM_TERRAFORM_FMT` joins `NATIVE_LINTERS` in `.mega-linter.yml` **(5)**. The agent may offer a
+    first native run **(6)**: answer **no**. The formatters (`APPLY_FIXES: all`) would rewrite the built and
+    vendored files of the branch. This run comes in Lab 2.3, once they are excluded:
 
-    ![VS Code shows the diff of .mega-linter.yml: two linters added to NATIVE_LINTERS, beside the report of the first native run](../../_assets/annotated/agent/2-2-config.png)
+    ![Claude Code adds TERRAFORM_TERRAFORM_FMT to NATIVE_LINTERS, then offers a first native run](../../_assets/annotated/agent/2-2-config.png)
 
-    Your agent may stop before this first run, because the formatters would rewrite the built and
-    vendored files of the branch: that is fine too, the first native run comes in Lab 2.3, once they are
-    excluded.
+    If your agent already ran it, it leaves the fixed files uncommitted for you to review.
 
 2. Send:
 
@@ -129,7 +120,7 @@ accepts. The thresholds of Lab 1.4 apply to native runs as they do in CI.
 <details markdown="1"><summary>Under the hood: what the agent ran</summary>
 
 ```text title="What the agent ran"
-npx mega-linter-runner@beta --native-setup TERRAFORM_TFLINT KUBERNETES_KUBECONFORM ... --json
+npx mega-linter-runner@beta --native-setup TERRAFORM_TERRAFORM_FMT ... --json
 ```
 
 </details>
@@ -139,9 +130,40 @@ npx mega-linter-runner@beta --native-setup TERRAFORM_TFLINT KUBERNETES_KUBECONFO
 A commit changing `NATIVE_LINTERS`, and, when the agent ran it, a native run that lists the linters it
 skipped ("not listed in NATIVE_LINTERS").
 
-**`NATIVE_LINTERS`** gains the keys of the new fast linters, such as `KUBERNETES_KUBECONFORM` or
-`TERRAFORM_TERRAFORM_FMT`: from now on, native runs use them too. The linters left to CI, such as
-`TERRAFORM_TFLINT` or `REPOSITORY_TRIVY`, are not in the list: they still run in CI, on every pull request.
+**`NATIVE_LINTERS`** gains the key of the new fast linter, `TERRAFORM_TERRAFORM_FMT`: from now on,
+native runs use it too. The linters left to CI, such as `REPOSITORY_CHECKOV` or `REPOSITORY_TRIVY`, are not
+in the list: they still run in CI, on every pull request.
+
+### 3. Find what slows a run down
+
+Goal: know which linters cost time, and what to do about each.
+
+#### Do
+
+1. Send:
+
+    ```text title="Ask your agent"
+    Which linters are the slowest, on my machine and in CI? Tell me what would make
+    each one faster. Change nothing.
+    ```
+
+#### Why
+
+One slow linter sets the pace of the whole run, since MegaLinter runs them in parallel. Four answers exist,
+from the best to the last resort:
+
+- **Leave it to CI**: take it out of `NATIVE_LINTERS`
+- **Lint less**: exclude what is not yours (Lab 2.3), and lint only the changed files on pull requests
+  (Lab 2.6)
+- **Let the cache work**: a native run does not lint again the unchanged files that had no problem. The
+  first run after a change of configuration is slower, the next ones are not
+- **Stop it**: `LINTER_TIMEOUT_SECONDS` stops any linter after 5 minutes by default, and reports it as an
+  error
+
+#### You should now see
+
+The slowest linters of both runs with their time, read from the reports, and an answer for each. A second
+native run, without any change, is faster than the first.
 
 ## If it goes wrong
 

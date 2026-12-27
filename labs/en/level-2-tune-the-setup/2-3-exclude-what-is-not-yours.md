@@ -65,10 +65,10 @@ own debt: excluding `api/` would turn the ruff threshold of Lab 1.4 green by hid
 #### You should now see
 
 `.mega-linter.yml` with one of the two settings **(3)** and a comment saying why **(2)**. The agent explains
-that MegaLinter also forwards the two folders to the linters that scan the whole project, such as jscpd, so
-their own ignore files stay as they are **(4)**:
+that MegaLinter also forwards the two folders to the linters that scan the whole project, such as the
+security scanners **(4)**: their own ignore files stay as they are.
 
-![VS Code shows the diff of .mega-linter.yml: a comment and FILTER_REGEX_EXCLUDE (web/dist/|web/vendor/), beside the agent's explanation](../../_assets/annotated/agent/2-3-exclude.png)
+![VS Code shows FILTER_REGEX_EXCLUDE in .mega-linter.yml, with its comment, beside the agent's explanation](../../_assets/annotated/agent/2-3-exclude.png)
 
 The key, one of the two:
 

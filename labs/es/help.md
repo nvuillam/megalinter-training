@@ -2,7 +2,7 @@
 title: "Ayuda"
 description: "Qué hacer cuando un laboratorio no sale como está escrito: las causas habituales, cómo volver a empezar y dónde preguntar."
 lang: es
-source_rev: "cbb8cf763959"
+source_rev: "b4b19212e418"
 ---
 
 # Ayuda
@@ -30,7 +30,7 @@ source_rev: "cbb8cf763959"
 - **Un laboratorio**: pida a su agente que revierta los commits de ese laboratorio en una rama, y vuelva a
   hacerlo
 - **Todo**: elimine su fork en GitHub (**Settings**, **Danger Zone**), vuelva a hacer un fork y empiece de
-  nuevo en el [Laboratorio 1.2](level-1-setup-basics/1-2-fork-and-meet-patchwork.md). Las insignias ya
+  nuevo en el [Laboratorio 1.2](level-1-embed-megalinter/1-2-fork-and-meet-patchwork.md). Las insignias ya
   obtenidas siguen siendo suyas
 
 ## Preguntar
@@ -52,7 +52,7 @@ Su agente ejecuta el comando del curso por usted. Lo que hace:
 | `check --lab N.M`          | Verifica un laboratorio, a partir de sus repositorios públicos                |
 | `check --level N`          | Verifica todos los laboratorios de un nivel                                   |
 | `status`                   | Muestra cuánto ha avanzado                                                    |
-| `teammate N.M`             | Abre la pull request de un compañero (Laboratorios 2.1, 2.10, 3.10)           |
+| `teammate N.M`             | Abre la pull request de un compañero (Laboratorios 2.1, 2.13, 2.12)           |
 | `scaffold cli` o `legacy`  | Escribe un proyecto del Nivel 3 en una carpeta nueva                          |
 | `claim --level N`          | Da el enlace del formulario de reclamación de la insignia                     |
 

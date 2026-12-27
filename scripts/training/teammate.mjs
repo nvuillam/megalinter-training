@@ -4,7 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import { pullOfBranch } from "../lib/github.mjs";
 import { CONFIG_FILES } from "../lib/megalinter-config.mjs";
-import { listFiles, ROOT, toPosix } from "../lib/util.mjs";
+import { layerPath, listFiles, ROOT } from "../lib/util.mjs";
 import { forkFromCwd, learner } from "./context.mjs";
 
 // Commits through the API, so the learner's working copy is never touched
@@ -39,7 +39,7 @@ export function layerFiles(layer) {
   const source = path.join(ROOT, "scripts", "start-states", ...layer.split("/"), "files");
   const files = {};
   for (const file of listFiles(source)) {
-    files[toPosix(path.relative(source, file))] = fs.readFileSync(file, "utf8").replace(/\r\n/g, "\n");
+    files[layerPath(path.relative(source, file))] = fs.readFileSync(file, "utf8").replace(/\r\n/g, "\n");
   }
   return files;
 }
@@ -165,15 +165,16 @@ export async function teammateFiles(universe, layer, readMain) {
   return files;
 }
 
-// Lab 3.10: a teammate "speeds up" the CI and breaks the setup in two ways an agent must diagnose
+// Lab 2.12: a teammate "speeds up" the CI. One setting is right, two break the setup in ways an agent must
+// diagnose: a remote configuration that does not exist (loud), a configuration file never committed (silent)
 export function breakConfig(text, login) {
   // A key set twice is invalid YAML: the ruff setting replaces the learner's own
   const lines = text
     .replace(/\r\n/g, "\n")
     .split("\n")
-    .filter((line) => !/^PYTHON_RUFF_CONFIG_FILE\s*:/.test(line));
+    .filter((line) => !/^(PYTHON_RUFF_CONFIG_FILE|LINTER_TIMEOUT_SECONDS)\s*:/.test(line));
   const extendsIndex = lines.findIndex((line) => /^EXTENDS\s*:/.test(line));
-  const wrongUrl = `https://raw.githubusercontent.com/${login}/megalinter-training-config/main/mega-linter-fast.yml`;
+  const wrongUrl = `https://raw.githubusercontent.com/${login}/megalinter-training/main/.github/mega-linter-fast.yml`;
   if (extendsIndex >= 0) {
     let end = extendsIndex + 1;
     // List items may be indented or not ("EXTENDS:\n- url" is valid YAML too)
@@ -182,9 +183,10 @@ export function breakConfig(text, login) {
     }
     lines.splice(extendsIndex, end - extendsIndex, `EXTENDS: ${wrongUrl}`);
   } else {
-    lines.unshift(`EXTENDS: ${wrongUrl}`);
+    // Below the "---" the installer writes: above it, the file holds two YAML documents, a third cause nobody planned
+    lines.splice(lines.findIndex((line) => /^---\s*$/.test(line)) + 1, 0, `EXTENDS: ${wrongUrl}`);
   }
-  lines.push("", "# Faster: one shared ruff configuration for Patchwork and the CLI", "PYTHON_RUFF_CONFIG_FILE: .ruff-ci.toml", "");
+  lines.push("", "# Faster: no linter holds the CI for more than 3 minutes", "LINTER_TIMEOUT_SECONDS: 180", "# Faster: a lighter ruff configuration for the CI", "PYTHON_RUFF_CONFIG_FILE: .ruff-ci.toml", "");
   return lines.join("\n");
 }
 

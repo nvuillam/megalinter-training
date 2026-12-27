@@ -1,5 +1,5 @@
 {
-  "_comment": "Web pages of the labs, taken by scripts/build/capture-web.mjs in a Chrome signed in to GitHub (CDP_URL). The fork is a learner fork that walked Level 1: Lab 1.3 to 1.5 pull requests merged, plus two open pull requests kept for the merge box (one green, one red). The ruleset form needs the existing ruleset renamed while it is captured (its name must be unique). Pills: Playwright selectors, the box is found on the page.",
+  "_comment": "Web pages of the labs, taken by scripts/build/capture-web.mjs in a Chrome signed in to GitHub (CDP_URL). The fork is a learner fork that walked Level 1: Lab 1.3 to 1.6 pull requests merged, plus two open pull requests kept for the merge box (one green, one red). The ruleset form needs the existing ruleset renamed while it is captured (its name must be unique). Pills: Playwright selectors, the box is found on the page.",
   "captures": {
     "web/fork-create.png": {
       "url": "https://github.com/oxsecurity/megalinter-training/fork",
@@ -236,7 +236,7 @@
       "frozen": "The fork already has a ruleset named main, so GitHub refuses the name in this form: rename it (gh api -X PUT repos/<fork>/rulesets/<id> -f name=main-gate) for the capture, then back to main"
     },
     "web/pr-mergebox-green.png": {
-      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/1",
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/{{SETUP_PR}}",
       "steps": [
         {
           "wait": "[data-testid='mergebox-partial']"
@@ -302,18 +302,18 @@
       },
       "pills": [
         {
-          "n": 6,
+          "n": 8,
           "selector": "[data-testid='mergebox-partial'] :text-is('Required') >> nth=0"
         },
         {
-          "n": 7,
+          "n": 9,
           "selector": "button:has-text('Merge pull request')"
         }
       ],
       "frozen": "Pull request #3 of the fork (branch reviewer-log, a log line using an undefined name so that MegaLinter fails) was opened for this capture and closed after it: reopen such a pull request to capture again"
     },
     "web/pr-setup-merged.png": {
-      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/1",
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/{{SETUP_PR}}",
       "clip": {
         "x": 50,
         "y": 112,
@@ -328,7 +328,7 @@
       ]
     },
     "web/pr-setup-success.png": {
-      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/1",
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/{{SETUP_PR}}",
       "steps": [
         {
           "scrollTop": "xpath=//h2[contains(.,'MegaLinter analysis')]"
@@ -355,7 +355,7 @@
       ]
     },
     "web/pr-feature-merged.png": {
-      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/2",
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/{{FEATURE_PR}}",
       "clip": {
         "x": 50,
         "y": 112,
@@ -364,7 +364,7 @@
       },
       "pills": [
         {
-          "n": 5,
+          "n": 7,
           "selector": "main :text-is('Merged') >> nth=0"
         }
       ]
@@ -405,8 +405,8 @@
       ]
     },
     "web/pr-setup-error.png": {
-      "frozen": "Lab 1.3 step 4: the setup pull request of a fresh fork, before Lab 1.4 makes MegaLinter pass",
-      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/1",
+      "frozen": "Lab 1.3 step 5: the setup pull request of a fresh fork, before Lab 1.4 makes MegaLinter pass",
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/{{SETUP_PR}}",
       "steps": [
         {
           "scrollTop": "xpath=//h2[contains(.,'MegaLinter analysis')]"
@@ -431,12 +431,21 @@
         },
         {
           "n": 6,
-          "selector": "xpath=(//h2[contains(.,'MegaLinter analysis')]/following::table)[1]"
+          "selector": "xpath=(//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='shellcheck']]"
+        },
+        {
+          "n": 7,
+          "selector": "xpath=(//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='markdownlint']]"
+        },
+        {
+          "n": 8,
+          "selector": "xpath=(//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='hadolint']]/td[5]//a",
+          "place": "before"
         }
       ]
     },
     "web/pr-teammate.png": {
-      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/4",
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/{{TEAM_PR}}",
       "clip": {
         "x": 50,
         "y": 112,
@@ -452,7 +461,7 @@
       "frozen": "Lab 2.1: the teammate pull request of the fork while it is open, before Lab 2.5 merges it"
     },
     "web/pr-teammate-error.png": {
-      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/4",
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/{{TEAM_PR}}",
       "steps": [
         {
           "scrollTop": "xpath=//h2[contains(.,'MegaLinter analysis')]"
@@ -487,7 +496,7 @@
       ]
     },
     "web/pr-teammate-exclude.png": {
-      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/4",
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/{{TEAM_PR}}",
       "viewport": [
         1440,
         2000
@@ -503,7 +512,7 @@
       "clip": {
         "selectors": [
           "xpath=//h2[contains(.,'MegaLinter analysis')]",
-          "xpath=(//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='kubeconform']]"
+          "xpath=(//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='jsonlint']]"
         ],
         "pad": 14,
         "x": 160,
@@ -522,7 +531,7 @@
       "frozen": "Lab 2.3 step 3: the MegaLinter comment of the teammate pull request after the exclusion, before Lab 2.4 changes it"
     },
     "web/pr-teammate-fixed.png": {
-      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/4",
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/{{TEAM_PR}}",
       "viewport": [
         1440,
         2600
@@ -555,21 +564,17 @@
         },
         {
           "n": 20,
-          "selector": "xpath=(//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='grype']]"
+          "selector": "xpath=(//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='osv-scanner']]"
         },
         {
           "n": 21,
           "selector": "xpath=(//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='secretlint']]"
-        },
-        {
-          "n": 22,
-          "selector": "xpath=(//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='tflint']]"
         }
       ],
       "frozen": "Lab 2.4 step 5: the MegaLinter comment of the teammate pull request after the fixes, before Lab 2.5 changes it"
     },
     "web/pr-teammate-green.png": {
-      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/4",
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/{{TEAM_PR}}",
       "viewport": [
         1440,
         2000
@@ -600,7 +605,7 @@
       "frozen": "Lab 2.5 step 3: the green MegaLinter comment of the teammate pull request, before it is merged"
     },
     "web/pr-teammate-mergebox.png": {
-      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/4",
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/{{TEAM_PR}}",
       "steps": [
         {
           "wait": "[data-testid='mergebox-partial']"
@@ -704,7 +709,7 @@
           "selector": "xpath=//li[.//*[contains(text(),\"Trigger MegaLinter on the fix commit\")] and not(.//li)]"
         }
       ],
-      "frozen": "Lab 2.6 step 3: the commits of the formatting pull request, before it is merged"
+      "frozen": "Lab 2.7 step 3: the commits of the formatting pull request, before it is merged"
     },
     "web/pr-sarif-files.png": {
       "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/7/files",
@@ -757,7 +762,7 @@
           ]
         }
       ],
-      "frozen": "Lab 2.7 step 1: the files of the SARIF pull request"
+      "frozen": "Lab 2.9 step 1: the files of the SARIF pull request"
     },
     "web/pr-hooks-green.png": {
       "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/9",
@@ -791,7 +796,7 @@
       "frozen": "Lab 2.8 step 3: the MegaLinter comment of the hooks pull request"
     },
     "web/pr-diff-green.png": {
-      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/10",
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/13",
       "viewport": [
         1440,
         2000
@@ -823,7 +828,7 @@
           "selector": "xpath=((//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='actionlint']])[1]"
         }
       ],
-      "frozen": "Lab 2.9 step 1: the MegaLinter comment of the pull request that lints only the changed files"
+      "frozen": "Lab 2.6 step 1: the MegaLinter comment of the pull request that lints only the changed files"
     },
     "web/pr-go-errors.png": {
       "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/11",
@@ -868,7 +873,7 @@
           "selector": "xpath=((//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='osv-scanner']])[1]"
         }
       ],
-      "frozen": "Lab 2.10 step 1: the first MegaLinter comment of Ravi's Go pull request"
+      "frozen": "Lab 2.13 step 1: the first MegaLinter comment of Ravi's Go pull request"
     },
     "web/pr-go-green.png": {
       "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/11",
@@ -907,7 +912,7 @@
           ]
         }
       ],
-      "frozen": "Lab 2.10 step 2: the green MegaLinter comment of Ravi's Go pull request"
+      "frozen": "Lab 2.13 step 2: the green MegaLinter comment of Ravi's Go pull request"
     },
     "web/code-scanning.png": {
       "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/security/code-scanning",
@@ -944,7 +949,7 @@
           "selector": "xpath=(//a[contains(normalize-space(),'Ensure the S3 bucket has access logging enabled')])[1]"
         }
       ],
-      "frozen": "Lab 2.7 step 2: the code scanning alerts sent by MegaLinter"
+      "frozen": "Lab 2.9 step 2: the code scanning alerts sent by MegaLinter"
     },
     "web/claim-form-2.png": {
       "url": "https://github.com/oxsecurity/megalinter-training/issues/new?template=claim-level.yml&title=Badge+claim%3A+level+2+for+your-login&fork=https%3A%2F%2Fgithub.com%2F{{FORK_OWNER}}%2Fmegalinter-training",
@@ -980,7 +985,7 @@
           "selector": "button:has-text('Create'):visible >> nth=-1"
         }
       ],
-      "frozen": "Lab 2.10: the claim form with Level 2 picked"
+      "frozen": "Lab 2.13: the claim form with Level 2 picked"
     },
     "web/cli-required.png": {
       "url": "https://github.com/{{FORK_OWNER}}/megalinter-training-cli/pull/2",
@@ -1141,7 +1146,34 @@
           ]
         }
       ],
-      "frozen": "Lab 3.9 step 2: the setup pull request of megalinter-training-legacy, green, the linters in debt as warnings"
+      "frozen": "Lab 3.8 step 2: the setup pull request of megalinter-training-legacy, green, the linters in debt as warnings"
+    },
+    "web/pr-feature-comment.png": {
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/{{FEATURE_PR}}",
+      "steps": [
+        {
+          "scrollTop": "xpath=//h2[contains(.,'MegaLinter analysis')]"
+        }
+      ],
+      "clip": {
+        "selectors": [
+          "xpath=//h2[contains(.,'MegaLinter analysis')]"
+        ],
+        "pad": 14,
+        "extend": 420,
+        "x": 160,
+        "width": 840
+      },
+      "pills": [
+        {
+          "n": 5,
+          "selector": "xpath=//h2[contains(.,'MegaLinter analysis')]"
+        },
+        {
+          "n": 6,
+          "selector": "xpath=(//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='jscpd']]"
+        }
+      ]
     }
   }
 }
