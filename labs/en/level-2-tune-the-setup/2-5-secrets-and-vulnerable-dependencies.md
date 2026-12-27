@@ -105,8 +105,16 @@ Goal: the whole hackathon on `main`, green.
     Push, and tell me when MegaLinter is green on the pull request of this branch.
     ```
 
-2. When the agent says MegaLinter is green **(10)**, open the pull request on GitHub: all checks have
-   passed **(11)**. Click **Merge pull request** **(12)**, then **Confirm merge**.
+2. If something is still red, usually from the linters that only run in CI, send:
+
+    ```text title="Ask your agent"
+    Fix what is still red, as in Lab 2.4: a fix first, otherwise a configuration or an
+    exception with its reason. Push, and watch the pull request until it is green.
+    ```
+
+3. When the agent says MegaLinter is green **(10)**, open the pull request on GitHub: all checks have
+   passed **(11)**. Click **Merge pull request** **(12)**, then **Confirm merge**, and tell your agent to go back to an up
+   to date `main`.
 
     ![The MegaLinter comment of the teammate pull request: Success with warnings](../../_assets/annotated/web/pr-teammate-green.png)
 
@@ -115,8 +123,8 @@ Goal: the whole hackathon on `main`, green.
 #### Why
 
 This is the moment Tomás asked for: his code on `main`, without lowering the bar set in Level 1. The
-ruleset of Lab 1.6 would have refused anything else. If something is still red, the agent handles it the
-way Labs 2.3 and 2.4 did: exclude, fix, or configure with a reason, never a higher threshold.
+ruleset of Lab 1.6 would have refused anything else. What is still red is handled the way
+Labs 2.3 and 2.4 did: exclude, fix, or configure with a reason, never a higher threshold.
 
 #### You should now see
 

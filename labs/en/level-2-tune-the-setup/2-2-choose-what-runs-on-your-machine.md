@@ -9,7 +9,7 @@ depends_on:
   variables: [NATIVE_LINTERS, MEGALINTER_FLAVOR, NATIVE_RESULTS_CACHE, LINTER_TIMEOUT_SECONDS]
   runner_options: [--native, --prerun, --native-setup, --install-linters]
   skills: [megalinter-setup#native-mode]
-  linters: [TYPESCRIPT_ES, REPOSITORY_TRIVY, REPOSITORY_OSV_SCANNER, REPOSITORY_CHECKOV, SPELL_LYCHEE, COPYPASTE_JSCPD, KUBERNETES_KUBESCAPE, TERRAFORM_TFLINT, KUBERNETES_KUBECONFORM]
+  linters: [TYPESCRIPT_ES, REPOSITORY_TRIVY, REPOSITORY_OSV_SCANNER, REPOSITORY_CHECKOV, SPELL_LYCHEE, COPYPASTE_JSCPD, KUBERNETES_KUBESCAPE, KUBERNETES_KUBECONFORM]
   reporters: []
   ci: []
   docs: [install-native]
@@ -58,7 +58,7 @@ Goal: see which linters suit your machine now.
 
     and the linters left to CI **(4)**:
 
-    ![The linters left to CI: cspell, lychee, v8r and the type checkers are slow, TFLint, jscpd and the repository scanners read the whole repository](../../_assets/annotated/agent/2-2-proposal-ci.png)
+    ![The linters left to CI: cspell, lychee and the type checkers are slow, jscpd and the repository scanners read the whole repository](../../_assets/annotated/agent/2-2-proposal-ci.png)
 
     It asks whether to go ahead: go to step 2 before answering.
 
@@ -83,7 +83,7 @@ active linter with `recommended`, `reason`, `in_flavor` and `measured_seconds`.
 
 New candidates for the new file types, such as `KUBERNETES_KUBECONFORM` and `TERRAFORM_TERRAFORM_FMT`,
 maybe a linter to remove because it measured too slow on your last run, and in the CI list
-`TERRAFORM_TFLINT`, `REPOSITORY_TRIVY`, `REPOSITORY_CHECKOV`, `SPELL_CSPELL` and `COPYPASTE_JSCPD`. The skill
+`REPOSITORY_TRIVY`, `REPOSITORY_CHECKOV`, `SPELL_CSPELL` and `COPYPASTE_JSCPD`. The skill
 may also suggest excluding the built and vendored code: that is the next lab.
 
 ### 2. Apply it
@@ -130,7 +130,7 @@ accepts. The thresholds of Lab 1.4 apply to native runs as they do in CI.
 <details markdown="1"><summary>Under the hood: what the agent ran</summary>
 
 ```text title="What the agent ran"
-npx mega-linter-runner@beta --native-setup TERRAFORM_TFLINT KUBERNETES_KUBECONFORM ... --json
+npx mega-linter-runner@beta --native-setup TERRAFORM_TERRAFORM_FMT KUBERNETES_KUBECONFORM ... --json
 ```
 
 </details>
@@ -142,7 +142,7 @@ skipped ("not listed in NATIVE_LINTERS").
 
 **`NATIVE_LINTERS`** gains the keys of the new fast linters, such as `KUBERNETES_KUBECONFORM` or
 `TERRAFORM_TERRAFORM_FMT`: from now on, native runs use them too. The linters left to CI, such as
-`TERRAFORM_TFLINT` or `REPOSITORY_TRIVY`, are not in the list: they still run in CI, on every pull request.
+`REPOSITORY_CHECKOV` or `REPOSITORY_TRIVY`, are not in the list: they still run in CI, on every pull request.
 
 ### 3. Find what slows a run down
 

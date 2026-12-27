@@ -823,16 +823,6 @@
       "lab": "2.3"
     },
     {
-      "id": "p2-tflint-unused-variable",
-      "state": "patchwork-2",
-      "linter": "TERRAFORM_TFLINT",
-      "file": "infra/terraform/variables.tf",
-      "rule": "terraform_unused_declarations",
-      "kind": "fix",
-      "lab": "2.4",
-      "marker": "variable \"environment\""
-    },
-    {
       "id": "p2-checkov-public-bucket",
       "state": "patchwork-2",
       "linter": "REPOSITORY_CHECKOV",

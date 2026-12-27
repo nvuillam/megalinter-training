@@ -230,8 +230,8 @@ The linters and numbers depend on what is left in your repository.
 
 #### You should now see
 
-`.mega-linter.yml` with one threshold per linter still in error, each with a comment, and no other
-linter than grype in `DISABLE_LINTERS`. The agent commits, pushes (it may ask you first: say yes), and sums up the accepted debt
+`.mega-linter.yml` with one threshold per linter still in error, each with a comment, and no new
+linter in `DISABLE_LINTERS`. The agent commits, pushes (it may ask you first: say yes), and sums up the accepted debt
 **(9)**: no threshold on a security linter.
 
 ![VS Code shows the thresholds in .mega-linter.yml beside Claude Code's summary of the accepted debt](../../_assets/annotated/agent/1-4-debt.png)
@@ -316,7 +316,7 @@ default (`FORMATTERS_DISABLE_ERRORS`). Level 2 pays all of it back.
 - **zizmor reports `unpinned-uses` in the MegaLinter workflow**: ask your agent to pin every action to a
   commit SHA, with the version in a comment. `oxsecurity/megalinter` pinned to the commit of its `beta`
   tag still runs the `megalinter:beta` image: the course keeps following the beta
-- **v8r fails with an error `503`, or another linter on a download**: a website did not answer. It is not a
+- **A linter fails on a download, such as an error `503`**: a website did not answer. It is not a
   finding: ask your agent to run the failed job again
 - **The pull request has no check after a "[MegaLinter] Apply linters fixes" commit**: GitHub does not run
   workflows on a commit pushed by a workflow. Ask your agent to push an empty commit, or re-run the

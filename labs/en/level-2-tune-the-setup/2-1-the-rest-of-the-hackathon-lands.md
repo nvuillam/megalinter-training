@@ -147,8 +147,6 @@ Explorer.
 - **The command says the pull request is already open or merged**: nothing to do. If you closed it
   without merging, the command opens it again, from your current `main`
 - **The MegaLinter check does not start on the pull request**: Actions is off in your fork, see Lab 1.2
-- **TFLint fails with `401 Bad credentials`** and lints nothing: MegaLinter hides `GITHUB_TOKEN` from the
-  linters, and `tflint --init` can not download its plugins. Lab 2.4 hands the token to TFLint
 
 ## Check your work
 

@@ -9,8 +9,8 @@
     - **Level 3, Advanced usages**: several repositories, plugins, custom flavor, Grafana
 - **Patchwork now starts with a delivery process**: tests in GitHub Actions, and an `AGENTS.md` that Claude Code
   and Gemini CLI find through `CLAUDE.md` and `GEMINI.md`
-- **Shorter CI runs**: Lab 1.3 leaves out grype, which downloads its database on each run (nearly 2 minutes) and finds
-  the same vulnerabilities as Trivy and OSV-Scanner
+- **Shorter CI runs, and no random failure**: Lab 1.3 leaves out grype, which downloads its database on each run
+  (nearly 2 minutes), and TFLint and v8r, which fail when the website they download from does
 - On Windows, Patchwork is checked out with LF line endings: the native linters report what CI reports
 - Lab 3.1 explains why native runs and hooks ignore the shared configuration on your machine, and how to
   trust the repository (`--trust-repo-commands`); Lab 3.13 pictures how the agent checks each merge

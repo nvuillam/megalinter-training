@@ -445,7 +445,7 @@
       ]
     },
     "web/pr-teammate.png": {
-      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/4",
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/{{TEAM_PR}}",
       "clip": {
         "x": 50,
         "y": 112,
@@ -461,7 +461,7 @@
       "frozen": "Lab 2.1: the teammate pull request of the fork while it is open, before Lab 2.5 merges it"
     },
     "web/pr-teammate-error.png": {
-      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/4",
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/{{TEAM_PR}}",
       "steps": [
         {
           "scrollTop": "xpath=//h2[contains(.,'MegaLinter analysis')]"
@@ -496,7 +496,7 @@
       ]
     },
     "web/pr-teammate-exclude.png": {
-      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/4",
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/{{TEAM_PR}}",
       "viewport": [
         1440,
         2000
@@ -531,7 +531,7 @@
       "frozen": "Lab 2.3 step 3: the MegaLinter comment of the teammate pull request after the exclusion, before Lab 2.4 changes it"
     },
     "web/pr-teammate-fixed.png": {
-      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/4",
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/{{TEAM_PR}}",
       "viewport": [
         1440,
         2600
@@ -564,21 +564,17 @@
         },
         {
           "n": 20,
-          "selector": "xpath=(//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='grype']]"
+          "selector": "xpath=(//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='osv-scanner']]"
         },
         {
           "n": 21,
           "selector": "xpath=(//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='secretlint']]"
-        },
-        {
-          "n": 22,
-          "selector": "xpath=(//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='tflint']]"
         }
       ],
       "frozen": "Lab 2.4 step 5: the MegaLinter comment of the teammate pull request after the fixes, before Lab 2.5 changes it"
     },
     "web/pr-teammate-green.png": {
-      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/4",
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/{{TEAM_PR}}",
       "viewport": [
         1440,
         2000
@@ -609,7 +605,7 @@
       "frozen": "Lab 2.5 step 3: the green MegaLinter comment of the teammate pull request, before it is merged"
     },
     "web/pr-teammate-mergebox.png": {
-      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/4",
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/{{TEAM_PR}}",
       "steps": [
         {
           "wait": "[data-testid='mergebox-partial']"

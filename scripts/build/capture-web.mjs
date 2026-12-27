@@ -5,7 +5,8 @@
 //   CDP_URL=http://127.0.0.1:9223 FORK_OWNER=<login> node scripts/build/capture-web.mjs [name...]   # all, or the ones named
 //
 // {{FORK_OWNER}} in the spec is the GitHub account owning the fork whose pages are captured (FORK_OWNER).
-// SETUP_PR and FEATURE_PR: the numbers of the pull requests of Labs 1.3 and 1.6 in that fork (default 1 and 3).
+// SETUP_PR, FEATURE_PR and TEAM_PR: the numbers of the pull requests of Labs 1.3, 1.6 and 2.1 in that fork
+// (default 1, 3 and 4).
 //
 // The captures live in labs/_assets/web-captures.json. Each one: the page (url), what to do on it before
 // the picture (steps: click, fill, type, check, press, hover, scroll, scrollTop, wait), the area kept
@@ -136,6 +137,7 @@ async function main() {
       .readFileSync(SPEC, "utf8")
       .replaceAll("{{FORK_OWNER}}", owner)
       .replaceAll("{{SETUP_PR}}", process.env.SETUP_PR || "1")
+      .replaceAll("{{TEAM_PR}}", process.env.TEAM_PR || "4")
       .replaceAll("{{FEATURE_PR}}", process.env.FEATURE_PR || "3"),
   ).captures;
   const wanted = process.argv.slice(2);

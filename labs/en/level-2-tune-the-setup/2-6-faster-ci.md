@@ -117,7 +117,7 @@ Goal: know whether a flavor would be faster.
    run, where MegaLinter writes its own suggestion. Accept **(8)**:
 
     ```text title="Ask your agent"
-    Yes, read what MegaLinter recommends.
+    Yes, read what MegaLinter recommends in the log of the last run on main.
     ```
 
 #### Why
