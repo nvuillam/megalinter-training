@@ -53,19 +53,20 @@ Goal: mypy sees the real types of the dependencies.
     ```text title="Ask your agent"
     Following https://megalinter.io/latest/config-precommands/, make mypy see the types of
     the API dependencies (api/requirements.txt, and the stubs of requests and PyYAML) with
-    a PRE_COMMANDS entry. Explain where it runs.
+    PYTHON_MYPY_PRE_COMMANDS. Explain where it runs.
     ```
 
 #### Why
 
-A pre-command runs in the MegaLinter container before any linter. Its `venv` option runs it inside the
+A pre-command runs in the MegaLinter container before the linters. `PRE_COMMANDS` runs at each run, also on
+your machine once you approved the repository (Lab 2.8). `PYTHON_MYPY_PRE_COMMANDS` runs only with mypy, which
+stays in CI: your own Python does not change. Its `venv` option runs it inside the
 virtual environment of a given Python linter, so the packages are visible to that linter only. Use it
 for what the linters need, never for a full build.
 
 #### You should now see
 
-A `PRE_COMMANDS` entry with its `command`, or `PYTHON_MYPY_PRE_COMMANDS` **(2)**, which runs only when
-mypy runs. The agent explains where it runs: in the MegaLinter container **(3)**, inside mypy's own
+A `PYTHON_MYPY_PRE_COMMANDS` entry with its `command` **(2)**, which runs only when mypy runs. The agent explains where it runs: in the MegaLinter container **(3)**, inside mypy's own
 virtual environment **(4)**, and that `continue_if_failed: false` stops the run when it fails **(5)**:
 
 ![VS Code shows the PYTHON_MYPY_PRE_COMMANDS entry added to .mega-linter.yml, beside the agent's explanation of where it runs](../../_assets/annotated/agent/3-5-pre.png)

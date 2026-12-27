@@ -49,9 +49,9 @@ Goal: a plugin descriptor in the configuration repository.
 1. Send:
 
     ```text title="Ask your agent"
-    Following https://megalinter.io/latest/plugins/ and every requirement of that page,
+    Following https://megalinter.io/beta/plugins/ and every requirement of that page,
     write in megalinter-training-config a plugin mega-linter-plugin-hackathon whose linter
-    reports each HACKATHON-TODO line with grep. Push it.
+    reports each HACKATHON-TODO line with grep. Merge it through a pull request.
     ```
 
 #### Why
@@ -117,9 +117,7 @@ The pull request merged, green, and no `HACKATHON-TODO` left on `main`.
 
 ## If it goes wrong
 
-- **The agent pushes the plugin to a branch, or opens a pull request for it, because of a ruleset**: the
-  ruleset of Lab 3.3 protects `megalinter-training-cli` only. `rulesets/main.json` is stored in the
-  configuration repository, not applied to it: ask your agent to push to `main`
+- **The agent leaves the plugin on a branch**: MegaLinter reads it from `main`. Ask your agent to merge it
 - **The linter lints 0 files** (`has no file to lint` in the log): `lint_all_files: true` keeps a linter
   active, it does not give it files. Ask your agent for `file_extensions: ["*"]` in the descriptor
 - **Issues are disabled on your fork**: GitHub turns them off on forks. Turn them on in **Settings**,
