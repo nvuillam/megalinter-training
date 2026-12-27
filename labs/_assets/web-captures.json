@@ -302,11 +302,11 @@
       },
       "pills": [
         {
-          "n": 6,
+          "n": 8,
           "selector": "[data-testid='mergebox-partial'] :text-is('Required') >> nth=0"
         },
         {
-          "n": 7,
+          "n": 9,
           "selector": "button:has-text('Merge pull request')"
         }
       ],
@@ -364,7 +364,7 @@
       },
       "pills": [
         {
-          "n": 5,
+          "n": 7,
           "selector": "main :text-is('Merged') >> nth=0"
         }
       ]
@@ -405,7 +405,7 @@
       ]
     },
     "web/pr-setup-error.png": {
-      "frozen": "Lab 1.3 step 4: the setup pull request of a fresh fork, before Lab 1.4 makes MegaLinter pass",
+      "frozen": "Lab 1.3 step 5: the setup pull request of a fresh fork, before Lab 1.4 makes MegaLinter pass",
       "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/1",
       "steps": [
         {
@@ -431,7 +431,15 @@
         },
         {
           "n": 6,
-          "selector": "xpath=(//h2[contains(.,'MegaLinter analysis')]/following::table)[1]"
+          "selector": "xpath=(//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='shellcheck']]"
+        },
+        {
+          "n": 7,
+          "selector": "xpath=(//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='bash-exec']]"
+        },
+        {
+          "n": 8,
+          "selector": "xpath=(//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='zizmor']]/td[5]//a"
         }
       ]
     },
@@ -1142,6 +1150,33 @@
         }
       ],
       "frozen": "Lab 3.8 step 2: the setup pull request of megalinter-training-legacy, green, the linters in debt as warnings"
+    },
+    "web/pr-feature-comment.png": {
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/{{FEATURE_PR}}",
+      "steps": [
+        {
+          "scrollTop": "xpath=//h2[contains(.,'MegaLinter analysis')]"
+        }
+      ],
+      "clip": {
+        "selectors": [
+          "xpath=//h2[contains(.,'MegaLinter analysis')]"
+        ],
+        "pad": 14,
+        "extend": 420,
+        "x": 160,
+        "width": 840
+      },
+      "pills": [
+        {
+          "n": 5,
+          "selector": "xpath=//h2[contains(.,'MegaLinter analysis')]"
+        },
+        {
+          "n": 6,
+          "selector": "xpath=(//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='jscpd']]"
+        }
+      ]
     }
   }
 }

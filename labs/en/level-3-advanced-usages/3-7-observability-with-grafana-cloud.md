@@ -22,6 +22,11 @@ One repository's report answers "is this pull request clean?". A platform owner 
 repositories doing, and is it getting better?". MegaLinter sends each run to an observability platform
 and ships ready-made dashboards.
 
+!!! info "When you need this"
+
+    When somebody follows the quality of several repositories over time. For one repository, the pull request
+    comment and the Security tab are enough.
+
 ## The situation
 
 Maya presents code quality to the leadership every month. She wants one dashboard for all Patchwork

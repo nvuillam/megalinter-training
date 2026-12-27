@@ -65,11 +65,12 @@ export function assertSeeds(universe, stateId, report) {
 }
 
 // The files of the delivery process the learner finds in place (startStates[].quietFiles): a finding there would
-// add noise to the first report
+// add noise to the first report. Spelling is left out: the words of a project (pytest, pipx) are added to the
+// dictionary in Lab 1.4, as in any repository
 export function assertQuiet(universe, stateId, report) {
   const files = universe.startStates.find((s) => s.id === stateId)?.quietFiles || [];
   const noise = [];
-  for (const linter of report.linters || []) {
+  for (const linter of (report.linters || []).filter((item) => item.name !== "SPELL_CSPELL")) {
     for (const finding of linter.findings || []) {
       if (files.includes(findingPath(finding))) noise.push(`${linter.name} ${finding.rule || ""} in ${findingPath(finding)} line ${finding.line ?? "?"}`);
     }

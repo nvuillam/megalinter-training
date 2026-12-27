@@ -13,7 +13,7 @@ depends_on:
   reporters: [GitHubComment]
   ci: [gitHubActions]
   docs: [config-linters]
-  hooks: [megalinter-native-incremental]
+  hooks: []
 screenshots:
   - annotated/web/pr-go-errors
   - annotated/agent/2-13-fixes
@@ -35,7 +35,7 @@ code in this repository: is MegaLinter ready for it?" asks Ravi in his pull requ
 
 ## Before you start
 
-- Labs 2.1 to 2.6 are done
+- Labs 2.1 to 2.12 are done
 
 ## Steps
 
@@ -116,8 +116,11 @@ The keys to read:
 ## You finished Level 2
 
 You tuned what runs where, excluded what is not yours, configured instead of disabling, handled
-secrets and vulnerable dependencies, let MegaLinter fix formatting, sent reports where people look, and
-made the feedback fast: on commit and in CI. And the debt you accepted in Level 1 is paid back.
+secrets and vulnerable dependencies, let MegaLinter fix formatting, checked each commit, sent reports
+where people look, added AI suggestions, automated the updates and repaired a broken setup. And the debt
+you accepted in Level 1 is paid back.
+
+This setup is complete for one repository. Level 3 shows what MegaLinter offers beyond it.
 
 ## If it goes wrong
 

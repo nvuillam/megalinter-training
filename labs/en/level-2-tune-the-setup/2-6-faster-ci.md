@@ -32,7 +32,7 @@ linted on every push. The team pushes often. Maya asks for faster feedback witho
 
 ## Before you start
 
-- Lab 2.8 is done
+- Lab 2.5 is done: the teammates' work is on `main`, green
 
 ## Steps
 

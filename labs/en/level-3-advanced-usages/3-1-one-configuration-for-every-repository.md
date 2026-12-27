@@ -24,6 +24,11 @@ Patchwork is about to have siblings: a command-line client and a legacy service.
 settings into each repository means fixing every copy forever. This lab puts the shared settings in
 one place.
 
+!!! info "When you need this"
+
+    When several repositories should follow the same rules. With one repository, keep everything in its
+    `.mega-linter.yml`.
+
 ## The situation
 
 Maya made you the owner of code quality for every Patchwork repository. The platform team's rule is
@@ -32,7 +37,8 @@ repository, and each project only says what is specific to it.
 
 ## Before you start
 
-- Level 2 is done
+- Level 2 is done. Level 3 shows optional features, that few repositories need all together: you do every lab
+  to know what each one brings, then choose for your own repositories
 
 ## Steps
 

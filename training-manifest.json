@@ -69,11 +69,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-1-embed-megalinter/1-2-fork-and-meet-patchwork.md",
-          "status": "current"
+          "status": "stale"
         },
         "es": {
           "file": "labs/es/level-1-embed-megalinter/1-2-fork-and-meet-patchwork.md",
-          "status": "current"
+          "status": "stale"
         }
       }
     },
@@ -103,7 +103,9 @@
           "megalinter-setup#native-mode"
         ],
         "linters": [],
-        "reporters": [],
+        "reporters": [
+          "GitHubComment"
+        ],
         "ci": [
           "gitHubActions"
         ],
@@ -118,11 +120,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-1-embed-megalinter/1-3-let-the-agent-set-megalinter-up.md",
-          "status": "current"
+          "status": "stale"
         },
         "es": {
           "file": "labs/es/level-1-embed-megalinter/1-3-let-the-agent-set-megalinter-up.md",
-          "status": "current"
+          "status": "stale"
         }
       }
     },
@@ -183,11 +185,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-1-embed-megalinter/1-4-reach-a-green-baseline.md",
-          "status": "current"
+          "status": "stale"
         },
         "es": {
           "file": "labs/es/level-1-embed-megalinter/1-4-reach-a-green-baseline.md",
-          "status": "current"
+          "status": "stale"
         }
       }
     },
@@ -220,11 +222,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-1-embed-megalinter/1-5-every-agent-uses-megalinter.md",
-          "status": "current"
+          "status": "stale"
         },
         "es": {
           "file": "labs/es/level-1-embed-megalinter/1-5-every-agent-uses-megalinter.md",
-          "status": "current"
+          "status": "stale"
         }
       }
     },
@@ -259,11 +261,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-1-embed-megalinter/1-6-capstone-protect-main.md",
-          "status": "current"
+          "status": "stale"
         },
         "es": {
           "file": "labs/es/level-1-embed-megalinter/1-6-capstone-protect-main.md",
-          "status": "current"
+          "status": "stale"
         }
       }
     },
@@ -313,7 +315,9 @@
       "depends_on": {
         "variables": [
           "NATIVE_LINTERS",
-          "MEGALINTER_FLAVOR"
+          "MEGALINTER_FLAVOR",
+          "NATIVE_RESULTS_CACHE",
+          "LINTER_TIMEOUT_SECONDS"
         ],
         "runner_options": [
           "--native",
@@ -346,11 +350,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-2-tune-the-setup/2-2-choose-what-runs-on-your-machine.md",
-          "status": "current"
+          "status": "stale"
         },
         "es": {
           "file": "labs/es/level-2-tune-the-setup/2-2-choose-what-runs-on-your-machine.md",
-          "status": "current"
+          "status": "stale"
         }
       }
     },
@@ -527,11 +531,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-2-tune-the-setup/2-6-faster-ci.md",
-          "status": "current"
+          "status": "stale"
         },
         "es": {
           "file": "labs/es/level-2-tune-the-setup/2-6-faster-ci.md",
-          "status": "current"
+          "status": "stale"
         }
       }
     },
@@ -570,11 +574,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-2-tune-the-setup/2-7-let-megalinter-fix-for-you.md",
-          "status": "current"
+          "status": "stale"
         },
         "es": {
           "file": "labs/es/level-2-tune-the-setup/2-7-let-megalinter-fix-for-you.md",
-          "status": "current"
+          "status": "stale"
         }
       }
     },
@@ -582,39 +586,39 @@
       "id": "lab-2-8",
       "number": "2.8",
       "level": 2,
-      "title": "Pre-commit hooks with native mode",
+      "title": "Git hooks with native mode",
       "time": 15,
-      "file": "labs/en/level-2-tune-the-setup/2-8-pre-commit-hooks-with-native-mode.md",
+      "file": "labs/en/level-2-tune-the-setup/2-8-git-hooks-with-native-mode.md",
       "depends_on": {
         "variables": [
           "NATIVE_LINTERS"
         ],
         "runner_options": [
-          "--install-linters",
+          "--install-hooks",
+          "--approve-repo",
           "--native"
         ],
         "skills": [
           "megalinter-setup#native-mode"
         ],
-        "linters": [],
+        "linters": [
+          "BASH_SHELLCHECK"
+        ],
         "reporters": [],
         "ci": [],
         "docs": [
           "install-native"
         ],
-        "hooks": [
-          "megalinter-native-incremental",
-          "megalinter-native-full"
-        ]
+        "hooks": []
       },
       "translations": {
         "fr": {
-          "file": "labs/fr/level-2-tune-the-setup/2-8-pre-commit-hooks-with-native-mode.md",
-          "status": "current"
+          "file": "labs/fr/level-2-tune-the-setup/2-8-git-hooks-with-native-mode.md",
+          "status": "missing"
         },
         "es": {
-          "file": "labs/es/level-2-tune-the-setup/2-8-pre-commit-hooks-with-native-mode.md",
-          "status": "current"
+          "file": "labs/es/level-2-tune-the-setup/2-8-git-hooks-with-native-mode.md",
+          "status": "missing"
         }
       }
     },
@@ -650,11 +654,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-2-tune-the-setup/2-9-reports-where-you-look.md",
-          "status": "current"
+          "status": "stale"
         },
         "es": {
           "file": "labs/es/level-2-tune-the-setup/2-9-reports-where-you-look.md",
-          "status": "current"
+          "status": "stale"
         }
       }
     },
@@ -693,11 +697,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-2-tune-the-setup/2-10-ai-fix-suggestions.md",
-          "status": "current"
+          "status": "stale"
         },
         "es": {
           "file": "labs/es/level-2-tune-the-setup/2-10-ai-fix-suggestions.md",
-          "status": "current"
+          "status": "stale"
         }
       }
     },
@@ -726,18 +730,16 @@
         "docs": [
           "install-version"
         ],
-        "hooks": [
-          "megalinter-native-incremental"
-        ]
+        "hooks": []
       },
       "translations": {
         "fr": {
           "file": "labs/fr/level-2-tune-the-setup/2-11-keep-megalinter-up-to-date.md",
-          "status": "current"
+          "status": "stale"
         },
         "es": {
           "file": "labs/es/level-2-tune-the-setup/2-11-keep-megalinter-up-to-date.md",
-          "status": "current"
+          "status": "stale"
         }
       }
     },
@@ -751,7 +753,8 @@
       "depends_on": {
         "variables": [
           "EXTENDS",
-          "PYTHON_RUFF_CONFIG_FILE"
+          "PYTHON_RUFF_CONFIG_FILE",
+          "LINTER_TIMEOUT_SECONDS"
         ],
         "runner_options": [],
         "skills": [
@@ -774,11 +777,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-2-tune-the-setup/2-12-troubleshoot-a-broken-setup.md",
-          "status": "current"
+          "status": "stale"
         },
         "es": {
           "file": "labs/es/level-2-tune-the-setup/2-12-troubleshoot-a-broken-setup.md",
-          "status": "current"
+          "status": "stale"
         }
       }
     },
@@ -815,18 +818,16 @@
         "docs": [
           "config-linters"
         ],
-        "hooks": [
-          "megalinter-native-incremental"
-        ]
+        "hooks": []
       },
       "translations": {
         "fr": {
           "file": "labs/fr/level-2-tune-the-setup/2-13-capstone-a-new-language.md",
-          "status": "current"
+          "status": "stale"
         },
         "es": {
           "file": "labs/es/level-2-tune-the-setup/2-13-capstone-a-new-language.md",
-          "status": "current"
+          "status": "stale"
         }
       }
     },
@@ -863,11 +864,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-3-advanced-usages/3-1-one-configuration-for-every-repository.md",
-          "status": "current"
+          "status": "stale"
         },
         "es": {
           "file": "labs/es/level-3-advanced-usages/3-1-one-configuration-for-every-repository.md",
-          "status": "current"
+          "status": "stale"
         }
       }
     },
@@ -906,11 +907,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-3-advanced-usages/3-2-a-second-repository-on-the-shared-configuration.md",
-          "status": "current"
+          "status": "stale"
         },
         "es": {
           "file": "labs/es/level-3-advanced-usages/3-2-a-second-repository-on-the-shared-configuration.md",
-          "status": "current"
+          "status": "stale"
         }
       }
     },
@@ -949,11 +950,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-3-advanced-usages/3-3-a-required-check-on-every-repository.md",
-          "status": "current"
+          "status": "stale"
         },
         "es": {
           "file": "labs/es/level-3-advanced-usages/3-3-a-required-check-on-every-repository.md",
-          "status": "current"
+          "status": "stale"
         }
       }
     },
@@ -986,11 +987,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-3-advanced-usages/3-4-your-own-rule-as-a-plugin.md",
-          "status": "current"
+          "status": "stale"
         },
         "es": {
           "file": "labs/es/level-3-advanced-usages/3-4-your-own-rule-as-a-plugin.md",
-          "status": "current"
+          "status": "stale"
         }
       }
     },
@@ -1026,11 +1027,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-3-advanced-usages/3-5-pre-and-post-commands.md",
-          "status": "current"
+          "status": "stale"
         },
         "es": {
           "file": "labs/es/level-3-advanced-usages/3-5-pre-and-post-commands.md",
-          "status": "current"
+          "status": "stale"
         }
       }
     },
@@ -1066,11 +1067,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-3-advanced-usages/3-6-a-custom-flavor-on-ghcr.md",
-          "status": "current"
+          "status": "stale"
         },
         "es": {
           "file": "labs/es/level-3-advanced-usages/3-6-a-custom-flavor-on-ghcr.md",
-          "status": "current"
+          "status": "stale"
         }
       }
     },
@@ -1113,11 +1114,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-3-advanced-usages/3-7-observability-with-grafana-cloud.md",
-          "status": "current"
+          "status": "stale"
         },
         "es": {
           "file": "labs/es/level-3-advanced-usages/3-7-observability-with-grafana-cloud.md",
-          "status": "current"
+          "status": "stale"
         }
       }
     },
@@ -1156,11 +1157,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-3-advanced-usages/3-8-roll-out-on-a-legacy-codebase.md",
-          "status": "current"
+          "status": "stale"
         },
         "es": {
           "file": "labs/es/level-3-advanced-usages/3-8-roll-out-on-a-legacy-codebase.md",
-          "status": "current"
+          "status": "stale"
         }
       }
     },
@@ -1202,18 +1203,16 @@
           "custom-flavors",
           "install-native"
         ],
-        "hooks": [
-          "megalinter-native-incremental"
-        ]
+        "hooks": []
       },
       "translations": {
         "fr": {
           "file": "labs/fr/level-3-advanced-usages/3-9-capstone-the-legacy-service-on-the-platform.md",
-          "status": "current"
+          "status": "stale"
         },
         "es": {
           "file": "labs/es/level-3-advanced-usages/3-9-capstone-the-legacy-service-on-the-platform.md",
-          "status": "current"
+          "status": "stale"
         }
       }
     }
@@ -1299,6 +1298,10 @@
       "LINTER_RULES_PATH": [
         "lab-2-4"
       ],
+      "LINTER_TIMEOUT_SECONDS": [
+        "lab-2-2",
+        "lab-2-12"
+      ],
       "LLM_ADVISOR_ENABLED": [
         "lab-2-10"
       ],
@@ -1328,6 +1331,9 @@
         "lab-2-8",
         "lab-2-13",
         "lab-3-9"
+      ],
+      "NATIVE_RESULTS_CACHE": [
+        "lab-2-2"
       ],
       "NATIVE_TRUST_REPO_COMMANDS": [
         "lab-3-1"
@@ -1366,6 +1372,9 @@
       ]
     },
     "runner_options": {
+      "--approve-repo": [
+        "lab-2-8"
+      ],
       "--custom-flavor-linters": [
         "lab-3-6"
       ],
@@ -1383,9 +1392,11 @@
         "lab-3-2",
         "lab-3-8"
       ],
-      "--install-linters": [
-        "lab-2-2",
+      "--install-hooks": [
         "lab-2-8"
+      ],
+      "--install-linters": [
+        "lab-2-2"
       ],
       "--native": [
         "lab-1-3",
@@ -1486,6 +1497,7 @@
       ],
       "BASH_SHELLCHECK": [
         "lab-1-4",
+        "lab-2-8",
         "lab-3-9"
       ],
       "BASH_SHFMT": [
@@ -1615,6 +1627,7 @@
         "lab-1-4"
       ],
       "GitHubComment": [
+        "lab-1-3",
         "lab-1-4",
         "lab-1-6",
         "lab-2-1",
@@ -1752,17 +1765,7 @@
         "lab-3-3"
       ]
     },
-    "hooks": {
-      "megalinter-native-full": [
-        "lab-2-8"
-      ],
-      "megalinter-native-incremental": [
-        "lab-2-8",
-        "lab-2-11",
-        "lab-2-13",
-        "lab-3-9"
-      ]
-    }
+    "hooks": {}
   },
   "seeds": [
     {

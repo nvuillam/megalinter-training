@@ -28,12 +28,14 @@ screenshots:
 # Lab 1.2 - Fork the training and meet Patchwork
 
 Your work happens in your own public copy of this course. This lab creates it, and your agent turns it
-into the Patchwork repository: the app alone, as the hackathon team left it, with no MegaLinter yet.
+into the Patchwork repository: the app, its tests in CI and its instructions for coding agents, with no
+MegaLinter yet.
 
 ## The situation
 
-The hackathon code was never meant to last. Maya wants it in a repository the whole team can work in,
-with checks that catch what 48 sleepless hours let through. You start with a copy that is yours.
+The hackathon code was never meant to last. Maya's team already works on it with coding agents: an agent
+writes the change, a pull request runs the tests, someone merges. The tests pass, and 48 sleepless hours
+still show everywhere in the code. You start with a copy that is yours.
 
 ## Before you start
 
@@ -122,8 +124,8 @@ cd megalinter-training
 npx -y github:oxsecurity/megalinter-training init
 ```
 
-`init` renames `main` to `course` through the GitHub API, pushes the `practice/start-level-1` branch of
-the course as your new `main`, sets it as the default branch, and checks it out in your clone.
+`init` renames `main` to `course` through the GitHub API, writes the Patchwork files as your new `main`,
+pushes it, sets it as the default branch, and checks it out in your clone.
 
 </details>
 
@@ -136,28 +138,35 @@ The branch menu **(4)** lists `main` and `course`.
 
 ### 4. Meet Patchwork
 
-Goal: know what you are about to lint.
+Goal: know the code, and how a change reaches `main` today.
 
 #### Do
 
 1. Ask your agent for a tour **(1)**:
 
     ```text title="Ask your agent"
-    Give me a short tour of this repository: what each folder does, which languages
-    and file types it contains, and whether it already has any linting or CI.
+    Give me a short tour of this repository: what it contains, and how a change gets
+    to main.
     ```
 
 #### Why
 
-The setup in Lab 1.3 depends on what the repository holds. Patchwork mixes Python, TypeScript, shell,
-a Dockerfile, SQL, YAML, JSON and Markdown: a single linter would miss most of it, which is exactly the
-case MegaLinter covers.
+Patchwork mixes Python, TypeScript, shell, a Dockerfile, SQL, YAML, JSON and Markdown: a single linter
+would miss most of it, which is exactly the case MegaLinter covers.
+
+It also has the delivery process you will add MegaLinter to:
+
+- **`.github/workflows/tests.yml`** runs the tests on every pull request
+- **`AGENTS.md`** tells coding agents how to work here: on a branch, with a test, through a pull request
+- **`CLAUDE.md`** and **`GEMINI.md`** send Claude Code and Gemini CLI to `AGENTS.md`, as each looks for its
+  own file. The rules are written once
 
 #### You should now see
 
-A summary naming at least Python, TypeScript and shell **(2)**, and saying there is no linting or CI yet **(3)**.
+A summary naming at least Python, TypeScript and shell **(2)**, then the way to `main`: a branch, a pull
+request, the tests **(3)**. Nothing checks the quality or the security of the code.
 
-![Claude Code describes the folders and languages of Patchwork, then says there is no CI and almost no linting](../../_assets/annotated/agent/1-2-tour.png)
+![Claude Code describes the folders and languages of Patchwork, then how a change gets to main](../../_assets/annotated/agent/1-2-tour.png)
 
 ## If it goes wrong
 

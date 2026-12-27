@@ -25,6 +25,11 @@ In Lab 1.6 you clicked a ruleset together for one repository. A platform has man
 be the same on each: this lab has your agent write it through the GitHub API, then lands the CLI fixes
 behind it.
 
+!!! info "When you need this"
+
+    When the same required check must exist on many repositories. For one or two, the clicks of Lab 1.6 are
+    enough.
+
 ## The situation
 
 Kwame wants the CLI to keep the bar of Patchwork without anyone policing it: "If MegaLinter is red,

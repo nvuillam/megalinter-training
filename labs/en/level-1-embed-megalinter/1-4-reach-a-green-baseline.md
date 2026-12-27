@@ -37,7 +37,7 @@ and accepts the rest as debt that can not grow. Level 2 pays that debt back.
 
 ## The situation
 
-Your pull request from Lab 1.3 shows a long list of linters in error. Maya's rule is simple: "Fix what
+Your pull request from Lab 1.3 has green tests and a long list of linters in error. Maya's rule is simple: "Fix what
 is dangerous today. Write the rest down, and never let it grow." A setup that waits for a perfect
 codebase never gets merged, and one that switches the checks off hides problems forever.
 
@@ -69,7 +69,7 @@ findings before touching anything.
 #### You should now see
 
 The findings read from CI by a watcher sub-agent **(2)**, sorted with the reason of each: most are real
-problems to fix in the code **(3)**: the SQL injection, the string added to a number, the vulnerable
+problems to fix in the code **(3)**: the SQL injection, the text joined to a number, the vulnerable
 dependencies, the deploy script...
 
 ![Claude Code gets the CI results from a watcher sub-agent, then lists the real problems in a table](../../_assets/annotated/agent/1-4-report.png)
@@ -96,8 +96,8 @@ Goal: the dangerous problems fixed today.
 
 #### Why
 
-Some findings can not wait: the query in `db.py` is an SQL injection (bandit), `scoring.py` adds a string
-to a number (mypy), the deploy script breaks on a path with a space (shellcheck), and a broken JSON or
+Some findings can not wait: the query in `db.py` is an SQL injection (bandit), `scoring.py` joins a text
+and a number (mypy: the first call would crash, and no test makes it), the deploy script breaks on a path with a space (shellcheck), and a broken JSON or
 YAML file stops the app (jsonlint, yamllint). The rest, such as an unused variable or a spelling
 mistake, is real but not urgent. Running the native check after the fixes gives you an answer in
 seconds, before CI.
@@ -199,8 +199,6 @@ Goal: the remaining findings written down, and unable to grow.
     - **Refuse**: any debt on a security linter (bandit, checkov, zizmor, the secret and dependency
       scanners). A security finding is fixed today, never accepted: the badge audit refuses it. For
       zizmor's `unpinned-uses` on the workflow, answer **pin the actions to commit SHAs**
-    - **Fix now** what a threshold can not hold: hadolint counts one error per Dockerfile, so a threshold
-      would let new findings in the same file pass
     - **Commit and push**: only CI runs every linter, so it gives the exact counts
 
 #### Why

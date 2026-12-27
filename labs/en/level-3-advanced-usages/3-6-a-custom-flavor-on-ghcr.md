@@ -25,6 +25,11 @@ screenshots:
 The full MegaLinter image holds every linter of every language. A custom flavor is your own image with
 only the linters you use: smaller to download, faster to start, built and published by a workflow.
 
+!!! info "When you need this"
+
+    When the download of the image is a large part of your CI time, and no official flavor fits. You then own an
+    image to rebuild and update.
+
 ## The situation
 
 Lab 2.6 showed that no official flavor covers Patchwork's mix of languages. The platform team asks for

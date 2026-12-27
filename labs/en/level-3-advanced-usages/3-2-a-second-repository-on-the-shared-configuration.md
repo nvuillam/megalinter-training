@@ -25,6 +25,10 @@ A platform is many repositories, owned by different teams. This lab brings the s
 Patchwork command-line client, onto the shared configuration of Lab 3.1: same rules, one file to
 maintain, and only what is specific to the CLI in its own repository.
 
+!!! info "When you need this"
+
+    When a second repository joins the ones MegaLinter already checks, and nobody wants two standards.
+
 ## The situation
 
 Kwame's team, in another office, keeps the Patchwork command-line client in its own repository and

@@ -136,12 +136,15 @@ test("the MegaLinter version of a workflow", () => {
 
 test("Kwame's change breaks EXTENDS and points to a missing ruff configuration", () => {
   const broken = breakConfig("EXTENDS:\n  - https://example.com/a.yml\nAPPLY_FIXES: all\n", "ada");
-  assert.match(broken, /^EXTENDS: https:\/\/raw\.githubusercontent\.com\/ada\/megalinter-training-config\/main\/mega-linter-fast\.yml$/m);
+  assert.match(broken, /^EXTENDS: https:\/\/raw\.githubusercontent\.com\/ada\/megalinter-training\/main\/\.github\/mega-linter-fast\.yml$/m);
   assert.doesNotMatch(broken, /example\.com/);
   assert.match(broken, /PYTHON_RUFF_CONFIG_FILE: \.ruff-ci\.toml/);
   const flat = breakConfig("EXTENDS:\n- https://example.com/a.yml\nPYTHON_RUFF_CONFIG_FILE: ruff.toml\n", "ada");
   assert.doesNotMatch(flat, /example\.com|: ruff\.toml/);
   assert.match(flat, /PYTHON_RUFF_CONFIG_FILE: \.ruff-ci\.toml/);
+  // The part of his change to keep, never written twice: a duplicate key is invalid YAML
+  assert.equal(breakConfig("LINTER_TIMEOUT_SECONDS: 600\n", "ada").match(/^LINTER_TIMEOUT_SECONDS: 180$/gm).length, 1);
+  assert.doesNotMatch(breakConfig("LINTER_TIMEOUT_SECONDS: 600\n", "ada"), /600/);
 });
 
 test("the suppression audit skips the agent skills committed in Lab 1.5, not the code", () => {
@@ -618,6 +621,9 @@ test("Lab 2.8 accepts the local hooks of the setup skill and the hooks of a rele
   assert.equal((await check(SKILL_LOCAL_HOOKS.replaceAll("megalinter-native-", "lint-"))).ok, false);
   assert.equal((await check(RELEASE_HOOKS.replace("oxsecurity/megalinter", "someone/megalinter-fork"))).ok, false);
   assert.equal((await rules["2.8"](patchworkEvidence({}))).ok, false);
+  // The hooks of MegaLinter itself leave nothing in the repository: the README tells how to install them
+  const guide = "# Patchwork\n\nRun `npx mega-linter-runner@beta --install-hooks pre-commit pre-push` once.\n";
+  assert.equal((await rules["2.8"](patchworkEvidence({ files: { "README.md": guide } }))).ok, true);
 });
 
 test("a teammate's pull request closed without merging is gone, an open or merged one counts", () => {

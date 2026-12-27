@@ -188,6 +188,16 @@ function setting(config, workflowText, name) {
     : undefined;
 }
 
+// The git hooks live in .git/hooks, never in the repository: what a team can share is how to install them
+async function hooksGuide(ev, repo) {
+  for (const file of ["README.md", "CONTRIBUTING.md", "AGENTS.md"]) {
+    if (/--install-hooks/.test((await ev.file(repo, file, "main")) || "")) {
+      return file;
+    }
+  }
+  return null;
+}
+
 export const rules = {
   "1.1": async (ev, options = {}) => {
     if (!options.local) {
@@ -421,7 +431,10 @@ export const rules = {
   "2.8": async (ev) => {
     const text = await ev.file("patchwork", ".pre-commit-config.yaml", "main");
     if (!text) {
-      return miss("No .pre-commit-config.yaml on main");
+      const guide = await hooksGuide(ev, "patchwork");
+      return guide
+        ? pass(`${guide} tells the team how to install the MegaLinter git hooks`)
+        : miss("Neither the README tells how to install the MegaLinter git hooks (--install-hooks), nor .pre-commit-config.yaml declares them");
     }
     let data;
     try {
@@ -777,8 +790,8 @@ export const rules = {
       problems.push("The reviewer-stats workflow does not use your custom flavor");
     }
     const hooks = (await ev.file("legacy", ".pre-commit-config.yaml", "main")) || "";
-    if (!/megalinter-native-/.test(hooks)) {
-      problems.push("No MegaLinter native pre-commit hook in reviewer-stats");
+    if (!/megalinter-native-/.test(hooks) && !(await hooksGuide(ev, "legacy"))) {
+      problems.push("The README of reviewer-stats does not tell how to install the MegaLinter git hooks (--install-hooks)");
     }
     const runs = await ev.once("legacyruns", () => ev.gh.workflowRuns(ev.login, ev.repoName("legacy"), "&branch=main&event=push"));
     const run = runs.find((item) => /mega-?linter/i.test(item.name));

@@ -1,14 +1,20 @@
 ---
-title: "Set MegaLinter up with your coding agent"
-description: "A free hands-on course: set MegaLinter v11 up with a coding agent, natively and in CI, in three levels with a badge each."
+title: "Embed MegaLinter in your agentic delivery"
+description: "A free hands-on course: make MegaLinter v11 part of the way coding agents deliver your code, in CI and natively, in three levels with a badge each."
 lang: en
 ---
 
-# Set MegaLinter up with your coding agent
+# Embed MegaLinter in your agentic delivery
 
-A free, hands-on course. You set [MegaLinter](https://megalinter.io/) up on a real repository, then tune
-it, then roll it out across a platform. Your coding agent does the typing: you decide, it acts, and
-you check what it did.
+Coding agents write more code than anyone can review line by line. In this free, hands-on course, you make
+[MegaLinter](https://megalinter.io/) part of the way a team delivers with agents, on an existing repository:
+
+1. **The agent writes** the change, on a branch
+2. **MegaLinter checks it on the machine**, in seconds, and the agent fixes what it finds
+3. **MegaLinter checks everything in CI**, and writes the result in the pull request
+4. **You review and merge**: `main` only accepts green
+
+Your coding agent does the typing: you decide, it acts, and you check what it did.
 
 !!! info "Fictional story and code"
 
@@ -20,8 +26,9 @@ you check what it did.
 You have just joined **OX Security**, the company that publishes MegaLinter, whose mission is a world
 where software secures itself. Last month, an internal 48-hour hackathon produced **Patchwork**: a
 prototype that gathers the open pull requests of every repository in one place and suggests who should
-review each of them. It won. Now it has to become maintainable, and Maya, who led the hackathon team,
-gives you your first mission: set MegaLinter up on it.
+review each of them. It won, and its team keeps building it with coding agents. Now it has to become
+maintainable, and Maya, who led the hackathon team, gives you your first mission: make MegaLinter part of
+how Patchwork is delivered.
 
 In Level 2, the rest of the team pushes the parts they never merged. In Level 3, Kwame's team keeps the
 Patchwork command-line client in its own repository, and the platform team asks you to bring an old
@@ -30,6 +37,11 @@ service in without blocking anyone.
 ## The levels
 
 <!-- levels-table -->
+
+- **Level 1** is for every repository: the setup, in CI and on the machine
+- **Level 2** makes that setup fast, precise and easy to live with
+- **Level 3** shows the advanced features. A repository rarely needs them all: you try each one, to know when
+  to use it
 
 ## How it works
 
@@ -51,6 +63,6 @@ service in without blocking anyone.
 - A free GitHub account
 - One coding agent, with an account. Some have a free tier
 - Node.js, Git, the GitHub CLI and `uv`: [Lab 1.1](level-1-embed-megalinter/1-1-install-your-tools.md) installs them
-- About 1 hour for Level 1, 4 hours for Level 2, 8 hours 30 for Level 3, at your own pace
+- About 1 h 35 for Level 1, 5 h 20 for Level 2, 6 h 30 for Level 3, at your own pace
 
 [Start with Lab 1.1](level-1-embed-megalinter/1-1-install-your-tools.md){ .md-button .md-button--primary }

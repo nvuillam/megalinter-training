@@ -10,7 +10,7 @@ depends_on:
   runner_options: [--install, --native-setup, --native, --prerun]
   skills: [megalinter-setup, megalinter-setup#native-mode]
   linters: []
-  reporters: []
+  reporters: [GitHubComment]
   ci: [gitHubActions]
   docs: [install-github, install-native, install-assisted, flavors]
   hooks: []
@@ -36,8 +36,14 @@ the decisions and check the result.
 
 ## The situation
 
+Patchwork is delivered in three steps: an agent writes the change, the pull request runs the tests,
+someone merges. MegaLinter joins this process twice:
+
+- **on the machine where the agent works** (native mode): it answers in seconds, before the pull request
+- **on the pull request** (CI): it checks everything, and writes the result where the team reviews
+
 Maya's instructions were short on purpose: she wants to see how you work with your agent. You decide
-three things: where MegaLinter runs, which version, and what the agent may commit.
+where MegaLinter runs, which version, and what the agent may commit.
 
 ## Before you start
 
@@ -215,7 +221,8 @@ Goal: the setup on GitHub, with MegaLinter running on it.
 
     ![Claude Code commits on a new branch, opens the pull request, then hands the CI watch to the megalinter-watcher sub-agent](../../_assets/annotated/agent/1-3-pr.png)
 
-    When the check ends, the agent reports it **(4)**: each linter in error, its count, and what it found:
+    When the checks end, the agent reports them **(4)**: the tests pass, MegaLinter does not, with each linter
+    in error, its count, and what it found:
 
     ![Claude Code reports that the MegaLinter check failed, with a table of the linters in error and what each found](../../_assets/annotated/agent/1-3-pr-report.png)
 
@@ -226,8 +233,34 @@ red, and Lab 1.4 turns it green.
 
 #### You should now see
 
-A pull request in your fork, with a **MegaLinter** check that ends in failure, and a comment from
-MegaLinter **(5)** listing the linters that found errors **(6)**.
+A pull request in your fork with two checks: **Tests**, green, and **MegaLinter**, which ends in failure.
+
+### 5. Read the MegaLinter comment
+
+Goal: read the result where your team reads it.
+
+#### Do
+
+1. Open the pull request on GitHub, and scroll to the comment **MegaLinter analysis** **(5)**.
+2. Find a linter that blocks **(6)**, and one that only warns **(7)**.
+3. Click a number of errors **(8)** to read what the linter found.
+
+#### Why
+
+Reviewers do not open CI logs. MegaLinter writes its result as a comment on every pull request, and
+updates the same comment at each run: whoever wrote the change, a person or an agent, everybody reads the
+same report. Your agent reads these results too, in Lab 1.4.
+
+#### You should now see
+
+The title gives the verdict **(5)**: **Error**, so this pull request can not be merged as it is. Each line
+is a linter:
+
+- **❌** **(6)**: it found errors, and it blocks the pull request
+- **⚠️** **(7)**: it found something, but does not block
+- **✅**: nothing found
+- **Errors** **(8)**: how many it found. **Max errors** is empty until you accept a debt, in Lab 1.4
+- **Fixed**: files MegaLinter corrected by itself
 
 ![The MegaLinter comment on the pull request: MegaLinter analysis Error, and a table of linters with their errors](../../_assets/annotated/web/pr-setup-error.png)
 
@@ -241,6 +274,8 @@ MegaLinter **(5)** listing the linters that found errors **(6)**.
   uv does not trust its certificate. Add `UV_NATIVE_TLS=true` to your environment variables (uv then uses
   your system's certificates), restart your agent, and ask it to run the native setup again
 - **The MegaLinter check does not start**: Actions is off in your fork. See step 2 of Lab 1.2
+- **There is no MegaLinter comment**: wait for the end of the check, then reload the page. If it is still
+  missing, ask your agent whether the workflow has the `pull-requests: write` permission
 
 ## Check your work
 

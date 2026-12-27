@@ -1,7 +1,7 @@
 ---
 id: lab-1-6
 title: "Lab 1.6 - Capstone: protect main and ship a feature green"
-description: "Require the MegaLinter check on main, then ship a small feature through a green pull request."
+description: "Require the MegaLinter and Tests checks on main, then watch an agent ship a small feature that it checked by itself."
 level: 1
 lab: 6
 lang: en
@@ -20,6 +20,7 @@ screenshots:
   - annotated/web/ruleset-checks
   - annotated/agent/1-6-feature-native
   - annotated/agent/1-6-feature
+  - annotated/web/pr-feature-comment
   - annotated/web/pr-feature-merged
   - annotated/web/pr-mergebox-red
   - annotated/agent/1-6-claim
@@ -29,7 +30,8 @@ screenshots:
 # Lab 1.6 - Capstone: protect main and ship a feature green
 
 A check nobody is required to pass is a suggestion. This lab makes MegaLinter a gate on `main`, then
-proves it works with a real change, from request to merge.
+runs the whole process with a real change: you ask for a feature, and the agent checks it with MegaLinter
+without being told.
 
 ## The situation
 
@@ -38,13 +40,13 @@ always three. Before writing it, you make sure no change reaches `main` without 
 
 ## Before you start
 
-- Lab 1.4 is done: `main` has the MegaLinter setup and is green
+- Lab 1.5 is done: `AGENTS.md` tells agents to check their work with MegaLinter, and `main` is green
 
 ## Steps
 
-### 1. Require the MegaLinter check on main
+### 1. Require the checks on main
 
-Goal: GitHub refuses to merge a pull request whose MegaLinter check failed.
+Goal: GitHub refuses to merge a pull request whose tests or MegaLinter check failed.
 
 #### Do
 
@@ -59,7 +61,7 @@ Goal: GitHub refuses to merge a pull request whose MegaLinter check failed.
     ![The new branch ruleset form: the name main, the enforcement status Active, and the Default branch as target](../../_assets/annotated/web/ruleset-new.png)
 
 3. Tick **Require status checks to pass** **(8)**, click **Add checks** **(9)**, type `MegaLinter` and select
-   it **(10)**.
+   it **(10)**. Do the same with `Tests`.
 
     ![Require status checks to pass ticked, and the Add checks list showing MegaLinter for the search MegaLinter](../../_assets/annotated/web/ruleset-checks.png)
 
@@ -68,8 +70,7 @@ Goal: GitHub refuses to merge a pull request whose MegaLinter check failed.
 #### Why
 
 A ruleset is how a team says "this check is the gate". It works the same for you, your teammates and
-their agents. The check is found by its name, `MegaLinter`, which is the name of the job in your
-workflow.
+their agents. A check is found by its name, which is the name of its job in the workflow.
 
 #### You should now see
 
@@ -77,40 +78,62 @@ workflow.
 
 ### 2. Ship the feature with your agent
 
-Goal: a feature merged through a green pull request.
+Goal: a feature the agent checks by itself, up to a green pull request.
 
 #### Do
 
-1. Send **(1)**:
+1. Start a **new session** of your agent in the clone: it reads `AGENTS.md` when a session starts.
+2. Send **(1)**. The request does not mention MegaLinter:
 
     ```text title="Ask your agent"
     Let the Patchwork API accept an optional number of reviewers to suggest (default 3),
-    with a test. Check it with MegaLinter on my machine, ship it in a pull request, and
-    tell me when MegaLinter is green.
+    with a test. Ship it in a pull request.
     ```
 
-    The agent writes the change and its test, then runs the native check through a runner sub-agent
-    **(2)**:
+    The agent writes the change and its test, then runs MegaLinter on your machine **(2)**, because
+    `AGENTS.md` asks for it:
 
     ![Claude Code writes the change and its tests, then runs MegaLinter natively through a runner sub-agent](../../_assets/annotated/agent/1-6-feature-native.png)
 
-    It opens the pull request, and a watcher sub-agent follows CI until the agent reports it green **(3)**,
-    with the accepted debt unchanged **(4)**:
+    It opens the pull request and reports what it checked **(3)**, with the accepted debt unchanged **(4)**.
+    If it did not wait for CI, ask it to tell you when the checks are green:
 
     ![VS Code shows the new count parameter of scoring.py beside Claude Code's report: MegaLinter green on the pull request, the debt unchanged](../../_assets/annotated/agent/1-6-feature.png)
 
-2. When the check is green, merge the pull request.
-
 #### Why
 
-This is the loop you will use every day: the agent writes, the native check answers in seconds, CI
-confirms with every linter, the ruleset makes sure nothing skips the last step. The debt you accepted in
-Lab 1.4 can not grow either: one more error in a linter with a threshold fails the check.
+You asked for a feature, not for a check: the repository asked for it. Every agent of the team now does the
+same, whatever its brand and whoever writes the prompt.
 
 #### You should now see
 
-The pull request merged **(5)** with a green **MegaLinter** check. On a red check, the ruleset marks the
-**MegaLinter** check **Required** **(6)** and the **Merge pull request** button stays grey **(7)**.
+A pull request with the change and its test, and in the session of your agent, a MegaLinter run before the
+pull request.
+
+### 3. Review and merge
+
+Goal: decide from the pull request alone, as a reviewer does.
+
+#### Do
+
+1. Open the pull request, and read the MegaLinter comment: the verdict **(5)**, then the linters with an
+   accepted debt **(6)**.
+
+    ![The MegaLinter comment of the feature pull request: Success with warnings, and a linter under its maximum of errors](../../_assets/annotated/web/pr-feature-comment.png)
+
+2. When both checks are green, merge the pull request.
+
+#### Why
+
+This is the process you will use every day: the agent writes, the native check answers in seconds, CI
+confirms with every linter, the comment tells the reviewer, and the ruleset makes sure nothing skips the
+last step. The debt of Lab 1.4 can not grow either: one more error in a linter with a threshold fails the
+check.
+
+#### You should now see
+
+The pull request merged **(7)** with green **Tests** and **MegaLinter** checks. On a red check, the ruleset
+marks the **MegaLinter** check **Required** **(8)** and the **Merge pull request** button stays grey **(9)**.
 
 ![The feature pull request, marked Merged](../../_assets/annotated/web/pr-feature-merged.png)
 
@@ -118,13 +141,15 @@ The pull request merged **(5)** with a green **MegaLinter** check. On a red chec
 
 ## You finished Level 1
 
-You set MegaLinter up in CI and natively with your agent, reached a green baseline without hiding
-anything, accepted the rest as debt that can not grow, and made MegaLinter the gate of `main`. Level 2
-pays that debt back.
+MegaLinter is part of the way Patchwork is delivered. Agents check their work on the machine, every pull
+request shows the result to the team, and `main` only accepts green. Nothing is hidden: the rest is written
+down as debt that can not grow. Level 2 pays that debt back, and tunes the setup.
 
 ## If it goes wrong
 
-- **`MegaLinter` does not appear in Add checks**: GitHub only proposes checks that ran in the last days.
+- **The agent did not run MegaLinter before the pull request**: check that you started a new session, and
+  that `AGENTS.md` is merged on the branch you work from. Then ask "did you follow AGENTS.md?"
+- **`MegaLinter` or `Tests` does not appear in Add checks**: GitHub only proposes checks that ran in the last days.
   Push any commit to a pull request to make it run, then try again
 - **The Merge pull request button is green although MegaLinter failed**: the ruleset is not Active, or targets
   another branch

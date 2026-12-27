@@ -6,7 +6,7 @@ level: 2
 lab: 12
 lang: en
 depends_on:
-  variables: [EXTENDS, PYTHON_RUFF_CONFIG_FILE]
+  variables: [EXTENDS, PYTHON_RUFF_CONFIG_FILE, LINTER_TIMEOUT_SECONDS]
   runner_options: []
   skills: [megalinter-check, megalinter-setup]
   linters: [PYTHON_RUFF]
@@ -26,12 +26,13 @@ failure, find the cause, and repair it without throwing the teammate's intent aw
 
 ## The situation
 
-Kwame opens a pull request on Patchwork: "I tuned our MegaLinter setup to make the CI faster, copying
-what we do on the CLI. Should be safe." MegaLinter fails before linting anything.
+Kwame, whose team works on another Patchwork repository, opens a pull request: "I tuned our MegaLinter
+setup to make the CI faster, copying what we do on our side. Should be safe." MegaLinter fails before
+linting anything.
 
 ## Before you start
 
-- Lab 3.1 is done: Patchwork extends the shared configuration
+- Lab 2.11 is done, and `main` is green
 
 ## Steps
 
@@ -72,13 +73,16 @@ meant keeps his intent: the fix may be to complete his change rather than revert
 
 #### You should now see
 
-Two problems. `EXTENDS` points to a file that does not exist in the configuration repository: MegaLinter
-stops before any linter runs. `PYTHON_RUFF_CONFIG_FILE` names a configuration file that was never
-committed: it fails silently, ruff runs with its own default rules. The agent names
-the missing URL **(1)**, the missing file **(2)**, and may add what the broken `EXTENDS` also drops:
-everything the shared configuration provides **(3)**.
+Two problems, and a change worth keeping:
 
-![The agent's diagnosis of Kwame's pull request: the EXTENDS URL returns 404, the ruff configuration file does not exist, and the shared settings the change drops](../../_assets/annotated/agent/2-12-why.png)
+- **`EXTENDS`** **(1)** loads a configuration from a URL, and nothing is there: MegaLinter stops before any
+  linter runs
+- **`PYTHON_RUFF_CONFIG_FILE`** **(2)** names a file that was never committed. This one fails silently: ruff
+  runs with its own default rules, and nobody would notice
+- **`LINTER_TIMEOUT_SECONDS: 180`** **(3)** is valid, and does what Kwame wanted: no linter holds CI for more
+  than three minutes
+
+![The agent's diagnosis of Kwame's pull request: the EXTENDS URL returns 404, the ruff configuration file does not exist, and the timeout is valid](../../_assets/annotated/agent/2-12-why.png)
 
 ### 3. Repair and merge
 
@@ -86,33 +90,33 @@ Goal: Kwame's pull request green, or replaced by a working one.
 
 #### Do
 
-1. Decide with your agent: restore the shared configuration URL, and either add the ruff configuration
-   Kwame meant to share or drop that line. Send your decision with the prompt **(4)**, for example
-   `Restore the shared configuration URL, and drop the PYTHON_RUFF_CONFIG_FILE line.` on the line before:
+1. Decide what to keep, then send your decision **(4)**. For example:
 
     ```text title="Ask your agent"
-    Repair Kwame's branch as we decided, and get it green.
+    On Kwame's branch, keep the timeout, and drop the two settings that point to files
+    that do not exist. Get it green.
     ```
 
-2. Merge it. When the repair brings back `main`'s file exactly, the pull request has no change left:
-   GitHub still merges it, and its green run is what the check reads.
+2. Merge it.
+
+#### Why
+
+`EXTENDS` is a good idea at the wrong time: one configuration shared by several repositories. Kwame wrote
+the link before the file. You build it for real in Lab 3.1.
 
 #### You should now see
 
-Kwame's pull request merged, green, and `main` still extending the shared configuration. The agent tells
-what it restored and that the checks pass **(5)**. When the repair undoes both changes, the pull request
-changes nothing: your agent may offer to close it with a note to Kwame instead, which is fine too:
+Kwame's pull request merged, green, with his timeout. The agent tells what it removed and that the checks
+pass **(5)**. If you decide to keep nothing, closing the pull request with a note to Kwame is fine too:
 
-![The agent's report after repairing Kwame's branch: EXTENDS back to the shared configuration, the ruff line gone, both MegaLinter checks green](../../_assets/annotated/agent/2-12-fix.png)
+![The agent's report after repairing Kwame's branch: the two broken settings gone, the timeout kept, the checks green](../../_assets/annotated/agent/2-12-fix.png)
 
 ## If it goes wrong
 
-- **The agent says the pull request can not be merged because it has no change left**: merge it
-  anyway, GitHub accepts it and the lab needs a green merged repair
 - **The agent reverts the whole change**: that works, but ask what Kwame wanted first. A good review
   keeps the useful part
-- **MegaLinter still fails after the repair**: the configuration is read from `main` of the
-  configuration repository. Check the URL loads in your browser
+- **The agent creates the missing files instead**: ask what they would contain. A file nobody asked for,
+  written to make an error disappear, is one more thing to maintain
 
 ## Check your work
 

@@ -195,7 +195,7 @@
       "transform": "break-config",
       "branch": "ci/faster-megalinter",
       "title": "Make MegaLinter faster on the CI",
-      "body": "I tuned our MegaLinter setup to make the CI faster, copying what we do on the CLI. Should be safe. Kwame"
+      "body": "I tuned our MegaLinter setup to make the CI faster, copying what we do on our side. Should be safe. Kwame"
     },
     "2.13": {
       "character": "ravi",
@@ -246,14 +246,14 @@
           "lab": 5,
           "slug": "1-5-every-agent-uses-megalinter",
           "title": "Every agent on the team uses MegaLinter",
-          "description": "Commit the MegaLinter skills and the agent instructions, so every teammate's agent checks its own work.",
+          "description": "Tell every coding agent to check its own work with MegaLinter, and commit the MegaLinter skills for the whole team.",
           "time": 20
         },
         {
           "lab": 6,
           "slug": "1-6-capstone-protect-main",
           "title": "Capstone: protect main and ship a feature green",
-          "description": "Require the MegaLinter check on main, then ship a small feature through a green pull request.",
+          "description": "Require the MegaLinter and Tests checks on main, then watch an agent ship a small feature that it checked by itself.",
           "time": 15
         }
       ],
@@ -278,7 +278,7 @@
           "lab": 2,
           "slug": "2-2-choose-what-runs-on-your-machine",
           "title": "Choose what runs on your machine",
-          "description": "Keep the fast linters on your machine and leave the slow scanners to CI, with NATIVE_LINTERS.",
+          "description": "Keep the fast linters on your machine, leave the slow scanners to CI, and find what slows a run down.",
           "time": 20
         },
         {
@@ -318,9 +318,9 @@
         },
         {
           "lab": 8,
-          "slug": "2-8-pre-commit-hooks-with-native-mode",
-          "title": "Pre-commit hooks with native mode",
-          "description": "Run MegaLinter natively on every commit with the pre-commit hooks, without Docker.",
+          "slug": "2-8-git-hooks-with-native-mode",
+          "title": "Git hooks with native mode",
+          "description": "Check every commit and every push natively with the MegaLinter git hooks, whoever or whatever makes them.",
           "time": 15
         },
         {

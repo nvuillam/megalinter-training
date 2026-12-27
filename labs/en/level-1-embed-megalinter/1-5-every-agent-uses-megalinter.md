@@ -1,7 +1,7 @@
 ---
 id: lab-1-5
 title: "Lab 1.5 - Every agent on the team uses MegaLinter"
-description: "Commit the MegaLinter skills and the agent instructions, so every teammate's agent checks its own work."
+description: "Tell every coding agent to check its own work with MegaLinter, and commit the MegaLinter skills for the whole team."
 level: 1
 lab: 5
 lang: en
@@ -21,67 +21,71 @@ screenshots:
 
 # Lab 1.5 - Every agent on the team uses MegaLinter
 
-You installed the MegaLinter plugin on your own machine. Your teammates use other agents, and some never
-installed anything. This lab puts what every agent needs in the repository itself.
+MegaLinter now runs on your machine and in CI, but only you know it. This lab writes it where every agent
+looks: the repository itself.
 
 ## The situation
 
 Aiko uses Codex, Tomás uses Copilot, Ravi uses Cursor. Their agents write code that fails MegaLinter in
-CI, because nothing tells them to check first. Maya: "Make the repository teach the agents."
+CI, because nothing tells them to check first: a red check, a new prompt, another ten minutes. Maya: "Make
+the repository teach the agents."
 
 ## Before you start
 
-- Labs 3.1 to 2.12 are done
+- Lab 1.4 is done: the MegaLinter setup is merged on `main`
 
 ## Steps
 
 ### 1. Write the agent instructions
 
-Goal: a file every agent reads, telling it to use MegaLinter.
+Goal: every agent checks its work before it says it is done.
 
 #### Do
 
 1. Send:
 
     ```text title="Ask your agent"
-    Write a short AGENTS.md telling every coding agent to check its work on Patchwork with
-    MegaLinter before committing, and never to disable a rule without a reason. Make our
-    agent's own instructions file point to it.
+    Add to AGENTS.md: check your work with MegaLinter on this machine before saying it
+    is done, and never disable a rule without asking me.
     ```
 
 #### Why
 
-`AGENTS.md` is read by most coding agents. A few read their own file first: a one-line pointer avoids
-keeping two texts in sync.
+Most coding agents read `AGENTS.md` at the start of every session. `CLAUDE.md` and `GEMINI.md` already
+point to it, so two rules in one file reach every agent of the team:
+
+- **Check before saying it is done**: the agent finds and fixes its own mistakes, while it still knows why
+  it wrote the code
+- **Never disable a rule without asking**: the quickest way to a green check is to turn the check off.
+  That decision stays yours
 
 #### You should now see
 
-`AGENTS.md` with the rules of your setup: check with MegaLinter before committing **(1)**, never
-disable a rule without a reason **(2)**. The agent sums them up **(3)**, and creates or completes its
-own instructions file as a pointer **(4)**:
+`AGENTS.md` with the two new rules: check with MegaLinter **(1)**, never disable a rule without asking
+**(2)**. The agent sums them up **(3)**. `CLAUDE.md` still points to `AGENTS.md` **(4)**: nothing to copy.
 
-![VS Code shows AGENTS.md with its two rules, beside the agent's summary and the CLAUDE.md pointer it created](../../_assets/annotated/agent/1-5-agents.png)
+![VS Code shows AGENTS.md with its two new rules, beside the agent's summary and the CLAUDE.md pointer](../../_assets/annotated/agent/1-5-agents.png)
 
 ### 2. Share the skills with the repository
 
-Goal: every agent can load the MegaLinter skills, even without the plugin.
+Goal: every agent knows how to use MegaLinter, even without the plugin.
 
 #### Do
 
 1. Send:
 
     ```text title="Ask your agent"
-    Make the MegaLinter skills available to every agent working on Patchwork
-    (https://megalinter.io/latest/install-agent-skills/), and get a pull request with this
-    and AGENTS.md green.
+    Commit the MegaLinter skills for every agent of the team
+    (https://megalinter.io/latest/install-agent-skills/), and open a pull request with
+    AGENTS.md. Tell me when it is green.
     ```
 
-2. Merge it.
+2. Read the MegaLinter comment, then merge the pull request.
 
 #### Why
 
-A skill committed in the repository travels with it: a teammate who clones Patchwork gets the skills of
-the version the team agreed on. Claude Code can also enable a plugin for a project in its committed
+`AGENTS.md` says when to use MegaLinter, the skills say how. A skill committed in the repository travels
+with it: a teammate who clones Patchwork gets the skills of the version the team agreed on. Claude Code can also enable a plugin for a project in its committed
 `.claude/settings.json`.
 
 #### You should now see
@@ -89,7 +93,7 @@ the version the team agreed on. Claude Code can also enable a plugin for a proje
 The skills in the repository (for example `.agents/skills/megalinter-check/SKILL.md`), or the plugin
 enabled in `.claude/settings.json`, and the pull request merged. The first run may fail on the copied
 skills: the agent then excludes them with a reason in `.mega-linter.yml` **(5)**, tells why **(6)**, and
-points out the exceptions a reviewer should look at, as `AGENTS.md` asks **(7)**:
+points out the exceptions a reviewer should look at **(7)**:
 
 ![VS Code shows the exclusion of the committed skills in .mega-linter.yml, beside the agent's explanation of the first failed run and of each exception](../../_assets/annotated/agent/1-5-skills.png)
 
@@ -97,7 +101,10 @@ points out the exceptions a reviewer should look at, as `AGENTS.md` asks **(7)**
 
 - **MegaLinter lints the committed skills**: they are Markdown and follow the MegaLinter rules; if a
   linter disagrees with them, exclude the skills folder with a reason
-- **Two copies of the skills**: plugin and committed skills together load the skills twice. Keep one
+- **Your agent lists each skill twice**: you have the plugin and the committed skills. Both work. To keep
+  one, uninstall the plugin on your machine: the repository now holds the skills
+- **The agent writes the rules in `CLAUDE.md` or `GEMINI.md`**: ask it to move them to `AGENTS.md`, the only
+  file every agent reads
 
 ## Check your work
 

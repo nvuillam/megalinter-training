@@ -1,12 +1,12 @@
 ---
 id: lab-2-2
 title: "Lab 2.2 - Choose what runs on your machine"
-description: "Keep the fast linters on your machine and leave the slow scanners to CI, with NATIVE_LINTERS."
+description: "Keep the fast linters on your machine, leave the slow scanners to CI, and find what slows a run down."
 level: 2
 lab: 2
 lang: en
 depends_on:
-  variables: [NATIVE_LINTERS, MEGALINTER_FLAVOR]
+  variables: [NATIVE_LINTERS, MEGALINTER_FLAVOR, NATIVE_RESULTS_CACHE, LINTER_TIMEOUT_SECONDS]
   runner_options: [--native, --prerun, --native-setup, --install-linters]
   skills: [megalinter-setup#native-mode]
   linters: [TYPESCRIPT_ES, REPOSITORY_TRIVY, REPOSITORY_GRYPE, REPOSITORY_OSV_SCANNER, REPOSITORY_CHECKOV, SPELL_LYCHEE, COPYPASTE_JSCPD, KUBERNETES_KUBESCAPE, TERRAFORM_TFLINT, KUBERNETES_KUBECONFORM]
@@ -27,8 +27,9 @@ your machine, some do not. This lab tunes `NATIVE_LINTERS` so a local check stay
 
 ## The situation
 
-Your native check took a few seconds in Level 1. Aiko asks whether she can run it before each push.
-She can, if it stays fast, and if everyone understands that CI still runs more.
+Since Level 1, every agent runs the native check before it says it is done, several times for one change.
+Aiko's agent now waits for it more than it writes. The check must stay a matter of seconds, and everyone
+must understand that CI still runs more.
 
 ## Before you start
 
@@ -142,6 +143,37 @@ skipped ("not listed in NATIVE_LINTERS").
 **`NATIVE_LINTERS`** gains the keys of the new fast linters, such as `KUBERNETES_KUBECONFORM` or
 `TERRAFORM_TERRAFORM_FMT`: from now on, native runs use them too. The linters left to CI, such as
 `TERRAFORM_TFLINT` or `REPOSITORY_TRIVY`, are not in the list: they still run in CI, on every pull request.
+
+### 3. Find what slows a run down
+
+Goal: know which linters cost time, and what to do about each.
+
+#### Do
+
+1. Send:
+
+    ```text title="Ask your agent"
+    Which linters are the slowest, on my machine and in CI? Tell me what would make
+    each one faster. Change nothing.
+    ```
+
+#### Why
+
+One slow linter sets the pace of the whole run, since MegaLinter runs them in parallel. Four answers exist,
+from the best to the last resort:
+
+- **Leave it to CI**: take it out of `NATIVE_LINTERS`
+- **Lint less**: exclude what is not yours (Lab 2.3), and lint only the changed files on pull requests
+  (Lab 2.6)
+- **Let the cache work**: a native run does not lint again the unchanged files that had no problem. The
+  first run after a change of configuration is slower, the next ones are not
+- **Stop it**: `LINTER_TIMEOUT_SECONDS` stops any linter after 5 minutes by default, and reports it as an
+  error
+
+#### You should now see
+
+The slowest linters of both runs with their time, read from the reports, and an answer for each. A second
+native run, without any change, is faster than the first.
 
 ## If it goes wrong
 

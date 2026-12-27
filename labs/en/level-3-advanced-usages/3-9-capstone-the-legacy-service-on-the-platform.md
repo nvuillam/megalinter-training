@@ -13,7 +13,7 @@ depends_on:
   reporters: []
   ci: [gitHubActions]
   docs: [custom-flavors, install-native]
-  hooks: [megalinter-native-incremental]
+  hooks: []
 screenshots:
   - annotated/agent/3-9-plan
   - annotated/agent/3-9-done
@@ -24,6 +24,10 @@ screenshots:
 The last lab brings everything together on the service that needed it most. You decide the prompts:
 the outcome is what counts.
 
+!!! info "When you need this"
+
+    When a repository has to use everything at once. Few do: this lab checks that you can combine the pieces.
+
 ## The situation
 
 Ravi's team got used to MegaLinter on `reviewer-stats` during the rollout. Now he wants it to be like
@@ -31,7 +35,7 @@ Patchwork: the shared rules, the fast image, the hooks, and no debt left.
 
 ## Before you start
 
-- Labs 3.1 to 2.11 are done
+- Labs 3.1 to 3.8 are done
 
 ## Steps
 
@@ -45,7 +49,7 @@ Goal: `reviewer-stats` on the full platform setup.
    at the end:
     - its `.mega-linter.yml` extends the shared configuration
     - its workflow runs your custom flavor (add the linters it needs to the flavor if some are missing)
-    - its `.pre-commit-config.yaml` has the MegaLinter native hooks
+    - its `README.md` tells the team how to install the MegaLinter git hooks, and they run in your clone
     - `DISABLE_ERRORS_LINTERS` is empty: every legacy error is fixed, or justified with a reason. Only
       `SPELL_LYCHEE`, kept non-blocking by the shared configuration, may stay
     - the last MegaLinter run on its `main` branch is green: since Lab 3.8, pushes to `main` lint the
@@ -72,9 +76,10 @@ added with their reasons **(4)**, and what linting could not prove, for you to c
 
 ## You finished the course
 
-You set MegaLinter up with an agent, tuned it, and rolled it out across repositories: shared
-configuration, required checks, your own rule, your own image, observability, AI suggestions, a
-legacy rollout, troubleshooting, agent instructions and updates.
+You made MegaLinter part of the way your team delivers with coding agents, tuned it, then went further:
+shared configuration, required checks everywhere, your own rule, your own image, observability and a legacy
+rollout. In your own repositories, start with Level 1, tune with Level 2, and take from Level 3 only what
+you need.
 
 ## If it goes wrong
 

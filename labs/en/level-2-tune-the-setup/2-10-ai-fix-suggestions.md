@@ -18,7 +18,7 @@ depends_on:
 
 # Lab 2.10 - AI fix suggestions in pull request comments
 
-Not every teammate works with a coding agent. The LLM advisor adds a fix suggestion for each error
+Not every contributor works with a coding agent. The LLM advisor adds a fix suggestion for each error
 directly in the MegaLinter comment of the pull request, so anyone reading it knows what to change.
 
 ## The situation
@@ -29,7 +29,7 @@ errors.
 
 ## Before you start
 
-- Lab 3.7 is done
+- Lab 2.9 is done
 - A Google account, to create a free key at [Google AI Studio](https://aistudio.google.com/apikey)
 
 ## Steps
@@ -83,8 +83,9 @@ Goal: a pull request comment with AI suggestions.
 1. Send:
 
     ```text title="Ask your agent"
-    On that branch, add a deliberate unused variable to the API and open a pull request.
-    Tell me when the MegaLinter comment is posted.
+    On that branch, add a deliberate unused variable to the API, without checking it on
+    my machine: I want to see the suggestion. Open a pull request, and tell me when the
+    MegaLinter comment is posted.
     ```
 
 2. Read the comment: below the errors, a section **AI-Powered Fix Suggestions**.

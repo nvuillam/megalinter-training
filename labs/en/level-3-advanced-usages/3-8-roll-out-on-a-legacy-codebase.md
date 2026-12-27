@@ -26,6 +26,11 @@ A first MegaLinter run on old code finds hundreds of errors. Turning it on as a 
 team for weeks; turning it on as a warning changes nothing. This lab does neither: the linters that are
 already clean block at once, and the others are paid back one at a time.
 
+!!! info "When you need this"
+
+    When MegaLinter arrives on old code that a team changes every day, and the green baseline of Lab 1.4 is out
+    of reach.
+
 ## The situation
 
 Ravi's platform team owns `reviewer-stats`, a service older than Patchwork that computes how long pull

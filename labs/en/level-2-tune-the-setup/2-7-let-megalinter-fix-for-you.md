@@ -32,7 +32,7 @@ Maya wants the formatters to decide, in CI, for everyone.
 
 ## Before you start
 
-- Lab 2.5 is done: the teammates' work is on `main`, green
+- Lab 2.6 is done
 
 ## Steps
 
@@ -106,8 +106,8 @@ Goal: a fix commit made by MegaLinter, merged.
 
     ```text title="Ask your agent"
     On a new branch, add a badly formatted Python helper in api/patchwork/format.py, on
-    purpose, without running the formatters. Open a pull request and watch it until it
-    is green.
+    purpose. Do not check it on my machine: I want to see CI fix it. Open a pull
+    request and watch it until it is green.
     ```
 
 2. Open the pull request, tab **Commits**: after your commit **(6)**, MegaLinter pushes a commit
@@ -120,6 +120,8 @@ Goal: a fix commit made by MegaLinter, merged.
 3. Merge the pull request when it is green.
 
 #### Why
+
+The prompt suspends the rule of `AGENTS.md`: with it, your agent would format the file before CI sees it.
 
 The commit MegaLinter pushes uses the workflow's own token, and GitHub never lets that token start
 another workflow: it prevents loops. A push under your name starts the checks: the skill pushes an empty

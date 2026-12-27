@@ -25,6 +25,11 @@ Some linters need the project prepared first: dependencies installed, a file gen
 something done after the linters ran. `PRE_COMMANDS` and `POST_COMMANDS` run commands around the
 linters, inside the MegaLinter run.
 
+!!! info "When you need this"
+
+    When a linter needs something to exist before it runs, or a result must be used after the run. Most
+    repositories need neither.
+
 ## The situation
 
 mypy checks Patchwork's API, but it can not see the types of `requests` and `PyYAML` because they are

@@ -32,7 +32,7 @@ Maya asks that Patchwork's findings show up there, next to the other tools.
 
 ## Before you start
 
-- Lab 2.7 is done
+- Lab 2.8 is done
 
 ## Steps
 

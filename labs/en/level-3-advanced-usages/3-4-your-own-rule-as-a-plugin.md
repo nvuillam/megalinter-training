@@ -24,6 +24,11 @@ screenshots:
 Some rules belong to your team alone. A MegaLinter plugin adds a linter of your own, described in the
 same format as the built-in ones, and every repository that lists it runs it.
 
+!!! info "When you need this"
+
+    When your team has a rule that no existing linter knows. Look first at the rules you can configure in the
+    linters MegaLinter already has.
+
 ## The situation
 
 The hackathon left `HACKATHON-TODO` comments where the team cut corners. Maya wants none of them on
