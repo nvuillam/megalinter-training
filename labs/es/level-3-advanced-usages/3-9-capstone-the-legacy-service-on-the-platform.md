@@ -13,7 +13,7 @@ depends_on:
   reporters: []
   ci: [gitHubActions]
   docs: [custom-flavors, install-native]
-  hooks: [megalinter-native-incremental]
+  hooks: []
 screenshots:
   - annotated/agent/3-9-plan
   - annotated/agent/3-9-done
@@ -25,6 +25,11 @@ source_rev: "a7091d667800"
 El último laboratorio lo reúne todo en el servicio que más lo necesitaba. Usted decide los prompts: lo que
 cuenta es el resultado.
 
+!!! info "Cuándo lo necesita"
+
+    Cuando un repositorio tiene que usarlo todo a la vez. Pocos lo hacen: este laboratorio comprueba que
+    usted sabe combinar las piezas.
+
 ## La situación
 
 El equipo de Ravi se acostumbró a MegaLinter en `reviewer-stats` durante el despliegue progresivo. Ahora
@@ -32,7 +37,7 @@ quiere que sea como Patchwork: las reglas compartidas, la imagen rápida, los ho
 
 ## Antes de empezar
 
-- Los Laboratorios 3.1 a 2.11 están terminados
+- Los Laboratorios 3.1 a 3.8 están terminados
 
 ## Pasos
 
@@ -46,7 +51,7 @@ Objetivo: `reviewer-stats` en la configuración completa de la plataforma.
    al final:
     - su `.mega-linter.yml` extiende la configuración compartida
     - su workflow ejecuta su flavor personalizado (añada al flavor los linters que necesite si falta alguno)
-    - su `.pre-commit-config.yaml` tiene los hooks nativos de MegaLinter
+    - su `README.md` indica al equipo cómo instalar los git hooks de MegaLinter, y se ejecutan en su clon
     - `DISABLE_ERRORS_LINTERS` está vacío: cada error heredado está corregido, o justificado con un motivo.
       Solo `SPELL_LYCHEE`, que la configuración compartida deja como no bloqueante, puede quedarse
     - la última ejecución de MegaLinter en su rama `main` está en verde: desde el Laboratorio 3.8, los push
@@ -76,10 +81,10 @@ compruebe **(5)**:
 
 ## Ha terminado el curso
 
-Usted configuró MegaLinter con un agente, lo ajustó y lo desplegó en varios repositorios:
-configuración compartida, comprobaciones obligatorias, su propia regla, su propia imagen,
-observabilidad, sugerencias de IA, un despliegue progresivo en código heredado, diagnóstico de
-problemas, instrucciones para agentes y actualizaciones.
+Usted hizo que MegaLinter formara parte de cómo su equipo entrega con agentes de programación, lo ajustó, y
+luego fue más allá: configuración compartida, comprobaciones obligatorias en todas partes, su propia regla,
+su propia imagen, observabilidad y un despliegue progresivo en código heredado. En sus propios repositorios,
+empiece con el Nivel 1, ajuste con el Nivel 2 y tome del Nivel 3 solo lo que necesite.
 
 ## Si algo sale mal
 

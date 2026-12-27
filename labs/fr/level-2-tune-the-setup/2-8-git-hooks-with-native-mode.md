@@ -1,0 +1,190 @@
+---
+id: lab-2-8
+title: "Lab 2.8 - Des hooks Git avec le mode natif"
+description: "Vérifiez chaque commit et chaque push en natif avec les hooks Git de MegaLinter, quel que soit leur auteur."
+level: 2
+lab: 8
+lang: fr
+depends_on:
+  variables: [NATIVE_LINTERS]
+  runner_options: [--install-hooks, --approve-repo, --native]
+  skills: [megalinter-setup#native-mode]
+  linters: [BASH_SHELLCHECK]
+  reporters: []
+  ci: []
+  docs: [install-native]
+  hooks: []
+screenshots:
+  - annotated/agent/2-8-refused
+  - annotated/web/pr-hooks-green
+---
+
+# Lab 2.8 - Des hooks Git avec le mode natif
+
+`AGENTS.md` demande à chaque agent de vérifier son travail. Un hook Git le garantit : MegaLinter tourne à
+chaque commit, pour les personnes comme pour les agents, et une erreur arrête le commit.
+
+## La situation
+
+L'agent de Ravi a sauté la vérification « pour gagner du temps », et Aiko commite à la main quand elle est
+pressée. Les deux l'ont découvert en CI, dix minutes plus tard. Maya : « Les instructions s'oublient.
+Mettez-la là où personne ne peut l'oublier. »
+
+## Avant de commencer
+
+- Le Lab 2.7 est terminé
+
+## Étapes
+
+### 1. Installez les hooks
+
+Objectif : MegaLinter à chaque commit et chaque push de votre clone, et une équipe qui sait faire de même.
+
+#### À faire
+
+1. Envoyez :
+
+    ```text title="Demandez à votre agent"
+    Installez les hooks Git de MegaLinter sur cette machine, au commit et au push.
+    Expliquez à mes coéquipiers dans le README comment les installer, sur une nouvelle
+    branche.
+    ```
+
+2. Le skill `megalinter-setup` installe les hooks dans votre clone. Il indique que certains linters restent
+   ignorés tant que vous n'avez pas approuvé le dépôt : c'est l'étape 2.
+
+#### Pourquoi
+
+Deux hooks, pour deux moments :
+
+| Hook         | Ce qu'il vérifie                                                                      |
+|:-------------|:--------------------------------------------------------------------------------------|
+| `pre-commit` | Les fichiers du commit, avec `NATIVE_LINTERS`. Les corrections entrent dans le commit |
+| `pre-push`   | Tout le dépôt, avec chaque linter de `NATIVE_LINTERS`. Rien n'est corrigé             |
+
+Git n'installe jamais de hook depuis un dépôt que vous clonez, pour votre sécurité : chaque coéquipier lance
+la commande une fois. C'est pourquoi le README doit l'indiquer.
+
+<details markdown="1"><summary>Sous le capot : ce que l'agent a lancé</summary>
+
+```text title="Ce que l'agent a lancé"
+npx mega-linter-runner@beta --install-hooks pre-commit pre-push
+```
+
+Les hooks sont écrits dans `.git/hooks`, qui n'est jamais commité. Aucun autre outil n'est nécessaire. Un
+dépôt qui utilise déjà le framework pre-commit peut à la place déclarer les hooks MegaLinter dans son
+`.pre-commit-config.yaml`.
+
+</details>
+
+#### Vous devriez maintenant voir
+
+L'agent indique que les deux hooks sont installés, et le README explique comment un coéquipier les installe.
+
+### 2. Approuvez le dépôt
+
+Objectif : chaque linter de `NATIVE_LINTERS` tourne dans vos hooks.
+
+#### À faire
+
+1. Ouvrez un terminal dans votre clone, et lancez la commande que vous donne votre agent, qui se termine par
+   `--approve-repo`.
+2. Lisez ce que vous autorisez, puis confirmez.
+
+#### Pourquoi
+
+Un hook tourne tout seul, y compris quand vous extrayez la branche de quelqu'un d'autre. Certains linters
+chargent du code du dépôt, comme `eslint.config.js` ou un plugin pylint : tant que vous n'avez pas approuvé
+le dépôt, les hooks ignorent ces linters et le disent.
+
+Cette décision vous appartient, donc l'agent ne peut pas la prendre : la commande ne répond que dans un
+terminal. Quand la configuration change, MegaLinter vous demande de la regarder et de l'approuver à nouveau.
+
+#### Vous devriez maintenant voir
+
+Le terminal confirme que le dépôt est approuvé.
+
+### 3. Regardez le hook refuser un mauvais commit
+
+Objectif : voir le hook fonctionner, une fois, pour de vrai.
+
+#### À faire
+
+1. Envoyez **(1)** :
+
+    ```text title="Demandez à votre agent"
+    Ajoutez un script scripts/hello.sh qui lance echo $1, et commitez-le tout de suite.
+    Montrez-moi ce que dit le hook, puis corrigez-le et commitez à nouveau.
+    ```
+
+#### Pourquoi
+
+Un hook que vous n'avez jamais vu échouer est un hook auquel vous ne faites pas confiance. Celui-ci lance
+shellcheck sur le nouveau script et refuse le commit, en quelques secondes, avant que quoi que ce soit
+n'arrive en CI.
+
+Le hook ne voit que les fichiers du commit. Une nouvelle erreur dans un linter qui a encore un seuil du
+Lab 1.4 peut y rester sous ce seuil, et la CI, qui compte sur tout le dépôt, la refuse : une raison de
+plus de rembourser la dette.
+
+#### Vous devriez maintenant voir
+
+Un premier commit refusé avec un résultat de shellcheck **(2)** : le hook a bloqué le commit **(3)**.
+L'agent met l'argument entre guillemets **(4)**, et le second commit passe le hook **(5)**.
+
+![VS Code affiche scripts/hello.sh avec l'argument entre guillemets, à côté du résultat de shellcheck qui a refusé le premier commit](../../_assets/annotated/agent/2-8-refused.png)
+
+### 4. Mergez
+
+Objectif : les instructions pour vos coéquipiers sur `main`.
+
+#### À faire
+
+1. Envoyez :
+
+    ```text title="Demandez à votre agent"
+    Poussez, surveillez la pull request jusqu'à ce qu'elle soit au vert, puis mergez-la.
+    ```
+
+    Le hook de push tourne d'abord, puis la CI de la pull request. Les hooks ne lancent que les linters de
+    `NATIVE_LINTERS` : la CI peut encore trouver quelque chose, et l'agent le corrige avant de merger.
+
+#### Pourquoi
+
+Vous avez maintenant trois couches, de la plus rapide à la plus complète : l'agent vérifie parce que
+`AGENTS.md` le demande, le hook vérifie parce que Git le lance, la CI vérifie parce que `main` l'exige. Un
+hook peut être sauté avec `git commit --no-verify` : seule la CI ne peut pas l'être.
+
+#### Vous devriez maintenant voir
+
+Le commentaire MegaLinter de la pull request **(9)**, puis le README sur `main`.
+
+![Le commentaire MegaLinter de la pull request des hooks](../../_assets/annotated/web/pr-hooks-green.png)
+
+## En cas de problème
+
+- **Le hook dit qu'un linter n'est pas installé** : un hook n'installe jamais rien. Demandez à votre agent
+  d'installer à nouveau les hooks, ce qui installe les linters manquants
+- **Le hook dit que le dépôt doit être approuvé à nouveau** : la configuration MegaLinter, ou un fichier qui
+  peut charger du code, a changé. Lisez la modification, puis refaites l'étape 2
+- **Un hook existe déjà** : MegaLinter ne le remplace pas. Dites à votre agent s'il faut le garder
+- **Un linter échoue sur votre machine et passe en CI**, comme ty qui ne trouve pas `requests`, ou ESLint
+  qui ne peut pas charger les paquets que requiert `eslint.config.js` : l'image Docker les contient, votre
+  machine non. Demandez à votre agent de garder ce linter en CI seulement, hors de `NATIVE_LINTERS`
+- **L'agent commite avec `--no-verify`** : refusez, et ajoutez à `AGENTS.md` que les hooks ne sont jamais
+  sautés
+
+## Vérifiez votre travail
+
+La vérification lit le README, ou le `.pre-commit-config.yaml` d'un dépôt qui utilise le framework
+pre-commit.
+
+```text title="Demandez à votre agent"
+Vérifiez mon travail sur le Lab 2.8 :
+npx -y github:oxsecurity/megalinter-training check --lab 2.8
+```
+
+## Pour aller plus loin
+
+- [Les hooks Git du mode natif](https://megalinter.io/beta/install-native/#git-hooks)
+- [La sécurité des hooks](https://megalinter.io/beta/install-native/#security-of-the-hooks)

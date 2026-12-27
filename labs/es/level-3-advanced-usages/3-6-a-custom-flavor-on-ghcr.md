@@ -27,6 +27,11 @@ La imagen completa de MegaLinter contiene todos los linters de todos los lenguaj
 es su propia imagen con solo los linters que usa: más ligera de descargar, más rápida de arrancar,
 construida y publicada por un workflow.
 
+!!! info "Cuándo lo necesita"
+
+    Cuando la descarga de la imagen es una gran parte del tiempo de su CI, y ningún flavor oficial encaja.
+    A cambio, usted tiene una imagen que reconstruir y actualizar.
+
 ## La situación
 
 El Laboratorio 2.6 mostró que ningún flavor oficial cubre la mezcla de lenguajes de Patchwork. El equipo de

@@ -1,7 +1,7 @@
 ---
 id: lab-1-6
 title: "Lab 1.6 - Défi final : protégez main et livrez une fonctionnalité au vert"
-description: "Rendez la vérification MegaLinter obligatoire sur main, puis livrez une petite fonctionnalité via une pull request au vert."
+description: "Rendez les vérifications MegaLinter et Tests obligatoires sur main, puis regardez un agent livrer une petite fonctionnalité qu'il a vérifiée lui-même."
 level: 1
 lab: 6
 lang: fr
@@ -20,6 +20,7 @@ screenshots:
   - annotated/web/ruleset-checks
   - annotated/agent/1-6-feature-native
   - annotated/agent/1-6-feature
+  - annotated/web/pr-feature-comment
   - annotated/web/pr-feature-merged
   - annotated/web/pr-mergebox-red
   - annotated/agent/1-6-claim
@@ -30,8 +31,8 @@ source_rev: "b437b5bac961"
 # Lab 1.6 - Défi final : protégez main et livrez une fonctionnalité au vert
 
 Une vérification que personne n'est obligé de passer n'est qu'une suggestion. Ce lab fait de MegaLinter
-un passage obligé vers `main`, puis prouve que cela fonctionne avec une vraie modification, de la demande
-au merge.
+un passage obligé vers `main`, puis déroule tout le processus avec une vraie modification : vous demandez
+une fonctionnalité, et l'agent la vérifie avec MegaLinter sans qu'on le lui demande.
 
 ## La situation
 
@@ -41,13 +42,14 @@ MegaLinter.
 
 ## Avant de commencer
 
-- Le Lab 1.4 est terminé : `main` contient la configuration MegaLinter et est au vert
+- Le Lab 1.5 est terminé : `AGENTS.md` dit aux agents de vérifier leur travail avec MegaLinter, et `main`
+  est au vert
 
 ## Étapes
 
-### 1. Rendez la vérification MegaLinter obligatoire sur main
+### 1. Rendez les vérifications obligatoires sur main
 
-Objectif : GitHub refuse de merger une pull request dont la vérification MegaLinter a échoué.
+Objectif : GitHub refuse de merger une pull request dont la vérification des tests ou de MegaLinter a échoué.
 
 #### À faire
 
@@ -62,7 +64,7 @@ Objectif : GitHub refuse de merger une pull request dont la vérification MegaLi
     ![Le formulaire du nouveau ruleset de branche : le nom main, le statut Active, et la branche par défaut comme cible](../../_assets/annotated/web/ruleset-new.png)
 
 3. Cochez **Require status checks to pass** **(8)**, cliquez sur **Add checks** **(9)**, tapez `MegaLinter` et
-   sélectionnez-le **(10)**.
+   sélectionnez-le **(10)**. Faites de même avec `Tests`.
 
     ![Require status checks to pass coché, et la liste Add checks qui propose MegaLinter pour la recherche MegaLinter](../../_assets/annotated/web/ruleset-checks.png)
 
@@ -71,8 +73,8 @@ Objectif : GitHub refuse de merger une pull request dont la vérification MegaLi
 #### Pourquoi
 
 Un ruleset est la façon dont une équipe dit « cette vérification est le passage obligé ». Il s'applique de
-la même façon à vous, à vos coéquipiers et à leurs agents. La vérification est retrouvée par son nom,
-`MegaLinter`, qui est le nom du job dans votre workflow.
+la même façon à vous, à vos coéquipiers et à leurs agents. Une vérification est retrouvée par son nom,
+qui est le nom de son job dans le workflow.
 
 #### Vous devriez maintenant voir
 
@@ -80,42 +82,64 @@ la même façon à vous, à vos coéquipiers et à leurs agents. La vérificatio
 
 ### 2. Livrez la fonctionnalité avec votre agent
 
-Objectif : une fonctionnalité mergée via une pull request au vert.
+Objectif : une fonctionnalité que l'agent vérifie lui-même, jusqu'à une pull request au vert.
 
 #### À faire
 
-1. Envoyez **(1)** :
+1. Ouvrez une **nouvelle session** de votre agent dans le clone : il lit `AGENTS.md` au démarrage d'une
+   session.
+2. Envoyez **(1)**. La demande ne parle pas de MegaLinter :
 
     ```text title="Demandez à votre agent"
-    Faites en sorte que l'API Patchwork accepte un nombre optionnel de relecteurs à suggérer (3 par
-    défaut), avec un test. Vérifiez-le avec MegaLinter sur ma machine, livrez-le dans une pull request,
-    et dites-moi quand MegaLinter est au vert.
+    Faites en sorte que l'API Patchwork accepte un nombre optionnel de relecteurs à
+    suggérer (3 par défaut), avec un test. Livrez-le dans une pull request.
     ```
 
-    L'agent écrit la modification et son test, puis lance la vérification native avec un sous-agent
-    d'exécution **(2)** :
+    L'agent écrit la modification et son test, puis lance MegaLinter sur votre machine **(2)**, parce que
+    `AGENTS.md` le demande :
 
     ![Claude Code écrit la modification et ses tests, puis lance MegaLinter en natif avec un sous-agent d'exécution](../../_assets/annotated/agent/1-6-feature-native.png)
 
-    Il ouvre la pull request, et un sous-agent de surveillance suit la CI jusqu'à ce que l'agent l'annonce
-    au vert **(3)**, avec la dette acceptée inchangée **(4)** :
+    Il ouvre la pull request et rend compte de ce qu'il a vérifié **(3)**, avec la dette acceptée inchangée
+    **(4)**. S'il n'a pas attendu la CI, demandez-lui de vous prévenir quand les vérifications sont vertes :
 
     ![VS Code montre le nouveau paramètre count de scoring.py à côté du rapport de Claude Code : MegaLinter au vert sur la pull request, la dette inchangée](../../_assets/annotated/agent/1-6-feature.png)
 
-2. Quand la vérification est verte, mergez la pull request.
-
 #### Pourquoi
 
-C'est la boucle que vous utiliserez tous les jours : l'agent écrit, la vérification native répond en
-quelques secondes, la CI confirme avec tous les linters, le ruleset garantit que rien ne saute la dernière
-étape. La dette que vous avez acceptée au Lab 1.4 ne peut pas grossir non plus : une erreur de plus dans un
-linter qui a un seuil fait échouer la vérification.
+Vous avez demandé une fonctionnalité, pas une vérification : c'est le dépôt qui l'a demandée. Chaque agent
+de l'équipe fait désormais de même, quelle que soit sa marque et quel que soit l'auteur du prompt.
 
 #### Vous devriez maintenant voir
 
-La pull request mergée **(5)** avec une vérification **MegaLinter** verte. Quand la vérification est rouge,
-le ruleset marque la vérification **MegaLinter** comme **Required** **(6)** et le bouton
-**Merge pull request** reste gris **(7)**.
+Une pull request avec la modification et son test, et dans la session de votre agent, une exécution de
+MegaLinter avant la pull request.
+
+### 3. Relisez et mergez
+
+Objectif : décider à partir de la seule pull request, comme le fait un relecteur.
+
+#### À faire
+
+1. Ouvrez la pull request, et lisez le commentaire de MegaLinter : le verdict **(5)**, puis les linters avec
+   une dette acceptée **(6)**.
+
+    ![Le commentaire MegaLinter de la pull request de la fonctionnalité : succès avec des avertissements, et un linter sous son maximum d'erreurs](../../_assets/annotated/web/pr-feature-comment.png)
+
+2. Quand les deux vérifications sont vertes, mergez la pull request.
+
+#### Pourquoi
+
+C'est le processus que vous utiliserez tous les jours : l'agent écrit, la vérification native répond en
+quelques secondes, la CI confirme avec tous les linters, le commentaire informe le relecteur, et le ruleset
+garantit que rien ne saute la dernière étape. La dette du Lab 1.4 ne peut pas grossir non plus : une erreur
+de plus dans un linter qui a un seuil fait échouer la vérification.
+
+#### Vous devriez maintenant voir
+
+La pull request mergée **(7)** avec les vérifications **Tests** et **MegaLinter** vertes. Quand une
+vérification est rouge, le ruleset marque la vérification **MegaLinter** comme **Required** **(8)** et le
+bouton **Merge pull request** reste gris **(9)**.
 
 ![La pull request de la fonctionnalité, marquée Merged](../../_assets/annotated/web/pr-feature-merged.png)
 
@@ -123,13 +147,17 @@ le ruleset marque la vérification **MegaLinter** comme **Required** **(6)** et 
 
 ## Vous avez terminé le Niveau 1
 
-Vous avez mis MegaLinter en place en CI et en natif avec votre agent, atteint un état de référence au vert
-sans rien cacher, accepté le reste comme une dette qui ne peut pas grossir, et fait de MegaLinter le
-passage obligé vers `main`. Le Niveau 2 rembourse cette dette.
+MegaLinter fait partie de la façon dont Patchwork est livré. Les agents vérifient leur travail sur la
+machine, chaque pull request montre le résultat à l'équipe, et `main` n'accepte que le vert. Rien n'est
+caché : le reste est écrit comme une dette qui ne peut pas grossir. Le Niveau 2 rembourse cette dette, et
+ajuste la configuration.
 
 ## En cas de problème
 
-- **`MegaLinter` n'apparaît pas dans Add checks** : GitHub ne propose que les vérifications exécutées ces
+- **L'agent n'a pas lancé MegaLinter avant la pull request** : vérifiez que vous avez ouvert une nouvelle
+  session, et que `AGENTS.md` est mergé sur la branche depuis laquelle vous travaillez. Puis demandez « as-tu
+  suivi AGENTS.md ? »
+- **`MegaLinter` ou `Tests` n'apparaît pas dans Add checks** : GitHub ne propose que les vérifications exécutées ces
   derniers jours. Poussez n'importe quel commit sur une pull request pour la lancer, puis réessayez
 - **Le bouton Merge pull request est vert alors que MegaLinter a échoué** : le ruleset n'est pas Active, ou cible
   une autre branche

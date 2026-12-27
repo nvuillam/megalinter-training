@@ -236,7 +236,7 @@
       "frozen": "The fork already has a ruleset named main, so GitHub refuses the name in this form: rename it (gh api -X PUT repos/<fork>/rulesets/<id> -f name=main-gate) for the capture, then back to main"
     },
     "web/pr-mergebox-green.png": {
-      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/1",
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/{{SETUP_PR}}",
       "steps": [
         {
           "wait": "[data-testid='mergebox-partial']"
@@ -313,7 +313,7 @@
       "frozen": "Pull request #3 of the fork (branch reviewer-log, a log line using an undefined name so that MegaLinter fails) was opened for this capture and closed after it: reopen such a pull request to capture again"
     },
     "web/pr-setup-merged.png": {
-      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/1",
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/{{SETUP_PR}}",
       "clip": {
         "x": 50,
         "y": 112,
@@ -328,7 +328,7 @@
       ]
     },
     "web/pr-setup-success.png": {
-      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/1",
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/{{SETUP_PR}}",
       "steps": [
         {
           "scrollTop": "xpath=//h2[contains(.,'MegaLinter analysis')]"
@@ -355,7 +355,7 @@
       ]
     },
     "web/pr-feature-merged.png": {
-      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/2",
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/{{FEATURE_PR}}",
       "clip": {
         "x": 50,
         "y": 112,
@@ -406,7 +406,7 @@
     },
     "web/pr-setup-error.png": {
       "frozen": "Lab 1.3 step 5: the setup pull request of a fresh fork, before Lab 1.4 makes MegaLinter pass",
-      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/1",
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/{{SETUP_PR}}",
       "steps": [
         {
           "scrollTop": "xpath=//h2[contains(.,'MegaLinter analysis')]"
@@ -435,11 +435,12 @@
         },
         {
           "n": 7,
-          "selector": "xpath=(//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='bash-exec']]"
+          "selector": "xpath=(//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='markdownlint']]"
         },
         {
           "n": 8,
-          "selector": "xpath=(//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='zizmor']]/td[5]//a"
+          "selector": "xpath=(//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='hadolint']]/td[5]//a",
+          "place": "before"
         }
       ]
     },

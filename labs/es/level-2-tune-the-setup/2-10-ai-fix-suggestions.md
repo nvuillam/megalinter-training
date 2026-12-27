@@ -19,7 +19,7 @@ source_rev: "8a2f6d8646e6"
 
 # Laboratorio 2.10 - Sugerencias de corrección por IA en los comentarios de pull request
 
-No todos los compañeros trabajan con un agente de programación. El LLM advisor añade una sugerencia de
+No todos los colaboradores trabajan con un agente de programación. El LLM advisor añade una sugerencia de
 corrección para cada error directamente en el comentario de MegaLinter de la pull request, para que
 cualquiera que lo lea sepa qué cambiar.
 
@@ -31,7 +31,7 @@ los errores.
 
 ## Antes de empezar
 
-- El Laboratorio 3.7 está terminado
+- El Laboratorio 2.9 está terminado
 - Una cuenta de Google, para crear una clave gratuita en [Google AI Studio](https://aistudio.google.com/apikey)
 
 ## Pasos
@@ -86,8 +86,9 @@ Objetivo: un comentario de pull request con sugerencias de IA.
 1. Envíe:
 
     ```text title="Pídale a su agente"
-    En esa rama, añada a propósito una variable sin usar en la API y abra una pull
-    request. Avíseme cuando se publique el comentario de MegaLinter.
+    En esa rama, añada a propósito una variable sin usar en la API, sin comprobarla en
+    mi máquina: quiero ver la sugerencia. Abra una pull request, y avíseme cuando se
+    publique el comentario de MegaLinter.
     ```
 
 2. Lea el comentario: debajo de los errores, una sección **AI-Powered Fix Suggestions**.

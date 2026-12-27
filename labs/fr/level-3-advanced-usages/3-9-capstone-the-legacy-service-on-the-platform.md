@@ -13,7 +13,7 @@ depends_on:
   reporters: []
   ci: [gitHubActions]
   docs: [custom-flavors, install-native]
-  hooks: [megalinter-native-incremental]
+  hooks: []
 screenshots:
   - annotated/agent/3-9-plan
   - annotated/agent/3-9-done
@@ -25,6 +25,11 @@ source_rev: "a7091d667800"
 Le dernier lab rassemble tout sur le service qui en avait le plus besoin. C'est vous qui décidez des
 prompts : seul le résultat compte.
 
+!!! info "Quand vous en avez besoin"
+
+    Quand un dépôt doit tout utiliser à la fois. Peu le font : ce lab vérifie que vous savez combiner les
+    pièces.
+
 ## La situation
 
 Pendant le déploiement progressif, l'équipe de Ravi s'est habituée à MegaLinter sur `reviewer-stats`.
@@ -33,7 +38,7 @@ hooks, et plus aucune dette.
 
 ## Avant de commencer
 
-- Les Labs 3.1 à 2.11 sont terminés
+- Les Labs 3.1 à 3.8 sont terminés
 
 ## Étapes
 
@@ -47,7 +52,8 @@ Objectif : `reviewer-stats` sur toute la configuration plateforme.
    être vrai à la fin :
     - son `.mega-linter.yml` étend la configuration partagée
     - son workflow exécute votre flavor personnalisée (ajoutez à la flavor les linters dont il a besoin s'il en manque)
-    - son `.pre-commit-config.yaml` contient les hooks natifs de MegaLinter
+    - son `README.md` dit à l'équipe comment installer les hooks Git de MegaLinter, et ils tournent dans votre
+      clone
     - `DISABLE_ERRORS_LINTERS` est vide : chaque erreur historique est corrigée, ou justifiée par une raison.
       Seul `SPELL_LYCHEE`, que la configuration partagée laisse non bloquant, peut rester
     - la dernière exécution de MegaLinter sur sa branche `main` est au vert : depuis le Lab 3.8, les pushs sur
@@ -76,10 +82,11 @@ a ajoutées avec leurs raisons **(4)**, et ce que le lint n'a pas pu prouver, à
 
 ## Vous avez terminé le cours
 
-Vous avez installé MegaLinter avec un agent, vous l'avez ajusté, et vous l'avez déployé sur plusieurs
-dépôts : configuration partagée, checks obligatoires, votre propre règle, votre propre image,
-observabilité, suggestions par IA, déploiement progressif sur du code historique, dépannage,
-instructions pour les agents et mises à jour.
+Vous avez fait de MegaLinter une étape de la façon dont votre équipe livre avec des agents de code, vous
+l'avez ajusté, puis vous êtes allé plus loin : configuration partagée, checks obligatoires partout, votre
+propre règle, votre propre image, observabilité et déploiement progressif sur du code historique. Dans vos
+propres dépôts, commencez par le Niveau 1, ajustez avec le Niveau 2, et ne prenez du Niveau 3 que ce dont
+vous avez besoin.
 
 ## En cas de problème
 

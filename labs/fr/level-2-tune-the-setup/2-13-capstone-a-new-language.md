@@ -13,7 +13,7 @@ depends_on:
   reporters: [GitHubComment]
   ci: [gitHubActions]
   docs: [config-linters]
-  hooks: [megalinter-native-incremental]
+  hooks: []
 screenshots:
   - annotated/web/pr-go-errors
   - annotated/agent/2-13-fixes
@@ -37,7 +37,7 @@ request.
 
 ## Avant de commencer
 
-- Les Labs 2.1 à 2.6 sont terminés
+- Les Labs 2.1 à 2.12 sont terminés
 
 ## Étapes
 
@@ -94,8 +94,9 @@ dette que vous n'en avez trouvé.
 Par exemple, avec ce prompt **(5)** :
 
 ```text title="Demandez à votre agent"
-Mettez la pull request de Ravi au vert, puis mergez-la. Corrigez ou justifiez chaque résultat Go,
-gardez les linters Go actifs, faites tourner les plus rapides en local, et ne laissez aucun seuil.
+Mettez la pull request de Ravi au vert, puis mergez-la. Corrigez ou
+justifiez chaque résultat Go, gardez les linters Go actifs, faites tourner les plus
+rapides en local, et ne laissez aucun seuil.
 ```
 
 L'agent corrige chaque résultat et explique comment, un par un **(6)** : la correction du résultat
@@ -124,9 +125,11 @@ Les clés à lire :
 ## Vous avez terminé le Niveau 2
 
 Vous avez réglé ce qui tourne où, exclu ce qui n'est pas à vous, configuré au lieu de désactiver, traité
-les secrets et les dépendances vulnérables, laissé MegaLinter corriger le formatage, envoyé les rapports
-là où l'équipe regarde, et rendu le retour rapide : au commit et en CI. Et la dette acceptée au Niveau 1
-est remboursée.
+les secrets et les dépendances vulnérables, laissé MegaLinter corriger le formatage, vérifié chaque commit,
+envoyé les rapports là où l'équipe regarde, ajouté des suggestions par IA, automatisé les mises à jour et
+réparé une configuration cassée. Et la dette acceptée au Niveau 1 est remboursée.
+
+Cette configuration est complète pour un dépôt. Le Niveau 3 montre ce que MegaLinter offre au-delà.
 
 ## En cas de problème
 

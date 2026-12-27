@@ -25,6 +25,11 @@ Patchwork va a tener hermanos: un cliente de línea de comandos y un servicio he
 mismos ajustes en cada repositorio obliga a corregir cada copia para siempre. Este laboratorio reúne los
 ajustes compartidos en un solo lugar.
 
+!!! info "Cuándo lo necesita"
+
+    Cuando varios repositorios deban seguir las mismas reglas. Con un solo repositorio, deje todo en su
+    `.mega-linter.yml`.
+
 ## La situación
 
 Maya lo ha nombrado responsable de la calidad del código de todos los repositorios de Patchwork. La regla
@@ -33,7 +38,9 @@ del equipo viven en un repositorio de configuración, y cada proyecto solo indic
 
 ## Antes de empezar
 
-- El Nivel 2 está terminado
+- El Nivel 2 está terminado. El Nivel 3 muestra funciones opcionales, que pocos repositorios necesitan todas
+  a la vez: usted hace cada laboratorio para saber qué aporta cada uno, y luego elige para sus propios
+  repositorios
 
 ## Pasos
 

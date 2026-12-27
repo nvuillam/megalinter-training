@@ -28,6 +28,11 @@ comprobación bloqueante detiene al equipo durante semanas; activarlo como simpl
 Este laboratorio no hace ninguna de las dos cosas: los linters que ya están limpios bloquean de inmediato,
 y la deuda de los demás se salda de uno en uno.
 
+!!! info "Cuándo lo necesita"
+
+    Cuando MegaLinter llega a un código antiguo que un equipo cambia cada día, y la línea base en verde del
+    Laboratorio 1.4 está fuera de alcance.
+
 ## La situación
 
 El equipo de plataforma de Ravi es responsable de `reviewer-stats`, un servicio más antiguo que Patchwork

@@ -26,6 +26,11 @@ Au Lab 1.6, vous avez créé un ruleset en cliquant, pour un dépôt. Une platef
 règle doit être la même partout : ce lab la fait écrire par votre agent via l'API GitHub, puis fait
 entrer les corrections de la CLI derrière elle.
 
+!!! info "Quand vous en avez besoin"
+
+    Quand le même check obligatoire doit exister sur de nombreux dépôts. Pour un ou deux, les clics du
+    Lab 1.6 suffisent.
+
 ## La situation
 
 Kwame veut que la CLI garde le niveau de Patchwork sans que personne n'ait à surveiller : « Si

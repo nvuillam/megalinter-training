@@ -26,6 +26,11 @@ En el Laboratorio 1.6 creó un ruleset con clics, para un repositorio. Una plata
 regla debe ser la misma en todos: este laboratorio hace que su agente la escriba con la API de GitHub, y
 luego integra las correcciones de la CLI detrás de ella.
 
+!!! info "Cuándo lo necesita"
+
+    Cuando la misma comprobación obligatoria debe existir en muchos repositorios. Para uno o dos, bastan los
+    clics del Laboratorio 1.6.
+
 ## La situación
 
 Kwame quiere que la CLI mantenga el nivel de Patchwork sin que nadie tenga que vigilarlo: "Si MegaLinter

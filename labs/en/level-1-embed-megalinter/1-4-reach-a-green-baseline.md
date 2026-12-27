@@ -74,8 +74,8 @@ dependencies, the deploy script...
 
 ![Claude Code gets the CI results from a watcher sub-agent, then lists the real problems in a table](../../_assets/annotated/agent/1-4-report.png)
 
-A few are false positives to handle in the configuration **(4)**, such as `assert` in the tests, or zizmor
-failing to reach GitHub. The agent may also point at problems no linter reported.
+A few are false positives to handle in the configuration **(4)**, such as `assert` in the tests, or the
+words of the project that cspell does not know. The agent may also point at problems no linter reported.
 
 ![The second part of the agent's answer: the likely false positives, each with the narrowest fix](../../_assets/annotated/agent/1-4-report-fp.png)
 
@@ -187,7 +187,7 @@ Goal: the remaining findings written down, and unable to grow.
 
 2. The agent asks before it writes anything **(2)**, one tab per decision:
 
-    ![Claude Code asks two questions: how to clear zizmor, a security linter it will not accept as debt, and whether to commit and push](../../_assets/annotated/agent/1-4-debt-question.png)
+    ![Claude Code asks two questions: which error counts to use, and whether you accept the debt policy, which leaves every security linter out](../../_assets/annotated/agent/1-4-debt-question.png)
 
     Answer with these rules:
     - **Accept**: `<LINTER_KEY>_DISABLE_ERRORS_IF_LESS_THAN` for each linter still in error, set to its current
@@ -197,9 +197,10 @@ Goal: the remaining findings written down, and unable to grow.
     - **Refuse**: `DISABLE_LINTERS` or `DISABLE`. They hide the linter: its findings disappear from the
       report, and nobody pays that debt back
     - **Refuse**: any debt on a security linter (bandit, checkov, zizmor, the secret and dependency
-      scanners). A security finding is fixed today, never accepted: the badge audit refuses it. For
-      zizmor's `unpinned-uses` on the workflow, answer **pin the actions to commit SHAs**
-    - **Commit and push**: only CI runs every linter, so it gives the exact counts
+      scanners). A security finding is fixed today, never accepted: the badge audit refuses it
+    - **Push, and use the counts of CI**: only CI runs every linter, so it gives the exact counts
+    - **A finding that makes no sense here**, such as Trivy asking for a `HEALTHCHECK` in an image that runs
+      one command and stops: accept an exception for this rule only, with its reason
 
 #### Why
 
@@ -276,6 +277,12 @@ Goal: MegaLinter green in CI, and the setup on `main`.
 
     ![The merge box of a pull request: All checks have passed, and the green Merge pull request button](../../_assets/annotated/web/pr-mergebox-green.png)
 
+3. Your agent does not see what you do on GitHub. Tell it:
+
+    ```text title="Ask your agent"
+    I merged the pull request: go back to an up to date main.
+    ```
+
 #### Why
 
 CI runs every linter, not only the native ones: spell checking, link checking and the scanners only run
@@ -309,9 +316,13 @@ default (`FORMATTERS_DISABLE_ERRORS`). Level 2 pays all of it back.
 - **zizmor reports `unpinned-uses` in the MegaLinter workflow**: ask your agent to pin every action to a
   commit SHA, with the version in a comment. `oxsecurity/megalinter` pinned to the commit of its `beta`
   tag still runs the `megalinter:beta` image: the course keeps following the beta
+- **v8r fails with an error `503`, or another linter on a download**: a website did not answer. It is not a
+  finding: ask your agent to run the failed job again
 - **The pull request has no check after a "[MegaLinter] Apply linters fixes" commit**: GitHub does not run
   workflows on a commit pushed by a workflow. Ask your agent to push an empty commit, or re-run the
   workflow from the Actions tab
+- **CI is red again after the thresholds**: normal, it can take two or three pushes. CI counts errors that
+  your machine does not, and the agent adjusts the last linters from its report
 - **CI fails on a linter that passed natively**: normal, CI runs more linters. Read the comment on the
   pull request
 

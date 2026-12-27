@@ -98,16 +98,21 @@ export class Evidence {
     return this.once(`checks:${id}:${sha}`, () => this.gh.checkRuns(this.login, this.repoName(id), sha));
   }
 
-  // "green" = MegaLinter ran on this commit and succeeded
+  // "green" = MegaLinter ran on this commit and succeeded. The workflow runs twice on the commit of a pull
+  // request (push and pull_request): one success proves the code, and the other run can still be running, or
+  // have failed on a network error
   async megalinterStatus(id, sha) {
     const runs = (await this.checkRuns(id, sha)).filter((run) => MEGALINTER_CHECK.test(run.name));
     if (runs.length === 0) {
       return "none";
     }
+    if (runs.some((run) => run.conclusion === "success")) {
+      return "success";
+    }
     if (runs.some((run) => run.status !== "completed")) {
       return "running";
     }
-    return runs.every((run) => ["success", "neutral", "skipped"].includes(run.conclusion)) ? "success" : "failure";
+    return runs.every((run) => ["neutral", "skipped"].includes(run.conclusion)) ? "success" : "failure";
   }
 
   async greenMergedPulls(id = "patchwork", filter = () => true) {

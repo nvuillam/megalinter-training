@@ -28,6 +28,11 @@ check bloquant arrête l'équipe pendant des semaines ; l'activer en simple aver
 Ce lab ne fait ni l'un ni l'autre : les linters déjà propres bloquent tout de suite, et les autres
 sont remboursés un par un.
 
+!!! info "Quand vous en avez besoin"
+
+    Quand MegaLinter arrive sur du vieux code qu'une équipe modifie chaque jour, et que l'état de référence
+    au vert du Lab 1.4 est hors de portée.
+
 ## La situation
 
 L'équipe plateforme de Ravi possède `reviewer-stats`, un service plus ancien que Patchwork qui calcule

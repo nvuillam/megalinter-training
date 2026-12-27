@@ -33,7 +33,7 @@ Maya veut que les formateurs tranchent, en CI, pour tout le monde.
 
 ## Avant de commencer
 
-- Le Lab 2.5 est terminé : le travail des coéquipiers est sur `main`, au vert
+- Le Lab 2.6 est terminé
 
 ## Étapes
 
@@ -112,8 +112,8 @@ Objectif : un commit de correction fait par MegaLinter, mergé.
 
     ```text title="Demandez à votre agent"
     Sur une nouvelle branche, ajoutez exprès une fonction Python mal formatée dans
-    api/patchwork/format.py, sans lancer les formateurs. Ouvrez une pull request et
-    surveillez-la jusqu'à ce qu'elle soit au vert.
+    api/patchwork/format.py. Ne la vérifiez pas sur ma machine : je veux voir la CI la
+    corriger. Ouvrez une pull request et surveillez-la jusqu'à ce qu'elle soit au vert.
     ```
 
 2. Ouvrez la pull request, onglet **Commits** : après votre commit **(6)**, MegaLinter pousse un commit
@@ -126,6 +126,9 @@ Objectif : un commit de correction fait par MegaLinter, mergé.
 3. Mergez la pull request quand elle est au vert.
 
 #### Pourquoi
+
+Le prompt suspend la règle de `AGENTS.md` : avec elle, votre agent formaterait le fichier avant que la CI
+ne le voie.
 
 Le commit poussé par MegaLinter utilise le jeton du workflow lui-même, et GitHub ne laisse jamais ce
 jeton lancer un autre workflow : cela évite les boucles. Un push sous votre nom lance les vérifications :

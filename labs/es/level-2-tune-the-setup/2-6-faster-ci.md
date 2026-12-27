@@ -35,7 +35,7 @@ se analiza en cada push. El equipo hace push a menudo. Maya pide una respuesta m
 
 ## Antes de empezar
 
-- El Laboratorio 2.8 está terminado
+- El Laboratorio 2.5 está terminado: el trabajo de los compañeros de equipo está en `main`, en verde
 
 ## Pasos
 

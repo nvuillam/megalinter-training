@@ -25,6 +25,11 @@ Patchwork va bientôt avoir des petits frères : un client en ligne de commande 
 Copier les mêmes réglages dans chaque dépôt, c'est corriger chaque copie pour toujours. Ce lab met les
 réglages partagés au même endroit.
 
+!!! info "Quand vous en avez besoin"
+
+    Quand plusieurs dépôts doivent suivre les mêmes règles. Avec un seul dépôt, gardez tout dans son
+    `.mega-linter.yml`.
+
 ## La situation
 
 Maya vous a confié la qualité du code de tous les dépôts Patchwork. La règle de l'équipe plateforme est
@@ -33,7 +38,9 @@ un dépôt de configuration, et chaque projet ne dit que ce qui lui est propre.
 
 ## Avant de commencer
 
-- Le Niveau 2 est terminé
+- Le Niveau 2 est terminé. Le Niveau 3 montre des fonctionnalités optionnelles, que peu de dépôts utilisent
+  toutes ensemble : vous faites chaque lab pour savoir ce que chacune apporte, puis vous choisissez pour vos
+  propres dépôts
 
 ## Étapes
 

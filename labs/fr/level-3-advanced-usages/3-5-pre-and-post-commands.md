@@ -26,6 +26,11 @@ Certains linters ont besoin que le projet soit préparé d'abord : dépendances 
 généré. Certaines équipes veulent faire quelque chose une fois les linters passés. `PRE_COMMANDS` et
 `POST_COMMANDS` lancent des commandes autour des linters, au sein de l'exécution de MegaLinter.
 
+!!! info "Quand vous en avez besoin"
+
+    Quand un linter a besoin que quelque chose existe avant de tourner, ou qu'un résultat doit servir après
+    l'exécution. La plupart des dépôts n'ont besoin ni de l'un ni de l'autre.
+
 ## La situation
 
 mypy vérifie l'API de Patchwork, mais il ne voit pas les types de `requests` et `PyYAML` car ils ne

@@ -23,6 +23,11 @@ El informe de un repositorio responde a "¿está limpia esta pull request?". Qui
 necesita saber "¿cómo están todos nuestros repositorios, y va mejorando?". MegaLinter envía cada ejecución
 a una plataforma de observabilidad e incluye dashboards listos para usar.
 
+!!! info "Cuándo lo necesita"
+
+    Cuando alguien sigue la calidad de varios repositorios a lo largo del tiempo. Para un solo repositorio,
+    bastan el comentario de la pull request y la pestaña Security.
+
 ## La situación
 
 Maya presenta la calidad del código a la dirección cada mes. Quiere un solo dashboard para todos los

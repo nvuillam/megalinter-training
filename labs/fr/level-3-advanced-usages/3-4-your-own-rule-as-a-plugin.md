@@ -25,6 +25,11 @@ source_rev: "0e2810d43df3"
 Certaines règles n'appartiennent qu'à votre équipe. Un plugin MegaLinter ajoute votre propre linter,
 décrit dans le même format que les linters intégrés, et chaque dépôt qui le liste le lance.
 
+!!! info "Quand vous en avez besoin"
+
+    Quand votre équipe a une règle qu'aucun linter existant ne connaît. Regardez d'abord les règles que
+    vous pouvez configurer dans les linters que MegaLinter contient déjà.
+
 ## La situation
 
 Le hackathon a laissé des commentaires `HACKATHON-TODO` là où l'équipe a pris des raccourcis. Maya

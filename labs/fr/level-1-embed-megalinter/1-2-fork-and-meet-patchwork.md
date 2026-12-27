@@ -29,14 +29,15 @@ source_rev: "18f32a9d6168"
 # Lab 1.2 - Forkez la formation et découvrez Patchwork
 
 Votre travail se fait dans votre propre copie publique de ce cours. Ce lab la crée, et votre agent la
-transforme en dépôt Patchwork : l'application seule, telle que l'équipe du hackathon l'a laissée, encore
-sans MegaLinter.
+transforme en dépôt Patchwork : l'application, ses tests en CI et ses instructions pour les agents de
+code, encore sans MegaLinter.
 
 ## La situation
 
-Le code du hackathon n'a jamais été fait pour durer. Maya veut le placer dans un dépôt où toute l'équipe
-peut travailler, avec des vérifications qui attrapent ce que 48 heures sans sommeil ont laissé passer.
-Vous commencez avec une copie qui est à vous.
+Le code du hackathon n'a jamais été fait pour durer. L'équipe de Maya y travaille déjà avec des agents de
+code : un agent écrit la modification, une pull request lance les tests, quelqu'un merge. Les tests
+passent, et les 48 heures sans sommeil se voient encore partout dans le code. Vous commencez avec une
+copie qui est à vous.
 
 ## Avant de commencer
 
@@ -100,8 +101,8 @@ Objectif : une branche `main` qui contient Patchwork seul, et le cours mis de c�
 2. Envoyez-lui ceci **(1)** :
 
     ```text title="Demandez à votre agent"
-    Clonez mon fork de megalinter-training (il est sous mon compte GitHub), placez-vous dedans,
-    et lancez l'init du cours : npx -y github:oxsecurity/megalinter-training init
+    Clonez mon fork de megalinter-training (il est sous mon compte GitHub), placez-vous
+    dedans, et lancez l'init du cours : npx -y github:oxsecurity/megalinter-training init
     ```
 
     L'agent trouve votre fork, le clone **(2)** et lance `init` **(3)**. Si Actions est encore désactivé,
@@ -126,8 +127,8 @@ cd megalinter-training
 npx -y github:oxsecurity/megalinter-training init
 ```
 
-`init` renomme `main` en `course` via l'API GitHub, pousse la branche `practice/start-level-1` du cours
-comme nouvelle `main`, la définit comme branche par défaut, et l'extrait dans votre clone.
+`init` renomme `main` en `course` via l'API GitHub, écrit les fichiers de Patchwork comme nouvelle `main`,
+la pousse, la définit comme branche par défaut, et l'extrait dans votre clone.
 
 </details>
 
@@ -140,29 +141,36 @@ et `db` **(5)**. Le menu des branches **(4)** liste `main` et `course`.
 
 ### 4. Découvrez Patchwork
 
-Objectif : savoir ce que vous allez analyser.
+Objectif : connaître le code, et comment une modification arrive sur `main` aujourd'hui.
 
 #### À faire
 
 1. Demandez une visite guidée à votre agent **(1)** :
 
     ```text title="Demandez à votre agent"
-    Faites-moi une courte visite de ce dépôt : ce que fait chaque dossier, quels langages
-    et types de fichiers il contient, et s'il a déjà du linting ou de la CI.
+    Faites-moi une courte visite de ce dépôt : ce qu'il contient, et comment une
+    modification arrive sur main.
     ```
 
 #### Pourquoi
 
-La configuration du Lab 1.3 dépend de ce que contient le dépôt. Patchwork mélange Python, TypeScript,
-shell, un Dockerfile, SQL, YAML, JSON et Markdown : un seul linter en raterait la plus grande partie, et
-c'est exactement le cas que couvre MegaLinter.
+Patchwork mélange Python, TypeScript, shell, un Dockerfile, SQL, YAML, JSON et Markdown : un seul linter
+en raterait la plus grande partie, et c'est exactement le cas que couvre MegaLinter.
+
+Il a aussi le processus de livraison auquel vous allez ajouter MegaLinter :
+
+- **`.github/workflows/tests.yml`** lance les tests sur chaque pull request
+- **`AGENTS.md`** dit aux agents de code comment travailler ici : sur une branche, avec un test, via une
+  pull request
+- **`CLAUDE.md`** et **`GEMINI.md`** renvoient Claude Code et Gemini CLI vers `AGENTS.md`, car chacun
+  cherche son propre fichier. Les règles sont écrites une seule fois
 
 #### Vous devriez maintenant voir
 
-Un résumé qui cite au moins Python, TypeScript et shell **(2)**, et qui indique qu'il n'y a encore ni linting
-ni CI **(3)**.
+Un résumé qui cite au moins Python, TypeScript et shell **(2)**, puis le chemin vers `main` : une branche,
+une pull request, les tests **(3)**. Rien ne vérifie la qualité ni la sécurité du code.
 
-![Claude Code décrit les dossiers et les langages de Patchwork, puis indique qu'il n'y a pas de CI et presque pas de linting](../../_assets/annotated/agent/1-2-tour.png)
+![Claude Code décrit les dossiers et les langages de Patchwork, puis comment une modification arrive sur main](../../_assets/annotated/agent/1-2-tour.png)
 
 ## En cas de problème
 

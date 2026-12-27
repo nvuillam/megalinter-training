@@ -1,12 +1,12 @@
 ---
 id: lab-2-2
 title: "Laboratorio 2.2 - Elija lo que se ejecuta en su máquina"
-description: "Mantenga los linters rápidos en su máquina y deje los escáneres lentos a la CI, con NATIVE_LINTERS."
+description: "Mantenga los linters rápidos en su máquina, deje los escáneres lentos a la CI y averigüe qué ralentiza una ejecución."
 level: 2
 lab: 2
 lang: es
 depends_on:
-  variables: [NATIVE_LINTERS, MEGALINTER_FLAVOR]
+  variables: [NATIVE_LINTERS, MEGALINTER_FLAVOR, NATIVE_RESULTS_CACHE, LINTER_TIMEOUT_SECONDS]
   runner_options: [--native, --prerun, --native-setup, --install-linters]
   skills: [megalinter-setup#native-mode]
   linters: [TYPESCRIPT_ES, REPOSITORY_TRIVY, REPOSITORY_GRYPE, REPOSITORY_OSV_SCANNER, REPOSITORY_CHECKOV, SPELL_LYCHEE, COPYPASTE_JSCPD, KUBERNETES_KUBESCAPE, TERRAFORM_TFLINT, KUBERNETES_KUBECONFORM]
@@ -29,8 +29,9 @@ verificación local siga siendo cuestión de segundos.
 
 ## La situación
 
-Su verificación nativa tardaba unos segundos en el Nivel 1. Aiko pregunta si puede ejecutarla antes de
-cada push. Puede, si sigue siendo rápida y si todos entienden que la CI sigue ejecutando más.
+Desde el Nivel 1, cada agente ejecuta la verificación nativa antes de decir que ha terminado, varias veces
+para un mismo cambio. El agente de Aiko pasa ahora más tiempo esperándola que escribiendo. La verificación
+debe seguir siendo cuestión de segundos, y todos deben entender que la CI sigue ejecutando más.
 
 ## Antes de empezar
 
@@ -47,8 +48,8 @@ Objetivo: ver qué linters convienen ahora a su máquina.
 1. Envíe **(1)**:
 
     ```text title="Pídale a su agente"
-    ¿Qué linters debería ejecutar MegaLinter en mi máquina, ahora que esta rama trae nuevos tipos de
-    archivo?
+    ¿Qué linters debería ejecutar MegaLinter en mi máquina, ahora que esta rama trae
+    nuevos tipos de archivo?
     ```
 
 2. La skill `megalinter-setup` ejecuta el prerun nativo y luego propone, cada linter con su motivo, los
@@ -100,8 +101,8 @@ Objetivo: `NATIVE_LINTERS` actualizado y los nuevos linters instalados.
     Aplique la lista de linters. Deje las exclusiones para más tarde.
     ```
 
-    Todos los escáneres que leen el repositorio completo se quedan en la CI. Si la skill ofrece hooks de
-    pre-commit, responda **Sin hooks**: los añade en el Laboratorio 2.8.
+    Todos los escáneres que leen el repositorio completo se quedan en la CI. Si la skill ofrece git hooks,
+    responda **Sin hooks**: los añade en el Laboratorio 2.8.
 
     Escribe `NATIVE_LINTERS`, instala los nuevos linters y ejecuta una verificación nativa. En
     `.mega-linter.yml`, `KUBERNETES_KUBECONFORM` **(5)** y `TERRAFORM_TERRAFORM_FMT` **(6)** entran en la
@@ -147,6 +148,38 @@ linters que omitió ("not listed in NATIVE_LINTERS").
 `TERRAFORM_TERRAFORM_FMT`: a partir de ahora, las ejecuciones nativas también los usan. Los linters que se
 dejan a la CI, como `TERRAFORM_TFLINT` o `REPOSITORY_TRIVY`, no están en la lista: siguen ejecutándose en
 la CI, en cada pull request.
+
+### 3. Averigüe qué ralentiza una ejecución
+
+Objetivo: saber qué linters cuestan tiempo y qué hacer con cada uno.
+
+#### Qué hacer
+
+1. Envíe:
+
+    ```text title="Pídale a su agente"
+    ¿Cuáles son los linters más lentos, en mi máquina y en la CI? Dígame qué haría que
+    cada uno fuera más rápido. No cambie nada.
+    ```
+
+#### Por qué
+
+Un linter lento marca el ritmo de toda la ejecución, ya que MegaLinter los ejecuta en paralelo. Hay cuatro
+respuestas, de la mejor al último recurso:
+
+- **Dejarlo a la CI**: quítelo de `NATIVE_LINTERS`
+- **Analizar menos**: excluya lo que no es suyo (Laboratorio 2.3), y analice solo los archivos modificados
+  en las pull requests (Laboratorio 2.6)
+- **Dejar que la caché trabaje**: una ejecución nativa no vuelve a analizar los archivos sin cambios que no
+  tenían problemas. La primera ejecución después de un cambio de configuración es más lenta, las siguientes
+  no
+- **Detenerlo**: `LINTER_TIMEOUT_SECONDS` detiene cualquier linter a los 5 minutos por defecto y lo
+  informa como un error
+
+#### Lo que debería ver ahora
+
+Los linters más lentos de ambas ejecuciones con su tiempo, leído de los informes, y una respuesta para cada
+uno. Una segunda ejecución nativa, sin ningún cambio, es más rápida que la primera.
 
 ## Si algo sale mal
 

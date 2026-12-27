@@ -27,6 +27,11 @@ L'image MegaLinter complète contient tous les linters de tous les langages. Une
 votre propre image avec uniquement les linters que vous utilisez : plus légère à télécharger, plus
 rapide à démarrer, construite et publiée par un workflow.
 
+!!! info "Quand vous en avez besoin"
+
+    Quand le téléchargement de l'image représente une grande partie de votre temps de CI, et qu'aucune
+    flavor officielle ne convient. Vous avez alors une image à reconstruire et à mettre à jour.
+
 ## La situation
 
 Le Lab 2.6 a montré qu'aucune flavor officielle ne couvre le mélange de langages de Patchwork. L'équipe

@@ -726,3 +726,15 @@ test("Lab 1.2 needs a fork holding Patchwork and its delivery process", async ()
   assert.match(partial.message, /CLAUDE\.md, GEMINI\.md/);
   assert.equal((await rules["1.2"](ev(tree, { ...fork, fork: false }))).ok, false);
 });
+
+test("one successful MegaLinter run on a commit is enough: the other run can be running, or have failed on the network", async () => {
+  const statusOf = (...runs) =>
+    evidenceFor({
+      checkRuns: async () => runs.map(([status, conclusion]) => ({ name: "MegaLinter", status, conclusion })),
+    }).megalinterStatus("patchwork", "abc");
+  assert.equal(await statusOf(), "none");
+  assert.equal(await statusOf(["completed", "success"], ["in_progress", null]), "success");
+  assert.equal(await statusOf(["completed", "success"], ["completed", "failure"]), "success");
+  assert.equal(await statusOf(["completed", "failure"], ["in_progress", null]), "running");
+  assert.equal(await statusOf(["completed", "failure"], ["completed", "cancelled"]), "failure");
+});

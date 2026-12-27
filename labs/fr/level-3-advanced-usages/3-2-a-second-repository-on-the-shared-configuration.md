@@ -26,6 +26,10 @@ Une plateforme, ce sont de nombreux dépôts, tenus par des équipes différente
 le client en ligne de commande de Patchwork, sur la configuration partagée du Lab 3.1 : les mêmes
 règles, un seul fichier à maintenir, et dans son propre dépôt seulement ce qui est propre à la CLI.
 
+!!! info "Quand vous en avez besoin"
+
+    Quand un second dépôt rejoint ceux que MegaLinter vérifie déjà, et que personne ne veut deux standards.
+
 ## La situation
 
 L'équipe de Kwame, dans un autre bureau, maintient le client en ligne de commande de Patchwork dans son

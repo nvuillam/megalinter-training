@@ -34,7 +34,7 @@ de estilo. Maya quiere que decidan los formateadores, en la CI, para todos.
 
 ## Antes de empezar
 
-- El Laboratorio 2.5 está terminado: el trabajo de los compañeros de equipo está en `main`, en verde
+- El Laboratorio 2.6 está terminado
 
 ## Pasos
 
@@ -113,8 +113,8 @@ Objetivo: un commit de corrección hecho por MegaLinter, fusionado.
 
     ```text title="Pídale a su agente"
     En una rama nueva, añada a propósito un helper de Python mal formateado en
-    api/patchwork/format.py, sin ejecutar los formateadores. Abra una pull request y
-    vigílela hasta que esté en verde.
+    api/patchwork/format.py. No lo compruebe en mi máquina: quiero ver cómo lo corrige
+    la CI. Abra una pull request y vigílela hasta que esté en verde.
     ```
 
 2. Abra la pull request, pestaña **Commits**: después de su commit **(6)**, MegaLinter hace push de un
@@ -127,6 +127,9 @@ Objetivo: un commit de corrección hecho por MegaLinter, fusionado.
 3. Fusione la pull request cuando esté en verde.
 
 #### Por qué
+
+El prompt suspende la regla de `AGENTS.md`: con ella, su agente formatearía el archivo antes de que la CI
+lo viera.
 
 El commit del que MegaLinter hace push usa el token propio del workflow, y GitHub nunca permite que ese
 token inicie otro workflow: así evita los bucles. Un push a su nombre inicia las comprobaciones: la skill

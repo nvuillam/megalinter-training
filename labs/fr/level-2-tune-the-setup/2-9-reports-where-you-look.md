@@ -35,7 +35,7 @@ outils.
 
 ## Avant de commencer
 
-- Le Lab 2.7 est terminé
+- Le Lab 2.8 est terminé
 
 ## Étapes
 

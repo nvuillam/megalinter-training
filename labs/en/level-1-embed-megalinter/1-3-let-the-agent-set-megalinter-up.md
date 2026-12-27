@@ -61,14 +61,15 @@ Goal: MegaLinter in CI and on your machine, from one request.
 1. Send this to your agent **(1)**:
 
     ```text title="Ask your agent"
-    Set MegaLinter up on this repository, with the beta version: I am learning v11.
+    Set MegaLinter up on this repository, in CI and natively on my machine, with the
+    beta version: I am learning v11.
     ```
 
-2. The `megalinter-setup` skill **(2)** analyzes the repository, then runs the installer **(3)**. It asks
-   you questions. Answer:
+2. The `megalinter-setup` skill **(2)** analyzes the repository, then runs the installer **(3)**. It may
+   ask you questions. Answer:
     - **Where MegaLinter runs**: **CI and native (recommended)**
     - **Which linters run natively**: go to step 2 before answering
-    - **Pre-commit hooks**: **No hooks**. You set them up in Lab 2.8
+    - **Git hooks**: **No hooks**. You set them up in Lab 2.8
     - **How to see MegaLinter in action**, its last question: **not yet**. You read the files in step 3,
       then open the pull request in step 4
 
@@ -137,7 +138,7 @@ Goal: a short list of fast linters in `NATIVE_LINTERS`.
 #### Do
 
 1. The agent shows the linters proposed for your machine and the ones left to CI, each with a reason
-   **(1)**, and asks about pre-commit hooks **(2)**. Read both lists.
+   **(1)**, and asks about git hooks **(2)**. Read both lists.
 
     ![Claude Code asks two questions: the linters proposed to run natively and the ones left to CI, then the hooks](../../_assets/annotated/agent/1-3-native.png)
 2. Accept the proposal. If you want to understand one reason, ask **(3)**:
@@ -221,7 +222,7 @@ Goal: the setup on GitHub, with MegaLinter running on it.
 
     ![Claude Code commits on a new branch, opens the pull request, then hands the CI watch to the megalinter-watcher sub-agent](../../_assets/annotated/agent/1-3-pr.png)
 
-    When the checks end, the agent reports them **(4)**: the tests pass, MegaLinter does not, with each linter
+    When the check ends, the agent reports it **(4)**: MegaLinter does not pass, with each linter
     in error, its count, and what it found:
 
     ![Claude Code reports that the MegaLinter check failed, with a table of the linters in error and what each found](../../_assets/annotated/agent/1-3-pr-report.png)
@@ -243,7 +244,7 @@ Goal: read the result where your team reads it.
 
 1. Open the pull request on GitHub, and scroll to the comment **MegaLinter analysis** **(5)**.
 2. Find a linter that blocks **(6)**, and one that only warns **(7)**.
-3. Click a number of errors **(8)** to read what the linter found.
+3. Click a number of errors **(8)**: it opens the CI run, whose log holds what the linter found.
 
 #### Why
 
@@ -266,6 +267,8 @@ is a linter:
 
 ## If it goes wrong
 
+- **The agent sets MegaLinter up in CI only**: tell it "set up native mode too". It adds `NATIVE_LINTERS` to
+  the configuration it just wrote
 - **The agent installs the latest release instead of the beta**: tell it "use MEGALINTER_VERSION beta
   and `oxsecurity/megalinter@beta`, the course teaches v11"
 - **The native setup fails on a missing runtime**: ask your agent to run the MegaLinter doctor

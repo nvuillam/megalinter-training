@@ -29,14 +29,14 @@ source_rev: "18f32a9d6168"
 # Laboratorio 1.2 - Haga un fork del curso y conozca Patchwork
 
 Su trabajo se hace en su propia copia pública de este curso. Este laboratorio la crea, y su agente la
-convierte en el repositorio de Patchwork: solo la aplicación, tal como la dejó el equipo del hackathon,
-todavía sin MegaLinter.
+convierte en el repositorio de Patchwork: la aplicación, sus tests en la CI y sus instrucciones para
+agentes de programación, todavía sin MegaLinter.
 
 ## La situación
 
-El código del hackathon nunca se pensó para durar. Maya lo quiere en un repositorio en el que todo el
-equipo pueda trabajar, con comprobaciones que detecten lo que dejaron pasar 48 horas sin dormir. Usted
-empieza con una copia que es suya.
+El código del hackathon nunca se pensó para durar. El equipo de Maya ya trabaja en él con agentes de
+programación: un agente escribe el cambio, una pull request ejecuta los tests, alguien fusiona. Los tests
+pasan, y las 48 horas sin dormir todavía se notan en todo el código. Usted empieza con una copia que es suya.
 
 ## Antes de empezar
 
@@ -125,8 +125,8 @@ cd megalinter-training
 npx -y github:oxsecurity/megalinter-training init
 ```
 
-`init` renombra `main` a `course` mediante la API de GitHub, hace push de la rama `practice/start-level-1`
-del curso como su nueva `main`, la define como rama por defecto y la selecciona en su clon.
+`init` renombra `main` a `course` mediante la API de GitHub, escribe los archivos de Patchwork como su nueva
+`main`, hace push de ella, la define como rama por defecto y la selecciona en su clon.
 
 </details>
 
@@ -139,29 +139,36 @@ La página de su fork muestra el README de Patchwork, con las carpetas `api`, `w
 
 ### 4. Conozca Patchwork
 
-Objetivo: saber qué va a analizar.
+Objetivo: conocer el código, y cómo llega hoy un cambio a `main`.
 
 #### Qué hacer
 
 1. Pida a su agente un recorrido **(1)**:
 
     ```text title="Pídale a su agente"
-    Deme un breve recorrido por este repositorio: qué hace cada carpeta, qué lenguajes
-    y tipos de archivo contiene, y si ya tiene algún linting o CI.
+    Deme un breve recorrido por este repositorio: qué contiene, y cómo llega un cambio
+    a main.
     ```
 
 #### Por qué
 
-La configuración del Laboratorio 1.3 depende de lo que contiene el repositorio. Patchwork mezcla Python,
-TypeScript, shell, un Dockerfile, SQL, YAML, JSON y Markdown: un solo linter pasaría por alto la mayor
-parte, y es justo el caso que cubre MegaLinter.
+Patchwork mezcla Python, TypeScript, shell, un Dockerfile, SQL, YAML, JSON y Markdown: un solo linter
+pasaría por alto la mayor parte, y es justo el caso que cubre MegaLinter.
+
+También tiene el proceso de entrega al que usted añadirá MegaLinter:
+
+- **`.github/workflows/tests.yml`** ejecuta los tests en cada pull request
+- **`AGENTS.md`** indica a los agentes de programación cómo trabajar aquí: en una rama, con un test,
+  mediante una pull request
+- **`CLAUDE.md`** y **`GEMINI.md`** remiten a Claude Code y Gemini CLI a `AGENTS.md`, ya que cada uno busca
+  su propio archivo. Las reglas se escriben una sola vez
 
 #### Lo que debería ver ahora
 
-Un resumen que nombra al menos Python, TypeScript y shell **(2)**, y que dice que todavía no hay linting ni
-CI **(3)**.
+Un resumen que nombra al menos Python, TypeScript y shell **(2)**, y luego el camino a `main`: una rama,
+una pull request, los tests **(3)**. Nada comprueba la calidad ni la seguridad del código.
 
-![Claude Code describe las carpetas y los lenguajes de Patchwork, y luego dice que no hay CI y casi no hay linting](../../_assets/annotated/agent/1-2-tour.png)
+![Claude Code describe las carpetas y los lenguajes de Patchwork, y luego cómo llega un cambio a main](../../_assets/annotated/agent/1-2-tour.png)
 
 ## Si algo sale mal
 

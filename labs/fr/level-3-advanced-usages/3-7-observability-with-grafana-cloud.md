@@ -23,6 +23,11 @@ Le rapport d'un dépôt répond à « cette pull request est-elle propre ? ». U
 besoin de savoir « où en sont tous nos dépôts, et est-ce que ça s'améliore ? ». MegaLinter envoie chaque
 exécution vers une plateforme d'observabilité et fournit des tableaux de bord prêts à l'emploi.
 
+!!! info "Quand vous en avez besoin"
+
+    Quand quelqu'un suit dans le temps la qualité de plusieurs dépôts. Pour un seul dépôt, le commentaire
+    de la pull request et l'onglet Security suffisent.
+
 ## La situation
 
 Chaque mois, Maya présente la qualité du code à la direction. Elle veut un seul tableau de bord pour

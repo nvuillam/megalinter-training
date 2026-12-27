@@ -26,6 +26,11 @@ Algunos linters necesitan que el proyecto esté preparado antes: dependencias in
 generado. Algunos equipos quieren que se haga algo después de los linters. `PRE_COMMANDS` y
 `POST_COMMANDS` ejecutan comandos antes y después de los linters, dentro de la ejecución de MegaLinter.
 
+!!! info "Cuándo lo necesita"
+
+    Cuando un linter necesita que algo exista antes de ejecutarse, o hay que usar un resultado después de la
+    ejecución. La mayoría de los repositorios no necesitan ninguna de las dos cosas.
+
 ## La situación
 
 mypy revisa la API de Patchwork, pero no puede ver los tipos de `requests` y `PyYAML` porque no están
@@ -47,9 +52,9 @@ Objetivo: mypy ve los tipos reales de las dependencias.
 1. Envíe **(1)**:
 
     ```text title="Pídale a su agente"
-    Siguiendo https://megalinter.io/latest/config-precommands/, haga que mypy vea los tipos
-    de las dependencias de la API (api/requirements.txt, y los stubs de requests y PyYAML) con
-    una entrada PRE_COMMANDS. Explique dónde se ejecuta.
+    Siguiendo https://megalinter.io/latest/config-precommands/, haga que mypy vea los
+    tipos de las dependencias de la API (api/requirements.txt, y los stubs de requests y
+    PyYAML) con una entrada PRE_COMMANDS. Explique dónde se ejecuta.
     ```
 
 #### Por qué

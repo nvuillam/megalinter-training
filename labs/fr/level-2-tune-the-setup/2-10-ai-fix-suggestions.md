@@ -19,7 +19,7 @@ source_rev: "8a2f6d8646e6"
 
 # Lab 2.10 - Suggestions de correction par IA dans les commentaires de pull request
 
-Tous les coéquipiers ne travaillent pas avec un agent de code. Le LLM advisor ajoute une suggestion de
+Tous les contributeurs ne travaillent pas avec un agent de code. Le LLM advisor ajoute une suggestion de
 correction pour chaque erreur, directement dans le commentaire MegaLinter de la pull request : quiconque
 le lit sait quoi changer.
 
@@ -31,7 +31,7 @@ des suggestions à côté des erreurs.
 
 ## Avant de commencer
 
-- Le Lab 3.7 est terminé
+- Le Lab 2.9 est terminé
 - Un compte Google, pour créer une clé gratuite sur [Google AI Studio](https://aistudio.google.com/apikey)
 
 ## Étapes
@@ -87,8 +87,9 @@ Objectif : un commentaire de pull request avec des suggestions par IA.
 1. Envoyez :
 
     ```text title="Demandez à votre agent"
-    Sur cette branche, ajoutez une variable inutilisée volontaire dans l'API et ouvrez une
-    pull request. Dites-moi quand le commentaire de MegaLinter est publié.
+    Sur cette branche, ajoutez une variable inutilisée volontaire dans l'API, sans la
+    vérifier sur ma machine : je veux voir la suggestion. Ouvrez une pull request, et
+    dites-moi quand le commentaire de MegaLinter est publié.
     ```
 
 2. Lisez le commentaire : sous les erreurs, une section **AI-Powered Fix Suggestions**.

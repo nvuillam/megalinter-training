@@ -35,7 +35,7 @@ sans affaiblir `main`.
 
 ## Avant de commencer
 
-- Le Lab 2.8 est terminé
+- Le Lab 2.5 est terminé : le travail des coéquipiers est sur `main`, au vert
 
 ## Étapes
 

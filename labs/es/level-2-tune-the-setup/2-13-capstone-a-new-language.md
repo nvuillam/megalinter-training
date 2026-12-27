@@ -13,7 +13,7 @@ depends_on:
   reporters: [GitHubComment]
   ci: [gitHubActions]
   docs: [config-linters]
-  hooks: [megalinter-native-incremental]
+  hooks: []
 screenshots:
   - annotated/web/pr-go-errors
   - annotated/agent/2-13-fixes
@@ -37,7 +37,7 @@ Ravi en su pull request.
 
 ## Antes de empezar
 
-- Los Laboratorios 2.1 a 2.6 están terminados
+- Los Laboratorios 2.1 a 2.12 están terminados
 
 ## Pasos
 
@@ -93,8 +93,9 @@ rápida la verificación local, y dejar menos deuda de la que encontró.
 Por ejemplo, con este prompt **(5)**:
 
 ```text title="Pídale a su agente"
-Ponga en verde la pull request de Ravi y luego fusiónela. Corrija o justifique cada hallazgo de Go,
-mantenga activos los linters de Go, ejecute los rápidos en local y no deje ningún umbral.
+Ponga en verde la pull request de Ravi y luego fusiónela. Corrija o justifique cada
+hallazgo de Go, mantenga activos los linters de Go, ejecute los rápidos en local y no
+deje ningún umbral.
 ```
 
 El agente corrige cada hallazgo y explica cómo, uno por uno **(6)**: la corrección del hallazgo de
@@ -122,9 +123,11 @@ Las claves que hay que leer:
 ## Ha terminado el Nivel 2
 
 Ajustó lo que se ejecuta y dónde, excluyó lo que no es suyo, configuró en lugar de desactivar, trató los
-secretos y las dependencias vulnerables, dejó que MegaLinter corrigiera el formato, envió los informes
-adonde la gente mira e hizo que la respuesta fuera rápida: en el commit y en la CI. Y la deuda que
-aceptó en el Nivel 1 está saldada.
+secretos y las dependencias vulnerables, dejó que MegaLinter corrigiera el formato, comprobó cada commit,
+envió los informes adonde la gente mira, añadió sugerencias de IA, automatizó las actualizaciones y reparó
+una configuración rota. Y la deuda que aceptó en el Nivel 1 está saldada.
+
+Esta configuración está completa para un repositorio. El Nivel 3 muestra lo que MegaLinter ofrece más allá.
 
 ## Si algo sale mal
 

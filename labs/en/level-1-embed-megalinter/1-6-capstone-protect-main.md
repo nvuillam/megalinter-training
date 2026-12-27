@@ -93,12 +93,12 @@ Goal: a feature the agent checks by itself, up to a green pull request.
     The agent writes the change and its test, then runs MegaLinter on your machine **(2)**, because
     `AGENTS.md` asks for it:
 
-    ![Claude Code writes the change and its tests, then runs MegaLinter natively through a runner sub-agent](../../_assets/annotated/agent/1-6-feature-native.png)
+    ![Claude Code says that the tests pass and MegaLinter is next, runs it natively, then checks whether the errors come from its files](../../_assets/annotated/agent/1-6-feature-native.png)
 
-    It opens the pull request and reports what it checked **(3)**, with the accepted debt unchanged **(4)**.
-    If it did not wait for CI, ask it to tell you when the checks are green:
+    It opens the pull request and reports what it checked **(3)**, then what is left of the accepted debt
+    **(4)**. If it did not wait for CI, ask it to tell you when the checks are green:
 
-    ![VS Code shows the new count parameter of scoring.py beside Claude Code's report: MegaLinter green on the pull request, the debt unchanged](../../_assets/annotated/agent/1-6-feature.png)
+    ![VS Code shows the new count parameter of scoring.py beside Claude Code's report: the change, its test, the errors it fixed, and the accepted debt left](../../_assets/annotated/agent/1-6-feature.png)
 
 #### Why
 

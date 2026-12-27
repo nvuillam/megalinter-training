@@ -35,7 +35,7 @@ herramientas.
 
 ## Antes de empezar
 
-- El Laboratorio 2.7 está terminado
+- El Laboratorio 2.8 está terminado
 
 ## Pasos
 

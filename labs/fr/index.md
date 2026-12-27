@@ -1,15 +1,22 @@
 ---
-title: "Mettez MegaLinter en place avec votre agent de code"
-description: "Un cours pratique gratuit : mettez MegaLinter v11 en place avec un agent de code, en natif et en CI, en trois niveaux avec un badge chacun."
+title: "Intégrez MegaLinter à votre livraison avec des agents"
+description: "Un cours pratique gratuit : faites de MegaLinter v11 une étape de la façon dont les agents de code livrent votre code, en CI et en natif, en trois niveaux avec un badge chacun."
 lang: fr
 source_rev: "98c8a0ad5120"
 ---
 
-# Mettez MegaLinter en place avec votre agent de code
+# Intégrez MegaLinter à votre livraison avec des agents
 
-Un cours pratique et gratuit. Vous mettez [MegaLinter](https://megalinter.io/) en place sur un vrai dépôt, puis
-vous l'ajustez, puis vous le déployez sur toute une plateforme. Votre agent de code tape à votre place : vous
-décidez, il agit, et vous vérifiez ce qu'il a fait.
+Les agents de code écrivent plus de code que personne ne peut en relire ligne par ligne. Dans ce cours
+pratique et gratuit, vous faites de [MegaLinter](https://megalinter.io/) une étape de la façon dont une
+équipe livre avec des agents, sur un dépôt existant :
+
+1. **L'agent écrit** la modification, sur une branche
+2. **MegaLinter la vérifie sur la machine**, en quelques secondes, et l'agent corrige ce qu'il trouve
+3. **MegaLinter vérifie tout en CI**, et écrit le résultat dans la pull request
+4. **Vous relisez et mergez** : `main` n'accepte que le vert
+
+Votre agent de code tape à votre place : vous décidez, il agit, et vous vérifiez ce qu'il a fait.
 
 !!! info "Histoire et code fictifs"
 
@@ -21,8 +28,9 @@ décidez, il agit, et vous vérifiez ce qu'il a fait.
 Vous venez de rejoindre **OX Security**, l'entreprise qui publie MegaLinter, dont la mission est un monde
 où le logiciel se sécurise lui-même. Le mois dernier, un hackathon interne de 48 heures a produit **Patchwork** :
 un prototype qui rassemble au même endroit les pull requests ouvertes de tous les dépôts et suggère qui
-devrait relire chacune d'elles. Il a gagné. Il doit maintenant devenir maintenable, et Maya, qui a mené
-l'équipe du hackathon, vous confie votre première mission : y mettre MegaLinter en place.
+devrait relire chacune d'elles. Il a gagné, et son équipe continue de le construire avec des agents de code.
+Il doit maintenant devenir maintenable, et Maya, qui a mené l'équipe du hackathon, vous confie votre
+première mission : faire de MegaLinter une étape de la livraison de Patchwork.
 
 Au Niveau 2, le reste de l'équipe pousse les parties qu'elle n'a jamais mergées. Au Niveau 3, l'équipe de
 Kwame maintient le client en ligne de commande de Patchwork dans son propre dépôt, et l'équipe plateforme
@@ -31,6 +39,11 @@ vous demande d'intégrer un vieux service sans bloquer personne.
 ## Les niveaux
 
 <!-- levels-table -->
+
+- **Le Niveau 1** concerne tous les dépôts : la mise en place, en CI et sur la machine
+- **Le Niveau 2** rend cette mise en place rapide, précise et facile à vivre
+- **Le Niveau 3** montre les fonctionnalités avancées. Un dépôt a rarement besoin de toutes : vous essayez
+  chacune d'elles, pour savoir quand l'utiliser
 
 ## Comment ça marche
 
@@ -53,6 +66,6 @@ vous demande d'intégrer un vieux service sans bloquer personne.
 - Un compte GitHub gratuit
 - Un agent de code, avec un compte. Certains ont une offre gratuite
 - Node.js, Git, la CLI GitHub et `uv` : le [Lab 1.1](level-1-embed-megalinter/1-1-install-your-tools.md) les installe
-- Environ 1 heure pour le Niveau 1, 4 heures pour le Niveau 2, 8 heures 30 pour le Niveau 3, à votre rythme
+- Environ 1 h 35 pour le Niveau 1, 5 h 20 pour le Niveau 2, 6 h 30 pour le Niveau 3, à votre rythme
 
 [Commencer par le Lab 1.1](level-1-embed-megalinter/1-1-install-your-tools.md){ .md-button .md-button--primary }

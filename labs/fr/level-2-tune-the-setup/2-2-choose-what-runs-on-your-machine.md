@@ -1,12 +1,12 @@
 ---
 id: lab-2-2
 title: "Lab 2.2 - Choisissez ce qui tourne sur votre machine"
-description: "Gardez les linters rapides sur votre machine et laissez les scanners lents à la CI, avec NATIVE_LINTERS."
+description: "Gardez les linters rapides sur votre machine, laissez les scanners lents à la CI, et trouvez ce qui ralentit une exécution."
 level: 2
 lab: 2
 lang: fr
 depends_on:
-  variables: [NATIVE_LINTERS, MEGALINTER_FLAVOR]
+  variables: [NATIVE_LINTERS, MEGALINTER_FLAVOR, NATIVE_RESULTS_CACHE, LINTER_TIMEOUT_SECONDS]
   runner_options: [--native, --prerun, --native-setup, --install-linters]
   skills: [megalinter-setup#native-mode]
   linters: [TYPESCRIPT_ES, REPOSITORY_TRIVY, REPOSITORY_GRYPE, REPOSITORY_OSV_SCANNER, REPOSITORY_CHECKOV, SPELL_LYCHEE, COPYPASTE_JSCPD, KUBERNETES_KUBESCAPE, TERRAFORM_TFLINT, KUBERNETES_KUBECONFORM]
@@ -29,8 +29,9 @@ qu'un check local reste une affaire de secondes.
 
 ## La situation
 
-Votre check natif prenait quelques secondes au Niveau 1. Aiko demande si elle peut le lancer avant
-chaque push. Elle le peut, s'il reste rapide, et si tout le monde comprend que la CI en lance davantage.
+Depuis le Niveau 1, chaque agent lance le check natif avant de dire qu'il a terminé, plusieurs fois pour
+une même modification. L'agent d'Aiko l'attend désormais plus qu'il n'écrit. Le check doit rester une
+affaire de secondes, et tout le monde doit comprendre que la CI en lance davantage.
 
 ## Avant de commencer
 
@@ -47,8 +48,8 @@ Objectif : voir quels linters conviennent maintenant à votre machine.
 1. Envoyez **(1)** :
 
     ```text title="Demandez à votre agent"
-    Quels linters MegaLinter devrait-il lancer sur ma machine, maintenant que cette branche apporte
-    de nouveaux types de fichiers ?
+    Quels linters MegaLinter devrait-il lancer sur ma machine, maintenant que cette
+    branche apporte de nouveaux types de fichiers ?
     ```
 
 2. Le skill `megalinter-setup` lance le prerun natif, puis propose, chaque linter avec sa raison, les
@@ -100,7 +101,7 @@ Objectif : `NATIVE_LINTERS` mis à jour, les nouveaux linters installés.
     Appliquez la liste de linters. Laissez les exclusions pour plus tard.
     ```
 
-    Chaque scanner qui lit tout le dépôt reste en CI. Si le skill propose des hooks pre-commit, répondez
+    Chaque scanner qui lit tout le dépôt reste en CI. Si le skill propose des hooks Git, répondez
     **Pas de hooks** : vous les ajoutez au Lab 2.8.
 
     Il écrit `NATIVE_LINTERS`, installe les nouveaux linters et lance un check natif. Dans
@@ -147,6 +148,38 @@ qu'il a ignorés (« not listed in NATIVE_LINTERS »).
 `TERRAFORM_TERRAFORM_FMT` : désormais, les runs natifs les utilisent aussi. Les linters laissés à la CI,
 comme `TERRAFORM_TFLINT` ou `REPOSITORY_TRIVY`, ne sont pas dans la liste : ils tournent toujours en CI,
 sur chaque pull request.
+
+### 3. Trouvez ce qui ralentit une exécution
+
+Objectif : savoir quels linters coûtent du temps, et quoi faire pour chacun.
+
+#### À faire
+
+1. Envoyez :
+
+    ```text title="Demandez à votre agent"
+    Quels linters sont les plus lents, sur ma machine et en CI ? Dites-moi ce qui
+    rendrait chacun plus rapide. Ne changez rien.
+    ```
+
+#### Pourquoi
+
+Un seul linter lent impose son rythme à toute l'exécution, puisque MegaLinter les lance en parallèle. Il
+existe quatre réponses, de la meilleure au dernier recours :
+
+- **Laissez-le à la CI** : retirez-le de `NATIVE_LINTERS`
+- **Analysez moins** : excluez ce qui n'est pas à vous (Lab 2.3), et analysez seulement les fichiers
+  modifiés sur les pull requests (Lab 2.6)
+- **Laissez le cache travailler** : un run natif n'analyse pas à nouveau les fichiers inchangés qui
+  n'avaient aucun problème. Le premier run après un changement de configuration est plus lent, les suivants
+  non
+- **Arrêtez-le** : `LINTER_TIMEOUT_SECONDS` arrête tout linter après 5 minutes par défaut, et le signale
+  comme une erreur
+
+#### Vous devriez maintenant voir
+
+Les linters les plus lents des deux runs avec leur durée, lue dans les rapports, et une réponse pour chacun.
+Un second run natif, sans aucune modification, est plus rapide que le premier.
 
 ## En cas de problème
 

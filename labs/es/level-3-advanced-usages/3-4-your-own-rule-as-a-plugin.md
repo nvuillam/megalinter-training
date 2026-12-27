@@ -25,6 +25,11 @@ source_rev: "0e2810d43df3"
 Algunas reglas son solo de su equipo. Un plugin de MegaLinter añade un linter propio, descrito en el
 mismo formato que los integrados, y todos los repositorios que lo declaran lo ejecutan.
 
+!!! info "Cuándo lo necesita"
+
+    Cuando su equipo tiene una regla que ningún linter existente conoce. Mire primero las reglas que puede
+    configurar en los linters que MegaLinter ya tiene.
+
 ## La situación
 
 El hackathon dejó comentarios `HACKATHON-TODO` donde el equipo tomó atajos. Maya no quiere volver a ver
@@ -73,9 +78,9 @@ Objetivo: el plugin se ejecuta en Patchwork.
 1. Envíe:
 
     ```text title="Pídale a su agente"
-    Añada el plugin mega-linter-plugin-hackathon de megalinter-training-config a PLUGINS en el
-    mega-linter-base.yml compartido, luego vuelva a lanzar la última ejecución de MegaLinter en
-    el main de Patchwork y muéstreme lo que señala el plugin.
+    Añada el plugin mega-linter-plugin-hackathon de megalinter-training-config a PLUGINS
+    en el mega-linter-base.yml compartido, luego vuelva a lanzar la última ejecución de
+    MegaLinter en el main de Patchwork y muéstreme lo que señala el plugin.
     ```
 
 #### Por qué

@@ -26,6 +26,10 @@ Una plataforma son muchos repositorios, de equipos distintos. Este laboratorio l
 cliente de línea de comandos de Patchwork, a la configuración compartida del Laboratorio 3.1: las mismas
 reglas, un solo archivo que mantener, y en su propio repositorio solo lo que es propio de la CLI.
 
+!!! info "Cuándo lo necesita"
+
+    Cuando un segundo repositorio se une a los que MegaLinter ya comprueba, y nadie quiere dos estándares.
+
 ## La situación
 
 El equipo de Kwame, en otra oficina, mantiene el cliente de línea de comandos de Patchwork en su propio

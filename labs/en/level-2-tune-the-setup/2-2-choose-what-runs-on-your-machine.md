@@ -98,7 +98,7 @@ Goal: `NATIVE_LINTERS` updated, the new linters installed.
     Apply the linter list. Leave the exclusions for later.
     ```
 
-    Every scanner that reads the whole repository stays in CI. If the skill offers pre-commit hooks,
+    Every scanner that reads the whole repository stays in CI. If the skill offers git hooks,
     answer **No hooks**: you add them in Lab 2.8.
 
     It writes `NATIVE_LINTERS`, installs the new linters and runs a native check. In

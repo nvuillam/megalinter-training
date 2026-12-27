@@ -16,6 +16,7 @@ depends_on:
   hooks: []
 screenshots:
   - annotated/agent/1-5-agents
+  - annotated/agent/1-5-question
   - annotated/agent/1-5-skills
 ---
 
@@ -80,22 +81,31 @@ Goal: every agent knows how to use MegaLinter, even without the plugin.
     AGENTS.md. Tell me when it is green.
     ```
 
-2. Read the MegaLinter comment, then merge the pull request.
+2. The agent may ask you before it adds an exception, for example on the lock file of the skills: that is
+   your second rule at work **(5)**. Accept when the exception covers one file or one folder, with a reason.
+
+    ![Claude Code asks before it excludes one file from a security linter, with its reason](../../_assets/annotated/agent/1-5-question.png)
+
+3. When it is green, read the MegaLinter comment and merge the pull request, then tell your agent:
+
+    ```text title="Ask your agent"
+    I merged the pull request: go back to an up to date main.
+    ```
 
 #### Why
 
 `AGENTS.md` says when to use MegaLinter, the skills say how. A skill committed in the repository travels
-with it: a teammate who clones Patchwork gets the skills of the version the team agreed on. Claude Code can also enable a plugin for a project in its committed
-`.claude/settings.json`.
+with it: a teammate who clones Patchwork gets the skills of the version the team agreed on. Claude Code
+can also enable a plugin for a project in its committed `.claude/settings.json`.
 
 #### You should now see
 
 The skills in the repository (for example `.agents/skills/megalinter-check/SKILL.md`), or the plugin
-enabled in `.claude/settings.json`, and the pull request merged. The first run may fail on the copied
-skills: the agent then excludes them with a reason in `.mega-linter.yml` **(5)**, tells why **(6)**, and
-points out the exceptions a reviewer should look at **(7)**:
+enabled in `.claude/settings.json`, and the pull request merged. MegaLinter should not lint nor fix these
+copied files: the agent excludes their folders with a reason in `.mega-linter.yml` **(6)**, and points
+out this decision for you to review **(7)**:
 
-![VS Code shows the exclusion of the committed skills in .mega-linter.yml, beside the agent's explanation of the first failed run and of each exception](../../_assets/annotated/agent/1-5-skills.png)
+![VS Code shows the exclusion of the committed skills in .mega-linter.yml, beside the agent's explanation of this exception](../../_assets/annotated/agent/1-5-skills.png)
 
 ## If it goes wrong
 
