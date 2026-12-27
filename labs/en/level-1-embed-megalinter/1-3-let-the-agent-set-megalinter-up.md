@@ -76,7 +76,8 @@ Goal: MegaLinter in CI and on your machine, from one request.
     It picks the flavor from what it found: for a repository mixing this many languages, `all`. It never
     commits or pushes without asking you.
 
-3. Then leave out the linters that would slow your runs down, or make them fail at random:
+3. Once the setup is done, your answer of step 2 included, leave out the linters that would slow your runs
+   down, or make them fail at random:
 
     ```text title="Ask your agent"
     Leave these linters out of MegaLinter, with the reason in a comment:
@@ -94,9 +95,9 @@ installer, with options chosen from what it found in the repository. That gives 
 Grype downloads its whole vulnerability database on each CI run: more than a minute of waiting, for
 vulnerabilities that Trivy and OSV-Scanner report too. TFLint downloads its plugins from GitHub, which limits
 anonymous downloads, kubeconform and v8r their schemas from a website: a check that fails for no reason
-teaches a team to ignore it. Checkov and Trivy still check the Terraform and Kubernetes files. Choosing your tools before you read their
-findings is part of a setup. Turning a linter off because it found something is
-not: Lab 1.4 refuses it.
+teaches a team to ignore it. Checkov and Trivy still check the Terraform and Kubernetes files. Choosing
+your tools before you read their findings is part of a setup. Turning a linter off because it found
+something is not: Lab 1.4 refuses it.
 
 <details markdown="1"><summary>Under the hood: what the agent ran</summary>
 

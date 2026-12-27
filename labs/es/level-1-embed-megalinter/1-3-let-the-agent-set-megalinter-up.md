@@ -6,11 +6,11 @@ level: 1
 lab: 3
 lang: es
 depends_on:
-  variables: [MEGALINTER_FLAVOR, MEGALINTER_VERSION, NATIVE_LINTERS, APPLY_FIXES, VALIDATE_ALL_CODEBASE]
+  variables: [MEGALINTER_FLAVOR, MEGALINTER_VERSION, NATIVE_LINTERS, APPLY_FIXES, VALIDATE_ALL_CODEBASE, DISABLE_LINTERS]
   runner_options: [--install, --native-setup, --native, --prerun]
   skills: [megalinter-setup, megalinter-setup#native-mode]
   linters: []
-  reporters: []
+  reporters: [GitHubComment]
   ci: [gitHubActions]
   docs: [install-github, install-native, install-assisted, flavors]
   hooks: []
@@ -26,7 +26,7 @@ screenshots:
   - annotated/agent/1-3-pr-report
   - annotated/web/pr-setup-error
   - annotated/agent/1-3-check
-source_rev: "22654980dc2a"
+source_rev: "64b41bbdda52"
 ---
 
 # Laboratorio 1.3 - Deje que su agente configure MegaLinter
@@ -37,8 +37,14 @@ decisiones y verificar el resultado.
 
 ## La situación
 
+Patchwork se entrega en tres pasos: un agente escribe el cambio, la pull request ejecuta los tests,
+alguien fusiona. MegaLinter entra en este proceso dos veces:
+
+- **en la máquina donde trabaja el agente** (modo nativo): responde en segundos, antes de la pull request
+- **en la pull request** (CI): lo comprueba todo, y escribe el resultado donde revisa el equipo
+
 Las instrucciones de Maya fueron breves a propósito: quiere ver cómo trabaja usted con su agente. Usted
-decide tres cosas: dónde se ejecuta MegaLinter, qué versión y qué puede hacer commit el agente.
+decide dónde se ejecuta MegaLinter, qué versión y de qué puede hacer commit el agente.
 
 ## Antes de empezar
 
@@ -56,25 +62,43 @@ Objetivo: MegaLinter en la CI y en su máquina, con una sola petición.
 1. Envíe esto a su agente **(1)**:
 
     ```text title="Pídale a su agente"
-    Configure MegaLinter en este repositorio, con la versión beta: estoy aprendiendo v11.
+    Configure MegaLinter en este repositorio, en la CI y de forma nativa en mi máquina, con
+    la versión beta: estoy aprendiendo v11.
     ```
 
-2. La skill `megalinter-setup` **(2)** analiza el repositorio y luego ejecuta el instalador **(3)**. Le hace
-   preguntas. Responda:
+2. La skill `megalinter-setup` **(2)** analiza el repositorio y luego ejecuta el instalador **(3)**. Puede
+   hacerle preguntas. Responda:
     - **Dónde se ejecuta MegaLinter**: **CI y nativo (recomendado)**
     - **Qué linters se ejecutan de forma nativa**: vaya al paso 2 antes de responder
-    - **Hooks de pre-commit**: **Sin hooks**. Los configura en el Laboratorio 2.8
+    - **Git hooks**: **Sin hooks**. Los configura en el Laboratorio 2.8
     - **Cómo ver MegaLinter en acción**, su última pregunta: **todavía no**. Lee los archivos en el paso 3
       y luego abre la pull request en el paso 4
 
     Elige el flavor según lo que encontró: para un repositorio que mezcla tantos lenguajes, `all`. Nunca
     hace commit ni push sin preguntarle.
 
+3. Cuando la configuración termine, incluida su respuesta del paso 2, deje fuera los linters que
+   ralentizarían sus ejecuciones, o las harían fallar al azar:
+
+    ```text title="Pídale a su agente"
+    Deje estos linters fuera de MegaLinter, con el motivo en un comentario:
+    - REPOSITORY_GRYPE: lento, Trivy y OSV-Scanner encuentran las mismas vulnerabilidades
+    - TERRAFORM_TFLINT, KUBERNETES_KUBECONFORM, JSON_V8R y YAML_V8R: fallan cuando falla un
+      sitio web
+    ```
+
 #### Por qué
 
 La skill no improvisa un workflow: ejecuta `mega-linter-runner --install`, el instalador oficial, con
 opciones elegidas según lo que encontró en el repositorio. Eso le da un workflow de CI y un
 `.mega-linter.yml` que siguen las plantillas de MegaLinter, lo que cuenta cada vez que actualice.
+
+Grype descarga toda su base de datos de vulnerabilidades en cada ejecución de la CI: más de un minuto de
+espera, por vulnerabilidades que Trivy y OSV-Scanner también señalan. TFLint descarga sus plugins de GitHub,
+que limita las descargas anónimas, y kubeconform y v8r descargan sus esquemas de un sitio web: una
+comprobación que falla sin motivo enseña al equipo a ignorarla. Checkov y Trivy siguen comprobando los
+archivos de Terraform y Kubernetes. Elegir sus herramientas antes de leer sus hallazgos forma parte de una
+configuración. Apagar un linter porque encontró algo, no: el Laboratorio 1.4 lo rechaza.
 
 <details markdown="1"><summary>Bajo el capó: lo que ejecutó el agente</summary>
 
@@ -103,6 +127,7 @@ Abra `.mega-linter.yml` junto al agente. Sus claves:
 - **`APPLY_FIXES: all`** **(7)**: cada linter capaz de corregir sus hallazgos (formateadores, ruff, eslint...) los
   corrige durante la ejecución; `none` solo informa
 - **`SHOW_ELAPSED_TIME: true`** **(8)**: el informe muestra cuánto tiempo tardó cada linter
+- **`DISABLE_LINTERS`**, más abajo en el archivo: los cinco linters que dejó fuera, con sus motivos
 
 ![VS Code: los archivos nuevos en el Explorador, .mega-linter.yml abierto con sus claves, y Claude Code que carga la skill megalinter-setup y ejecuta el instalador con la beta](../../_assets/annotated/agent/1-3-setup.png)
 
@@ -125,7 +150,6 @@ Las claves de `.github/workflows/mega-linter.yml`:
 `.cspell.json` contiene las palabras que cspell acepta y las rutas que omite, `.jscpd.json` el umbral de
 copia y pega de jscpd y las rutas que omite.
 
-
 ### 2. Decida qué se ejecuta en su máquina
 
 Objetivo: una lista corta de linters rápidos en `NATIVE_LINTERS`.
@@ -133,7 +157,7 @@ Objetivo: una lista corta de linters rápidos en `NATIVE_LINTERS`.
 #### Qué hacer
 
 1. El agente muestra los linters propuestos para su máquina y los que se dejan a la CI, cada uno con un
-   motivo **(1)**, y pregunta por los hooks de pre-commit **(2)**. Lea ambas listas.
+   motivo **(1)**, y pregunta por los git hooks **(2)**. Lea ambas listas.
 
     ![Claude Code hace dos preguntas: los linters propuestos en nativo y los que se dejan a la CI, y luego los hooks](../../_assets/annotated/agent/1-3-native.png)
 2. Acepte la propuesta. Si quiere entender un motivo, pregunte **(3)**:
@@ -204,14 +228,14 @@ Objetivo: la configuración en GitHub, con MegaLinter ejecutándose sobre ella.
 1. Envíe **(1)**:
 
     ```text title="Pídale a su agente"
-    Abra una pull request con los archivos de configuración, sin cambiarlos. Avíseme cuando la
-    comprobación de MegaLinter haya terminado. No corrija todavía los errores de lint, y deje mis
-    otros cambios sin commit.
+    Abra una pull request con los archivos de configuración, sin cambiarlos. Avíseme
+    cuando la comprobación de MegaLinter haya terminado. No corrija todavía los errores
+    de lint, y deje mis otros cambios sin commit.
     ```
 
     El agente hace commit en una rama nueva **(2)** y abre la pull request **(3)**. Un subagente vigila la
     comprobación, para que los largos logs de la CI queden fuera de su conversación. Los archivos que la
-    primera ejecución nativa corrigió quedan sin commit en su clon: el Lab 1.4 los commitea con las demás
+    primera ejecución nativa corrigió quedan sin commit en su clon: el Laboratorio 1.4 los commitea con las demás
     correcciones.
 
     Si el agente pregunta si desactivar primero el auto-fix en CI, deje los archivos sin cambios: MegaLinter
@@ -219,7 +243,8 @@ Objetivo: la configuración en GitHub, con MegaLinter ejecutándose sobre ella.
 
     ![Claude Code hace commit en una rama nueva, abre la pull request y luego confía la vigilancia de la CI al subagente megalinter-watcher](../../_assets/annotated/agent/1-3-pr.png)
 
-    Cuando la comprobación termina, el agente informa de ella **(4)**: cada linter en error, su número de errores y lo que encontró:
+    Cuando la comprobación termina, el agente informa de ella **(4)**: MegaLinter no pasa, con cada linter
+    en error, su número de errores y lo que encontró:
 
     ![Claude Code informa de que la comprobación de MegaLinter falló, con una tabla de los linters en error y lo que encontró cada uno](../../_assets/annotated/agent/1-3-pr-report.png)
 
@@ -230,13 +255,44 @@ y el Laboratorio 1.4 la pone en verde.
 
 #### Lo que debería ver ahora
 
-Una pull request en su fork, con una comprobación **MegaLinter** que termina en fallo, y un comentario de
-MegaLinter **(5)** que enumera los linters que encontraron errores **(6)**.
+Una pull request en su fork con dos comprobaciones: **Tests**, en verde, y **MegaLinter**, que termina en
+fallo.
+
+### 5. Lea el comentario de MegaLinter
+
+Objetivo: leer el resultado donde lo lee su equipo.
+
+#### Qué hacer
+
+1. Abra la pull request en GitHub y baje hasta el comentario **MegaLinter analysis** **(5)**.
+2. Busque un linter que bloquea **(6)**, y uno que solo avisa **(7)**.
+3. Haga clic en un número de errores **(8)**: abre la ejecución de la CI, cuyo log contiene lo que encontró
+   el linter.
+
+#### Por qué
+
+Quienes revisan no abren los logs de la CI. MegaLinter escribe su resultado como comentario en cada pull
+request, y actualiza el mismo comentario en cada ejecución: sea quien sea el autor del cambio, una persona o
+un agente, todos leen el mismo informe. Su agente también lee estos resultados, en el Laboratorio 1.4.
+
+#### Lo que debería ver ahora
+
+El título da el veredicto **(5)**: **Error**, así que esta pull request no se puede fusionar tal como está.
+Cada línea es un linter:
+
+- **❌** **(6)**: encontró errores, y bloquea la pull request
+- **⚠️** **(7)**: encontró algo, pero no bloquea
+- **✅**: no encontró nada
+- **Errors** **(8)**: cuántos encontró. **Max errors** está vacío hasta que usted acepte una deuda, en el
+  Laboratorio 1.4
+- **Fixed**: archivos que MegaLinter corrigió por sí mismo
 
 ![El comentario de MegaLinter en la pull request: MegaLinter analysis Error, y una tabla de linters con sus errores](../../_assets/annotated/web/pr-setup-error.png)
 
 ## Si algo sale mal
 
+- **El agente configura MegaLinter solo en la CI**: dígale "configure también el modo nativo". Añade
+  `NATIVE_LINTERS` a la configuración que acaba de escribir
 - **El agente instala la última versión publicada en lugar de la beta**: dígale "use MEGALINTER_VERSION
   beta y `oxsecurity/megalinter@beta`, el curso enseña v11"
 - **La configuración nativa falla por falta de un runtime**: pida a su agente que ejecute el doctor de
@@ -247,6 +303,8 @@ MegaLinter **(5)** que enumera los linters que encontraron errores **(6)**.
   nativa
 - **La comprobación de MegaLinter no arranca**: Actions está desactivado en su fork. Vea el paso 2 del
   Laboratorio 1.2
+- **No hay ningún comentario de MegaLinter**: espere al final de la comprobación y luego recargue la página.
+  Si sigue sin aparecer, pregunte a su agente si el workflow tiene el permiso `pull-requests: write`
 
 ## Verifique su trabajo
 

@@ -2,7 +2,7 @@
 title: "Intégrez MegaLinter à votre livraison avec des agents"
 description: "Un cours pratique gratuit : faites de MegaLinter v11 une étape de la façon dont les agents de code livrent votre code, en CI et en natif, en trois niveaux avec un badge chacun."
 lang: fr
-source_rev: "98c8a0ad5120"
+source_rev: "a8a5b358ee18"
 ---
 
 # Intégrez MegaLinter à votre livraison avec des agents

@@ -25,7 +25,7 @@ screenshots:
   - annotated/web/pr-mergebox-red
   - annotated/agent/1-6-claim
   - annotated/web/claim-form
-source_rev: "b437b5bac961"
+source_rev: "e873e0b97050"
 ---
 
 # Laboratorio 1.6 - Proyecto final: proteja main y entregue una funcionalidad en verde
@@ -96,12 +96,12 @@ Objetivo: una funcionalidad que el agente comprueba por sí mismo, hasta una pul
     El agente escribe el cambio y su test, y luego ejecuta MegaLinter en su máquina **(2)**, porque
     `AGENTS.md` lo pide:
 
-    ![Claude Code escribe el cambio y sus tests, y luego ejecuta MegaLinter en nativo con un subagente de ejecución](../../_assets/annotated/agent/1-6-feature-native.png)
+    ![Claude Code dice que los tests pasan y que ahora toca MegaLinter, lo ejecuta en nativo, y luego comprueba si los errores vienen de sus archivos](../../_assets/annotated/agent/1-6-feature-native.png)
 
-    Abre la pull request e informa de lo que comprobó **(3)**, con la deuda aceptada sin cambios **(4)**.
-    Si no esperó a la CI, pídale que le avise cuando las comprobaciones estén en verde:
+    Abre la pull request e informa de lo que comprobó **(3)**, y luego de lo que queda de la deuda aceptada
+    **(4)**. Si no esperó a la CI, pídale que le avise cuando las comprobaciones estén en verde:
 
-    ![VS Code muestra el nuevo parámetro count de scoring.py junto al informe de Claude Code: MegaLinter en verde en la pull request, la deuda sin cambios](../../_assets/annotated/agent/1-6-feature.png)
+    ![VS Code muestra el nuevo parámetro count de scoring.py junto al informe de Claude Code: el cambio, su test, los errores que corrigió y la deuda aceptada que queda](../../_assets/annotated/agent/1-6-feature.png)
 
 #### Por qué
 

@@ -25,7 +25,7 @@ screenshots:
   - annotated/web/pr-mergebox-red
   - annotated/agent/1-6-claim
   - annotated/web/claim-form
-source_rev: "b437b5bac961"
+source_rev: "e873e0b97050"
 ---
 
 # Lab 1.6 - Défi final : protégez main et livrez une fonctionnalité au vert
@@ -98,12 +98,13 @@ Objectif : une fonctionnalité que l'agent vérifie lui-même, jusqu'à une pull
     L'agent écrit la modification et son test, puis lance MegaLinter sur votre machine **(2)**, parce que
     `AGENTS.md` le demande :
 
-    ![Claude Code écrit la modification et ses tests, puis lance MegaLinter en natif avec un sous-agent d'exécution](../../_assets/annotated/agent/1-6-feature-native.png)
+    ![Claude Code dit que les tests passent et que MegaLinter vient ensuite, le lance en natif, puis vérifie si les erreurs viennent de ses fichiers](../../_assets/annotated/agent/1-6-feature-native.png)
 
-    Il ouvre la pull request et rend compte de ce qu'il a vérifié **(3)**, avec la dette acceptée inchangée
-    **(4)**. S'il n'a pas attendu la CI, demandez-lui de vous prévenir quand les vérifications sont vertes :
+    Il ouvre la pull request et rend compte de ce qu'il a vérifié **(3)**, puis de ce qui reste de la dette
+    acceptée **(4)**. S'il n'a pas attendu la CI, demandez-lui de vous prévenir quand les vérifications
+    sont vertes :
 
-    ![VS Code montre le nouveau paramètre count de scoring.py à côté du rapport de Claude Code : MegaLinter au vert sur la pull request, la dette inchangée](../../_assets/annotated/agent/1-6-feature.png)
+    ![VS Code montre le nouveau paramètre count de scoring.py à côté du rapport de Claude Code : la modification, son test, les erreurs corrigées, et la dette acceptée qui reste](../../_assets/annotated/agent/1-6-feature.png)
 
 #### Pourquoi
 
@@ -155,7 +156,7 @@ ajuste la configuration.
 ## En cas de problème
 
 - **L'agent n'a pas lancé MegaLinter avant la pull request** : vérifiez que vous avez ouvert une nouvelle
-  session, et que `AGENTS.md` est mergé sur la branche depuis laquelle vous travaillez. Puis demandez « as-tu
+  session, et que `AGENTS.md` est mergé sur la branche depuis laquelle vous travaillez. Puis demandez « avez-vous
   suivi AGENTS.md ? »
 - **`MegaLinter` ou `Tests` n'apparaît pas dans Add checks** : GitHub ne propose que les vérifications exécutées ces
   derniers jours. Poussez n'importe quel commit sur une pull request pour la lancer, puis réessayez

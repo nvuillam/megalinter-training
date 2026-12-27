@@ -14,7 +14,7 @@ depends_on:
   ci: [gitHubActions]
   docs: [observability]
   hooks: []
-source_rev: "5616fcd50b79"
+source_rev: "601271cdbcef"
 ---
 
 # Lab 3.7 - Observabilité avec Grafana Cloud

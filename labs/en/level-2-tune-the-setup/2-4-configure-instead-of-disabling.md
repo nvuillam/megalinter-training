@@ -6,7 +6,7 @@ level: 2
 lab: 4
 lang: en
 depends_on:
-  variables: [PYTHON_PYLINT_PRE_COMMANDS, DISABLE_LINTERS, DISABLE_ERRORS_LINTERS, LINTER_RULES_PATH]
+  variables: [PYTHON_PYLINT_PRE_COMMANDS, PYTHON_PYRIGHT_PRE_COMMANDS, PYTHON_TY_PRE_COMMANDS, DISABLE_LINTERS, DISABLE_ERRORS_LINTERS, LINTER_RULES_PATH]
   runner_options: [--native]
   skills: [megalinter-fix, megalinter-check]
   linters: [PYTHON_BANDIT, PYTHON_PYLINT, PYTHON_RUFF, PYTHON_FLAKE8, TYPESCRIPT_ES, REPOSITORY_CHECKOV, ACTION_ACTIONLINT, ACTION_ZIZMOR, SPELL_CSPELL, MARKDOWN_MARKDOWNLINT, REPOSITORY_TRIVY]
@@ -85,7 +85,8 @@ Goal: false positives handled by configuration, each with a reason.
 
 #### Do
 
-1. The skill asks you before it disables or skips anything, or lists what needs your decision **(7)**. For the demo infrastructure, answer:
+1. The skill asks you before it disables or skips anything, or lists what needs your decision **(7)**. For the
+   demo infrastructure, answer:
     - the public bucket of `infra/terraform/main.tf`: **make it private and harden it** **(8)**, and skip
       the checks that need a second region, with a reason
     - the image tag and digest of `kubernetes/deployment.yaml`: **skip them with a reason**, the demo

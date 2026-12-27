@@ -6,10 +6,10 @@ level: 2
 lab: 4
 lang: es
 depends_on:
-  variables: [TERRAFORM_TFLINT_UNSECURED_ENV_VARIABLES, PYTHON_PYLINT_PRE_COMMANDS, DISABLE_LINTERS, DISABLE_ERRORS_LINTERS, LINTER_RULES_PATH]
+  variables: [PYTHON_PYLINT_PRE_COMMANDS, PYTHON_PYRIGHT_PRE_COMMANDS, PYTHON_TY_PRE_COMMANDS, DISABLE_LINTERS, DISABLE_ERRORS_LINTERS, LINTER_RULES_PATH]
   runner_options: [--native]
   skills: [megalinter-fix, megalinter-check]
-  linters: [PYTHON_BANDIT, PYTHON_PYLINT, PYTHON_RUFF, PYTHON_FLAKE8, TYPESCRIPT_ES, TERRAFORM_TFLINT, REPOSITORY_CHECKOV, KUBERNETES_KUBECONFORM, ACTION_ACTIONLINT, ACTION_ZIZMOR, SPELL_CSPELL, MARKDOWN_MARKDOWNLINT, REPOSITORY_TRIVY]
+  linters: [PYTHON_BANDIT, PYTHON_PYLINT, PYTHON_RUFF, PYTHON_FLAKE8, TYPESCRIPT_ES, REPOSITORY_CHECKOV, ACTION_ACTIONLINT, ACTION_ZIZMOR, SPELL_CSPELL, MARKDOWN_MARKDOWNLINT, REPOSITORY_TRIVY]
   reporters: []
   ci: [gitHubActions]
   docs: [config-linters, config-activation]
@@ -21,7 +21,7 @@ screenshots:
   - annotated/agent/2-4-exceptions
   - annotated/agent/2-4-trivy
   - annotated/web/pr-teammate-fixed
-source_rev: "93587da2b483"
+source_rev: "0e68fc1e5063"
 ---
 
 # Laboratorio 2.4 - Configure los linters en lugar de desactivarlos
@@ -62,9 +62,8 @@ Objetivo: los problemas del código corregidos, en todos los lenguajes.
 #### Por qué
 
 Cada uno de ellos es un riesgo real o un error real: una llamada HTTP sin timeout que puede quedarse
-colgada para siempre, una clave de caché MD5 y un cargador YAML que ejecuta código (bandit), una variable
-de Terraform sin usar (tflint), un bucket que cualquiera puede leer y un contenedor con root en el nodo
-(checkov), un número de réplicas escrito como cadena (kubeconform), una entrada de workflow pegada en un
+colgada para siempre, una clave de caché MD5 y un cargador YAML que ejecuta código (bandit), un bucket que
+cualquiera puede leer y un contenedor con root en el nodo (checkov), una entrada de workflow pegada en un
 shell (actionlint, zizmor). La guía de corrección de cada linter, cargada por la skill, indica cómo
 corregir en lugar de silenciar. Los secretos y las dependencias esperan al Laboratorio 2.5: necesitan
 decisiones que van más allá del código.
@@ -106,9 +105,10 @@ Objetivo: los falsos positivos tratados mediante configuración, cada uno con un
     - los nombres del equipo en `config/team.yml` (cspell): **añadirlos al diccionario del proyecto**
     - `random.choice` en `github_client.py` (bandit B311): **justificarlo en línea**. Elige un revisor de
       reserva, no es seguridad
-    - `import-error` en `yaml` y `requests` (pylint): **instalarlos para pylint**, con un comentario:
-      MegaLinter no instala las dependencias de la API
-    - la variable `environment` sin usar (tflint): **eliminarla**
+    - `import-error` en `yaml` y `requests` (pylint, pyright, ty): **instalarlos con
+      `PYTHON_PYLINT_PRE_COMMANDS`, `PYTHON_PYRIGHT_PRE_COMMANDS` y `PYTHON_TY_PRE_COMMANDS`**, con un
+      comentario: MegaLinter no instala las dependencias de la API. Rechace un `PRE_COMMANDS` solo: se
+      ejecuta antes de cada ejecución, sean cuales sean los linters
 
 #### Por qué
 
@@ -119,7 +119,7 @@ el Nivel 1.
 
 #### Lo que debería ver ahora
 
-`.mega-linter.yml` retira los umbrales del Lab 1.4 **(9)** (paso 3) e instala las bibliotecas de la API
+`.mega-linter.yml` retira los umbrales del Laboratorio 1.4 **(9)** (paso 3) e instala las bibliotecas de la API
 para pylint, con un comentario que dice por qué **(10)** y el comando **(11)**. El agente lo explica **(12)**:
 
 ![VS Code muestra el diff de .mega-linter.yml: los umbrales eliminados y el pre-comando de pylint añadido, junto al informe del agente](../../_assets/annotated/agent/2-4-config.png)
@@ -136,7 +136,8 @@ Las claves que hay que leer:
 - **`PYTHON_PYLINT_PRE_COMMANDS`**: un comando que MegaLinter ejecuta antes de pylint. En la imagen de
   MegaLinter, pylint tiene su propio entorno virtual: el comando instala allí `requests` y `PyYAML`, con el
   `pip` de ese entorno (`/venvs/pylint/bin/pip`) o con `venv: pylint`, para que pylint pueda leer los
-  módulos que importa la API
+  módulos que importa la API. Solo se ejecuta cuando se ejecuta pylint, es decir en la CI: pylint no está en
+  `NATIVE_LINTERS`
 - **`# checkov:skip=<ID>:<reason>`** en el recurso: checkov omite esa comprobación solo en ese recurso, e
   imprime el motivo en su informe
 
@@ -203,7 +204,7 @@ Una lista corta en la que cada excepción tiene un motivo **(14)**: `DISABLE`, `
 `DISABLE_ERRORS_LINTERS`, los umbrales y las supresiones en línea (`noqa`, `nosec`, `eslint-disable`,
 `checkov:skip`...). Las que no tienen motivo reciben uno **(15)**:
 
-![Claude Code lista las excepciones del repositorio en tablas, cada una con su motivo, y añade el motivo que faltaba a una regla de ESLint](../../_assets/annotated/agent/2-4-exceptions.png)
+![Claude Code lista las excepciones del repositorio en una tabla, cada una con su motivo, y anota el motivo que faltaba para una ruta ignorada](../../_assets/annotated/agent/2-4-exceptions.png)
 
 ### 5. Haga commit y siga la pull request
 
@@ -233,34 +234,29 @@ bucket es privado), y un segundo escáner puede informar de lo que ya informó e
 
 #### Lo que debería ver ahora
 
-Un comentario de MegaLinter en el que pasan los linters del workflow **(18)**, de la infraestructura
-**(19)** y de Terraform **(22)**. Solo los secretos **(21)** y las dependencias vulnerables **(20)**
-siguen fallando: son el Laboratorio 2.5. DevSkim también falla, por el comentario `TODO` junto a la clave
-escrita en el código, que se va con la clave.
+Un comentario de MegaLinter en el que pasan los linters del workflow **(18)** y de la infraestructura
+**(19)**. Solo los secretos **(21)** y las dependencias vulnerables **(20)** siguen fallando: son el
+Laboratorio 2.5. DevSkim también falla, por el comentario `TODO` junto a la clave escrita en el código, que
+se va con la clave. Pueden quedar algunos hallazgos de los linters que solo se ejecutan en la CI, como
+pylint o checkov: el agente los corrige en el Laboratorio 2.5, antes de la fusión.
 
-![El comentario de MegaLinter después de las correcciones: actionlint, checkov y tflint pasan, los escáneres de secretos y de dependencias siguen fallando](../../_assets/annotated/web/pr-teammate-fixed.png)
+![El comentario de MegaLinter después de las correcciones: actionlint y checkov pasan, los escáneres de secretos y de dependencias siguen fallando](../../_assets/annotated/web/pr-teammate-fixed.png)
 
 ## Si algo sale mal
 
-- **TFLint falla con `Failed to install a plugin` y `401 Bad credentials`**: MegaLinter oculta
-  `GITHUB_TOKEN` a los linters, así que `tflint --init` descarga sus plugins sin autenticación y puede
-  alcanzar el límite de la API de GitHub. Pida al agente que deje a tflint leer el token:
-  **`TERRAFORM_TFLINT_UNSECURED_ENV_VARIABLES: [GITHUB_TOKEN]`** se lo entrega solo a tflint.
-  `<LINTER_KEY>_UNSECURED_ENV_VARIABLES` funciona igual para cualquier linter
 - **La comprobación dice que `docs/hackathon.md` todavía tiene el problema MD030**: el agente descartó la
   corrección de su ejecución nativa junto con los cambios de fin de línea de otros archivos. Pídale que
   conserve las correcciones hechas por MegaLinter
-- **El agente cambia `random.choice` por `secrets.choice`, o le encuentra un uso a la variable sin usar**:
-  ambas cosas solo silencian el linter, y la verificación de este laboratorio lo señala. Pida
-  `# nosec B311` con su motivo, y que se elimine la variable
+- **El agente cambia `random.choice` por `secrets.choice`**: eso solo silencia el linter, y la verificación
+  de este laboratorio lo señala. Pida `# nosec B311` con su motivo
 - **cspell informa de decenas de palabras en un archivo de configuración que copió el agente**, como un
   `.pylintrc` completo: pida un archivo corto con solo los ajustes que necesita
 - **pylint falla con `E0015 Unrecognized option found: suggestion-mode`**: la configuración de pylint por
   defecto de MegaLinter define una opción que pylint 4 eliminó, corregido en las imágenes beta recientes.
   Mientras su imagen no tenga la corrección, un `.pylintrc` con `errors-only=yes` mantiene las mismas
   reglas
-- **kubeconform y checkov siguen reportando el deployment**: pida al agente que vuelva a ejecutar
-  ambos sobre el archivo; una corrección de Kubernetes a menudo necesita el `securityContext` y los
+- **checkov sigue reportando el deployment**: pida al agente que lo vuelva a ejecutar sobre el archivo;
+  una corrección de Kubernetes a menudo necesita el `securityContext` y los
   límites de recursos a la vez
 - **zizmor sigue reportando el workflow**: la entrada debe pasar por una variable de entorno, no pegarse
   con `${{ }}` dentro de `run:`

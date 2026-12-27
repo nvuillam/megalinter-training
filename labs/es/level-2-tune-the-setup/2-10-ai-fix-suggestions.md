@@ -14,7 +14,7 @@ depends_on:
   ci: [gitHubActions]
   docs: [llm-advisor, llm-providers]
   hooks: []
-source_rev: "8a2f6d8646e6"
+source_rev: "db6f461a16f7"
 ---
 
 # Laboratorio 2.10 - Sugerencias de corrección por IA en los comentarios de pull request

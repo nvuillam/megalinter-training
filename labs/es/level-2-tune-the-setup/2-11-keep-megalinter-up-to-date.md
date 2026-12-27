@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/2-11-dep
   - annotated/agent/2-11-up
-source_rev: "9c69f0388db2"
+source_rev: "827c4565fbea"
 ---
 
 # Laboratorio 2.11 - Mantenga MegaLinter actualizado
@@ -64,11 +64,12 @@ versión con la que se instalaron, hasta la actualización del paso 2.
 #### Lo que debería ver ahora
 
 `.github/dependabot.yml` en `main` (o una configuración de Renovate si la prefiere) **(1)**. El agente
-puede añadir que MegaLinter en sí solo está cubierto en parte mientras el curso usa la beta: `beta` no es
-una versión que Dependabot pueda seguir **(2)**. En un fork, compruebe que las actualizaciones de
-versión de Dependabot están activadas **(3)**:
+le dice que MegaLinter en sí no está cubierto mientras el curso usa la beta: `beta` no es una versión que
+Dependabot pueda seguir **(2)**:
 
-![VS Code muestra .github/dependabot.yml con su frecuencia semanal y su espera, junto a las notas del agente sobre la beta y los forks](../../_assets/annotated/agent/2-11-dep.png)
+![VS Code muestra .github/dependabot.yml con su frecuencia semanal, junto a la nota del agente sobre la beta](../../_assets/annotated/agent/2-11-dep.png)
+
+En un fork, Dependabot puede estar desactivado: compruébelo en **Insights > Dependency graph > Dependabot**.
 
 ### 2. Actualice con el agente
 
@@ -100,9 +101,9 @@ y los git hooks, algo que un simple cambio de versión no hace.
 #### Lo que debería ver ahora
 
 Una pull request fusionada que actualiza MegaLinter. Si no había nada que actualizar, el agente lo dice
-tras su prompt **(4)**, con lo que comprobó **(5)**, y no abre ninguna pull request: también es un
+tras su prompt **(3)**, con lo que comprobó **(4)**, y no abre ninguna pull request: también es un
 resultado correcto. Patchwork usa la beta, que avanza por sí sola: cada ejecución de la CI descarga la más
-reciente **(6)**.
+reciente **(5)**.
 
 ![La respuesta del agente a la actualización: nada que actualizar en Patchwork, lo que comprobó y por qué la beta avanza por sí sola](../../_assets/annotated/agent/2-11-up.png)
 

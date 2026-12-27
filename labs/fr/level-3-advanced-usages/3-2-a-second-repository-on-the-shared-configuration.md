@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/3-2-setup
   - annotated/agent/3-2-where
-source_rev: "e66854a2b098"
+source_rev: "bb09d2cb48ce"
 ---
 
 # Lab 3.2 - Un second dépôt sur la configuration partagée

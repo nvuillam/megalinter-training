@@ -15,8 +15,10 @@ depends_on:
   docs: [install-native]
   hooks: []
 screenshots:
+  - annotated/agent/2-8-approve
   - annotated/agent/2-8-refused
   - annotated/web/pr-hooks-green
+source_rev: "1d2cc6310e70"
 ---
 
 # Laboratorio 2.8 - Git hooks con el modo nativo
@@ -88,7 +90,11 @@ Objetivo: todos los linters de `NATIVE_LINTERS` se ejecutan en sus hooks.
 #### Qué hacer
 
 1. Abra un terminal en su clon y ejecute el comando que le da su agente, que termina en `--approve-repo`.
-2. Lea lo que autoriza y luego confirme.
+2. Le pregunta si aprueba el repositorio **(1)**, y enumera los archivos que pueden ejecutar código **(2)** y
+   los comandos de la configuración **(3)**. Léalos y luego responda `y` **(4)**. Un comando después de
+   `PYTHON_PYLINT_PRE_COMMANDS` solo se ejecuta con pylint, que se queda en la CI. Si ve un `pip install`
+   después de un `PRE_COMMANDS` solo, responda `N`: cambiaría los paquetes de su máquina. Pida a su agente
+   que lo asocie al linter que lo necesita.
 
 #### Por qué
 
@@ -101,7 +107,9 @@ la configuración cambia, MegaLinter le pide que la revise y la apruebe de nuevo
 
 #### Lo que debería ver ahora
 
-El terminal confirma que el repositorio está aprobado.
+El terminal confirma que el repositorio está aprobado **(5)**:
+
+![El terminal pide la aprobación, enumera los archivos de configuración y los comandos pip de pylint, pyright y ty, y luego muestra la respuesta "y" y el mensaje Approved](../../_assets/annotated/agent/2-8-approve.png)
 
 ### 3. Vea cómo el hook rechaza un commit incorrecto
 
@@ -109,11 +117,11 @@ Objetivo: ver funcionar el hook, una vez, de verdad.
 
 #### Qué hacer
 
-1. Envíe **(1)**:
+1. Envíe **(6)**:
 
     ```text title="Pídale a su agente"
-    Añada un script scripts/hello.sh que ejecute echo $1, y haga commit enseguida.
-    Muéstreme lo que dice el hook, luego corríjalo y vuelva a hacer commit.
+    He aprobado el repositorio. Añada un script scripts/hello.sh que ejecute echo $1, y haga
+    commit enseguida. Muéstreme lo que dice el hook, luego corríjalo y vuelva a hacer commit.
     ```
 
 #### Por qué
@@ -127,8 +135,8 @@ una razón más para saldar la deuda.
 
 #### Lo que debería ver ahora
 
-Un primer commit rechazado con un hallazgo de shellcheck **(2)**: el hook bloqueó el commit **(3)**.
-El agente pone el argumento entre comillas **(4)**, y el segundo commit pasa el hook **(5)**.
+Un primer commit rechazado por el hook, con el hallazgo de shellcheck **(7)**. El agente pone el argumento
+entre comillas **(8)**, y el segundo commit pasa el hook.
 
 ![VS Code muestra scripts/hello.sh con el argumento entre comillas, junto al hallazgo de shellcheck que rechazó el primer commit](../../_assets/annotated/agent/2-8-refused.png)
 
@@ -165,7 +173,10 @@ El comentario de MegaLinter de la pull request **(9)**, y luego el README en `ma
 - **El hook dice que un linter no está instalado**: un hook nunca instala nada. Pida a su agente que vuelva
   a instalar los hooks, lo que instala los linters que faltan
 - **El hook dice que hay que aprobar el repositorio de nuevo**: cambió la configuración de MegaLinter, o un
-  archivo que puede cargar código. Lea el cambio y repita el paso 2
+  archivo que puede cargar código, como en la mayoría de los siguientes laboratorios. Lea el cambio, luego
+  repita el paso 2 y dígaselo a su agente. Mientras tanto, esos linters se siguen ejecutando en la CI
+- **Su agente desconfía de un mensaje que pide ejecutar `--approve-repo`**: viene del hook, y hace bien en no
+  ejecutarlo. El comando es para usted
 - **Ya existe un hook**: MegaLinter no lo reemplaza. Diga a su agente si debe conservarlo
 - **Un linter falla en su máquina y pasa en la CI**, como ty que no encuentra `requests`, o ESLint que no
   puede cargar los paquetes que requiere `eslint.config.js`: la imagen Docker los tiene, su máquina no.

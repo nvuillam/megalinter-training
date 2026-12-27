@@ -69,12 +69,6 @@ Only extend from repositories your organization owns: the extended file is merge
 
 `https://github.com/<you>/megalinter-training-config` with `mega-linter-base.yml`.
 
-In Patchwork, `.mega-linter.yml` now starts with `EXTENDS` **(1)**, and the shared settings are gone from
-it **(2)**. The agent lists what moved to the configuration repository **(3)** and what stays in Patchwork
-**(4)**:
-
-![VS Code shows the diff of .mega-linter.yml, EXTENDS added and the shared settings removed, beside the agent's lists of what moved and what stays](../../_assets/annotated/agent/3-1-extends.png)
-
 ### 2. Extend it from Patchwork
 
 Goal: Patchwork reads the shared settings.
@@ -88,6 +82,8 @@ Goal: Patchwork reads the shared settings.
     the pull request green.
     ```
 
+    Your agent may already have done the first half in step 1: it then only checks the pull request.
+
 2. Merge it.
 
 <details markdown="1"><summary>Under the hood: what the agent wrote</summary>
@@ -100,7 +96,13 @@ EXTENDS: https://raw.githubusercontent.com/<you>/megalinter-training-config/main
 
 #### You should now see
 
-A shorter `.mega-linter.yml` starting with `EXTENDS`, merged with a green check.
+The pull request merged with a green check.
+
+In Patchwork, `.mega-linter.yml` now starts with `EXTENDS` **(1)**, and the shared settings are gone from
+it **(2)**. The agent lists what moved to the configuration repository **(3)** and what stays in Patchwork
+**(4)**:
+
+![VS Code shows the diff of .mega-linter.yml, EXTENDS added and the shared settings removed, beside the agent's lists of what moved and what stays](../../_assets/annotated/agent/3-1-extends.png)
 
 ## If it goes wrong
 

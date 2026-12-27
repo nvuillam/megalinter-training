@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/2-12-why
   - annotated/agent/2-12-fix
-source_rev: "c61a253b0f51"
+source_rev: "a07c3ae75959"
 ---
 
 # Laboratorio 2.12 - Diagnostique una configuración rota
@@ -81,8 +81,8 @@ Dos problemas, y un cambio que vale la pena conservar:
   antes de que se ejecute ningún linter
 - **`PYTHON_RUFF_CONFIG_FILE`** **(2)** nombra un archivo del que nunca se hizo commit. Este falla en
   silencio: ruff se ejecuta con sus propias reglas por defecto, y nadie se daría cuenta
-- **`LINTER_TIMEOUT_SECONDS: 180`** **(3)** es válido, y hace lo que Kwame quería: ningún linter retiene la
-  CI más de tres minutos
+- **`LINTER_TIMEOUT_SECONDS: 180`** **(3)** es válido. No hace más rápido a ningún linter, pero ninguno puede
+  retener la CI más de tres minutos: esta es la parte útil del cambio
 
 ![El diagnóstico del agente sobre la pull request de Kwame: la URL de EXTENDS devuelve 404, el archivo de configuración de ruff no existe, y el límite de tiempo es válido](../../_assets/annotated/agent/2-12-why.png)
 
@@ -109,10 +109,10 @@ Kwame escribió el enlace antes que el archivo. Usted la construye de verdad en 
 #### Lo que debería ver ahora
 
 La pull request de Kwame fusionada, en verde, con su límite de tiempo. El agente indica lo que eliminó y
-que las comprobaciones pasan **(5)**. Si usted decide no conservar nada, cerrar la pull request con una nota
-para Kwame también vale:
+lo que conservó **(5)**. Si usted decide no conservar nada, cerrar la pull request con una nota para Kwame
+también vale:
 
-![El informe del agente tras reparar la rama de Kwame: los dos ajustes rotos eliminados, el límite de tiempo conservado, las comprobaciones en verde](../../_assets/annotated/agent/2-12-fix.png)
+![El informe del agente tras reparar la rama de Kwame: los dos ajustes rotos eliminados, el límite de tiempo conservado](../../_assets/annotated/agent/2-12-fix.png)
 
 ## Si algo sale mal
 

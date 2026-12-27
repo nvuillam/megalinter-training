@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/2-12-why
   - annotated/agent/2-12-fix
-source_rev: "c61a253b0f51"
+source_rev: "a07c3ae75959"
 ---
 
 # Lab 2.12 - Dépannez une configuration cassée
@@ -83,8 +83,8 @@ Deux problèmes, et une modification qui mérite d'être gardée :
   MegaLinter s'arrête avant qu'aucun linter ne tourne
 - **`PYTHON_RUFF_CONFIG_FILE`** **(2)** nomme un fichier qui n'a jamais été commité. Celui-ci échoue en
   silence : ruff tourne avec ses propres règles par défaut, et personne ne le remarquerait
-- **`LINTER_TIMEOUT_SECONDS: 180`** **(3)** est valide, et fait ce que Kwame voulait : aucun linter ne
-  retient la CI plus de trois minutes
+- **`LINTER_TIMEOUT_SECONDS: 180`** **(3)** est valide. Il ne rend aucun linter plus rapide, mais aucun ne
+  peut retenir la CI plus de trois minutes : c'est la partie utile de la modification
 
 ![Le diagnostic de l'agent sur la pull request de Kwame : l'URL d'EXTENDS renvoie 404, le fichier de configuration ruff n'existe pas, et le délai maximal est valide](../../_assets/annotated/agent/2-12-why.png)
 
@@ -110,11 +110,11 @@ Kwame a écrit le lien avant le fichier. Vous la construisez pour de vrai au Lab
 
 #### Vous devriez maintenant voir
 
-La pull request de Kwame mergée, au vert, avec son délai maximal. L'agent dit ce qu'il a retiré et que les
-checks passent **(5)**. Si vous décidez de ne rien garder, fermer la pull request avec un mot pour Kwame
+La pull request de Kwame mergée, au vert, avec son délai maximal. L'agent dit ce qu'il a retiré et ce
+qu'il a gardé **(5)**. Si vous décidez de ne rien garder, fermer la pull request avec un mot pour Kwame
 convient aussi :
 
-![Le compte rendu de l'agent après la réparation de la branche de Kwame : les deux réglages cassés ont disparu, le délai maximal est conservé, les checks sont au vert](../../_assets/annotated/agent/2-12-fix.png)
+![Le compte rendu de l'agent après la réparation de la branche de Kwame : les deux réglages cassés ont disparu, le délai maximal est conservé](../../_assets/annotated/agent/2-12-fix.png)
 
 ## En cas de problème
 

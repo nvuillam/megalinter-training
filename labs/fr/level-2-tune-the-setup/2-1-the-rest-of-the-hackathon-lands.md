@@ -21,7 +21,7 @@ screenshots:
   - annotated/agent/2-1-sort-security
   - annotated/web/pr-teammate-error
   - annotated/agent/2-1-plan
-source_rev: "1f30094eb960"
+source_rev: "6d0ee533393d"
 ---
 
 # Lab 2.1 - Le reste du hackathon arrive
@@ -88,9 +88,9 @@ Objectif : comprendre ce que MegaLinter dit d'un code que vous n'avez pas écrit
 1. Attendez la fin du check MegaLinter, puis envoyez **(4)** :
 
     ```text title="Demandez à votre agent"
-    Classez les résultats de MegaLinter sur la pull request de mes coéquipiers en quatre
-    groupes : fichiers à ne pas linter, réglages qui ne conviennent pas, vrais problèmes, et
-    sécurité. Ne modifiez rien.
+    Lisez le check MegaLinter de la pull request de mes coéquipiers en CI, et classez ses
+    résultats en quatre groupes : fichiers à ne pas linter, réglages qui ne conviennent pas,
+    vrais problèmes, et sécurité. Ne modifiez rien.
     ```
 
     Un sous-agent de surveillance lit les logs de la CI, puis l'agent classe chaque résultat : les fichiers à
@@ -144,11 +144,12 @@ code.
 
 #### Vous devriez maintenant voir
 
-Votre clone sur la branche `hackathon/the-rest-of-patchwork` **(12)**, affichée dans la barre d'état de
-VS Code **(13)**, et un plan en trois lignes **(14)**. Les nouveaux dossiers de la branche (`infra`,
-`kubernetes`, `docs`) apparaissent dans l'Explorateur.
+La barre d'état de VS Code affiche la branche `hackathon/the-rest-of-patchwork` **(12)**, et ses nouveaux
+dossiers (`infra`, `kubernetes`, `docs`) apparaissent dans l'Explorateur. Le plan a trois parties : votre
+machine, puis les exclusions, les corrections et la configuration **(13)**, puis la sécurité **(14)**. Votre
+agent peut vouloir commencer par la sécurité : les labs suivants gardent l'ordre du plan.
 
-![VS Code sur la branche des coéquipiers, avec les nouveaux dossiers dans l'Explorateur, à côté du plan en trois lignes de l'agent](../../_assets/annotated/agent/2-1-plan.png)
+![VS Code sur la branche des coéquipiers, avec les nouveaux dossiers dans l'Explorateur, à côté du plan de l'agent](../../_assets/annotated/agent/2-1-plan.png)
 
 ## En cas de problème
 
@@ -156,8 +157,6 @@ VS Code **(13)**, et un plan en trois lignes **(14)**. Les nouveaux dossiers de 
   fermée sans la merger, la commande l'ouvre de nouveau, à partir de votre `main` actuel
 - **Le check MegaLinter ne démarre pas sur la pull request** : Actions est désactivé dans votre fork,
   voir le Lab 1.2
-- **TFLint échoue avec `401 Bad credentials`** et ne lint rien : MegaLinter masque `GITHUB_TOKEN` aux
-  linters, et `tflint --init` ne peut pas télécharger ses plugins. Le Lab 2.4 confie le jeton à TFLint
 
 ## Vérifiez votre travail
 

@@ -20,7 +20,7 @@ screenshots:
   - annotated/web/pr-go-green
   - annotated/agent/2-13-claim
   - annotated/web/claim-form-2
-source_rev: "dfda69fdc4d6"
+source_rev: "853c84b69f77"
 ---
 
 # Lab 2.13 - Défi final : un coéquipier ajoute un nouveau langage

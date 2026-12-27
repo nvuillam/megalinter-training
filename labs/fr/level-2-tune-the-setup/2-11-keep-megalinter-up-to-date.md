@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/2-11-dep
   - annotated/agent/2-11-up
-source_rev: "9c69f0388db2"
+source_rev: "827c4565fbea"
 ---
 
 # Lab 2.11 - Gardez MegaLinter à jour
@@ -64,11 +64,13 @@ gardent la version avec laquelle ils ont été installés, jusqu'à la mise à n
 #### Vous devriez maintenant voir
 
 `.github/dependabot.yml` sur `main` (ou une configuration Renovate si vous la préférez) **(1)**. L'agent
-peut ajouter que MegaLinter lui-même n'est que partiellement couvert tant que le cours utilise la beta :
-`beta` n'est pas une version que Dependabot peut suivre **(2)**. Sur un fork, vérifiez que les mises
-à jour de version de Dependabot sont activées **(3)** :
+vous dit que MegaLinter lui-même n'est pas couvert tant que le cours utilise la beta : `beta` n'est pas une
+version que Dependabot peut suivre **(2)** :
 
-![VS Code montre .github/dependabot.yml avec sa fréquence hebdomadaire et son délai d'attente, à côté des remarques de l'agent sur la beta et sur les forks](../../_assets/annotated/agent/2-11-dep.png)
+![VS Code montre .github/dependabot.yml avec sa fréquence hebdomadaire, à côté de la remarque de l'agent sur la beta](../../_assets/annotated/agent/2-11-dep.png)
+
+Sur un fork, Dependabot peut être désactivé : vérifiez-le dans
+**Insights > Dependency graph > Dependabot**.
 
 ### 2. Mettez à niveau avec l'agent
 
@@ -100,9 +102,9 @@ les skills et les hooks git, ce qu'une simple montée de version ne fait pas.
 #### Vous devriez maintenant voir
 
 Une pull request mergée qui met MegaLinter à niveau. Si rien n'avait besoin d'être mis à niveau, l'agent le
-dit après votre prompt **(4)**, avec ce qu'il a vérifié **(5)**, et n'ouvre pas de pull request : c'est
+dit après votre prompt **(3)**, avec ce qu'il a vérifié **(4)**, et n'ouvre pas de pull request : c'est
 aussi un résultat correct. Patchwork utilise la beta, qui avance toute seule : chaque exécution de la CI
-télécharge la dernière **(6)**.
+télécharge la dernière **(5)**.
 
 ![La réponse de l'agent à la mise à niveau : rien à mettre à niveau dans Patchwork, ce qu'il a vérifié, et pourquoi la beta avance toute seule](../../_assets/annotated/agent/2-11-up.png)
 

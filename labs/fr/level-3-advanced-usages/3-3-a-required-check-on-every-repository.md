@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/web/cli-required
   - annotated/web/cli-required-green
-source_rev: "f73cbec94b29"
+source_rev: "36255e0f80da"
 ---
 
 # Lab 3.3 - Un check obligatoire sur chaque dépôt

@@ -16,7 +16,7 @@ depends_on:
   hooks: []
 screenshots:
   - annotated/agent/3-1-extends
-source_rev: "c5a931bce91d"
+source_rev: "441c040350f5"
 ---
 
 # Lab 3.1 - Une seule configuration pour tous les dépôts
@@ -73,12 +73,6 @@ fichier étendu est fusionné dans chaque exécution.
 
 `https://github.com/<you>/megalinter-training-config` avec `mega-linter-base.yml`.
 
-Dans Patchwork, `.mega-linter.yml` commence maintenant par `EXTENDS` **(1)**, et les réglages partagés en
-ont disparu **(2)**. L'agent liste ce qui est parti dans le dépôt de configuration **(3)** et ce qui reste
-dans Patchwork **(4)** :
-
-![VS Code montre le diff de .mega-linter.yml, EXTENDS ajouté et les réglages partagés retirés, à côté des listes de l'agent : ce qui part et ce qui reste](../../_assets/annotated/agent/3-1-extends.png)
-
 ### 2. Étendez-le depuis Patchwork
 
 Objectif : Patchwork lit les réglages partagés.
@@ -92,6 +86,9 @@ Objectif : Patchwork lit les réglages partagés.
     mettez la pull request au vert.
     ```
 
+    Votre agent a peut-être déjà fait la première moitié à l'étape 1 : il ne vérifie alors que la pull
+    request.
+
 2. Mergez-la.
 
 <details markdown="1"><summary>Sous le capot : ce que l'agent a écrit</summary>
@@ -104,7 +101,13 @@ EXTENDS: https://raw.githubusercontent.com/<you>/megalinter-training-config/main
 
 #### Vous devriez maintenant voir
 
-Un `.mega-linter.yml` plus court qui commence par `EXTENDS`, mergé avec une vérification au vert.
+La pull request mergée avec une vérification au vert.
+
+Dans Patchwork, `.mega-linter.yml` commence maintenant par `EXTENDS` **(1)**, et les réglages partagés en
+ont disparu **(2)**. L'agent liste ce qui est parti dans le dépôt de configuration **(3)** et ce qui reste
+dans Patchwork **(4)** :
+
+![VS Code montre le diff de .mega-linter.yml, EXTENDS ajouté et les réglages partagés retirés, à côté des listes de l'agent : ce qui part et ce qui reste](../../_assets/annotated/agent/3-1-extends.png)
 
 ## En cas de problème
 
@@ -113,6 +116,8 @@ Un `.mega-linter.yml` plus court qui commence par `EXTENDS`, mergé avec une vé
   `CONFIG_PROPERTIES_TO_APPEND`
 - **MegaLinter ne peut pas lire l'URL** : le dépôt de configuration est privé. Il doit être public, ou
   l'exécution a besoin d'un token capable de le lire
+- **La CI échoue avec `Unable to retrieve EXTENDS config file` et une erreur 5xx** : GitHub a été en panne
+  un moment. Relancez le job en échec
 - **Votre machine n'applique pas les règles partagées** : les exécutions natives et les hooks affichent
   `Remote EXTENDS ... ignored`. Sur votre machine, MegaLinter ignore une configuration distante tant que vous
   ne faites pas confiance au dépôt : ajoutez `--trust-repo-commands` à la commande native (ou définissez

@@ -18,7 +18,7 @@ screenshots:
   - annotated/agent/2-3-exclude
   - annotated/agent/2-3-list
   - annotated/web/pr-teammate-exclude
-source_rev: "195c80d2d6c1"
+source_rev: "15cbfc61863d"
 ---
 
 # Laboratorio 2.3 - Excluya lo que no es suyo
@@ -69,9 +69,9 @@ ocultando el código que mide.
 
 `.mega-linter.yml` con uno de los dos ajustes **(3)** y un comentario que explica por qué **(2)**. El
 agente explica que MegaLinter también transmite las dos carpetas a los linters que analizan todo el
-proyecto, como jscpd, de modo que sus propios archivos de exclusión se quedan como están **(4)**:
+proyecto, como los escáneres de seguridad **(4)**: sus propios archivos de exclusión se quedan como están.
 
-![VS Code muestra el diff de .mega-linter.yml: un comentario y FILTER_REGEX_EXCLUDE (web/dist/|web/vendor/), junto a la explicación del agente](../../_assets/annotated/agent/2-3-exclude.png)
+![VS Code muestra FILTER_REGEX_EXCLUDE en .mega-linter.yml, con su comentario, junto a la explicación del agente](../../_assets/annotated/agent/2-3-exclude.png)
 
 La clave, una de las dos:
 

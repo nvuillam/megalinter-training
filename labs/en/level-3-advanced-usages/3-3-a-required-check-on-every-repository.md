@@ -101,8 +101,8 @@ gh api repos/<you>/megalinter-training-cli/rules/branches/main
 
 #### You should now see
 
-In `megalinter-training-cli`, **Settings**, **Rulesets** lists the ruleset (`main`, or the name your agent gave it) as Active, and the
-merge box of the setup pull request shows the **MegaLinter** checks as **Required** **(1)**, and the
+In `megalinter-training-cli`, **Settings**, **Rulesets** lists the ruleset (`main`, or the name your
+agent gave it) as Active, and the merge box of the setup pull request shows the **MegaLinter** checks as **Required** **(1)**, and the
 merge button stays grey **(2)** while they fail:
 
 ![The merge box of the CLI's setup pull request: three failing MegaLinter checks, each marked Required, and a grey merge button](../../_assets/annotated/web/cli-required.png)

@@ -9,7 +9,7 @@ depends_on:
   variables: [NATIVE_LINTERS, MEGALINTER_FLAVOR, NATIVE_RESULTS_CACHE, LINTER_TIMEOUT_SECONDS]
   runner_options: [--native, --prerun, --native-setup, --install-linters]
   skills: [megalinter-setup#native-mode]
-  linters: [TYPESCRIPT_ES, REPOSITORY_TRIVY, REPOSITORY_OSV_SCANNER, REPOSITORY_CHECKOV, SPELL_LYCHEE, COPYPASTE_JSCPD, KUBERNETES_KUBESCAPE, KUBERNETES_KUBECONFORM]
+  linters: [TYPESCRIPT_ES, REPOSITORY_TRIVY, REPOSITORY_OSV_SCANNER, REPOSITORY_CHECKOV, SPELL_LYCHEE, COPYPASTE_JSCPD, KUBERNETES_KUBESCAPE]
   reporters: []
   ci: []
   docs: [install-native]
@@ -75,10 +75,10 @@ active linter with `recommended`, `reason`, `in_flavor` and `measured_seconds`.
 
 #### You should now see
 
-A new candidate for the new file types, `TERRAFORM_TERRAFORM_FMT`,
-maybe a linter to remove because it measured too slow on your last run, and in the CI list
-`REPOSITORY_TRIVY`, `REPOSITORY_CHECKOV`, `SPELL_CSPELL` and `COPYPASTE_JSCPD`. The skill
-may also suggest excluding the built and vendored code: that is the next lab.
+A new candidate for the new file types, `TERRAFORM_TERRAFORM_FMT`, maybe a linter to
+remove because it measured too slow on your last run, and in the CI list `REPOSITORY_TRIVY`,
+`REPOSITORY_CHECKOV`, `SPELL_CSPELL` and `COPYPASTE_JSCPD`. The skill may also suggest excluding the built
+and vendored code: that is the next lab.
 
 ### 2. Apply it
 
@@ -131,8 +131,8 @@ A commit changing `NATIVE_LINTERS`, and, when the agent ran it, a native run tha
 skipped ("not listed in NATIVE_LINTERS").
 
 **`NATIVE_LINTERS`** gains the key of the new fast linter, `TERRAFORM_TERRAFORM_FMT`: from now on,
-native runs use it too. The linters left to CI, such as
-`REPOSITORY_CHECKOV` or `REPOSITORY_TRIVY`, are not in the list: they still run in CI, on every pull request.
+native runs use it too. The linters left to CI, such as `REPOSITORY_CHECKOV` or `REPOSITORY_TRIVY`, are not
+in the list: they still run in CI, on every pull request.
 
 ### 3. Find what slows a run down
 

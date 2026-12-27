@@ -2,7 +2,7 @@
 title: "Integre MegaLinter en su entrega con agentes"
 description: "Un curso práctico y gratuito: haga que MegaLinter v11 forme parte de cómo los agentes de programación entregan su código, en CI y en modo nativo, en tres niveles con una insignia cada uno."
 lang: es
-source_rev: "98c8a0ad5120"
+source_rev: "a8a5b358ee18"
 ---
 
 # Integre MegaLinter en su entrega con agentes

@@ -20,7 +20,7 @@ screenshots:
   - annotated/web/pr-go-green
   - annotated/agent/2-13-claim
   - annotated/web/claim-form-2
-source_rev: "dfda69fdc4d6"
+source_rev: "853c84b69f77"
 ---
 
 # Laboratorio 2.13 - Proyecto final: un compañero de equipo añade un nuevo lenguaje

@@ -18,7 +18,7 @@ screenshots:
   - annotated/agent/2-7-check
   - annotated/web/pr-fix-commits
   - annotated/agent/2-7-none
-source_rev: "b5ca2f95ff53"
+source_rev: "158659016575"
 ---
 
 # Lab 2.7 - Laissez MegaLinter corriger pour vous
