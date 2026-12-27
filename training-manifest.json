@@ -743,7 +743,7 @@
       "number": "2.12",
       "level": 2,
       "title": "Troubleshoot a broken setup",
-      "time": 30,
+      "time": 25,
       "file": "labs/en/level-2-tune-the-setup/2-12-troubleshoot-a-broken-setup.md",
       "depends_on": {
         "variables": [
@@ -785,7 +785,7 @@
       "number": "2.13",
       "level": 2,
       "title": "Capstone: a teammate adds a new language",
-      "time": 35,
+      "time": 30,
       "file": "labs/en/level-2-tune-the-setup/2-13-capstone-a-new-language.md",
       "depends_on": {
         "variables": [

@@ -264,7 +264,7 @@
       "slug": "level-2-tune-the-setup",
       "title": "Tune the setup",
       "badge": "MegaLinter Setup Expert",
-      "duration": "about 5 h 05",
+      "duration": "about 4 h 55",
       "minMinutes": 120,
       "labs": [
         {
@@ -349,14 +349,14 @@
           "slug": "2-12-troubleshoot-a-broken-setup",
           "title": "Troubleshoot a broken setup",
           "description": "A teammate's pull request breaks the MegaLinter setup. Find out why with your agent and repair it.",
-          "time": 30
+          "time": 25
         },
         {
           "lab": 13,
           "slug": "2-13-capstone-a-new-language",
           "title": "Capstone: a teammate adds a new language",
           "description": "A teammate adds a Go service. Make MegaLinter ready for it and merge it green, without hiding a problem.",
-          "time": 35
+          "time": 30
         }
       ],
       "learn": "Tune the native runs and the CI job, exclude what is not yours, configure instead of disabling, handle secrets, auto-fix, git hooks, reports, AI suggestions, upgrades"

@@ -62,8 +62,8 @@ Goal: the causes, named, before any change.
 1. Send:
 
     ```text title="Ask your agent"
-    Why does MegaLinter fail on Kwame's pull request? Name every cause and what Kwame
-    probably meant. Change nothing yet.
+    Why does MegaLinter fail on Kwame's pull request? Check each setting in the
+    documentation, and say what Kwame probably meant. Change nothing yet.
     ```
 
 #### Why

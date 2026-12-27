@@ -169,7 +169,10 @@ The MegaLinter comment of the pull request **(9)**, then the README on `main`.
 - **The hook says a linter is not installed**: a hook never installs anything. Ask your agent to install the
   hooks again, which installs the missing linters
 - **The hook says the repository must be approved again**: the MegaLinter configuration, or a file that can
-  load code, changed. Read the change, then do step 2 again
+  load code, changed, as in most of the next labs. Read the change, then do step 2 again and tell your agent.
+  Until then, those linters still run in CI
+- **Your agent is suspicious of a message asking to run `--approve-repo`**: it comes from the hook, and it is
+  right not to run it. The command is for you
 - **A hook already exists**: MegaLinter does not replace it. Tell your agent whether to keep it
 - **A linter fails on your machine and passes in CI**, such as ty that can not find `requests`, or ESLint
   that can not load the packages `eslint.config.js` requires: the Docker image has them, your machine
