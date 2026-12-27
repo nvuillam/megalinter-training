@@ -21,7 +21,7 @@ GitHub, and Grafana Cloud and Google AI Studio for Level 3.
 
 ## How it works
 
-1. Fork this repository, then follow [Lab 1.2](https://oxsecurity.github.io/megalinter-training/level-1-setup-basics/1-2-fork-and-meet-patchwork/):
+1. Fork this repository, then follow [Lab 1.2](https://oxsecurity.github.io/megalinter-training/level-1-embed-megalinter/1-2-fork-and-meet-patchwork/):
    your agent turns the fork into the Patchwork repository and keeps the course on a `course` branch
 2. Every step is a prompt for your agent, or a click in GitHub
 3. Each lab ends with a check, and each level with a badge you claim through an issue. A badge records

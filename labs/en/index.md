@@ -50,7 +50,7 @@ service in without blocking anyone.
 
 - A free GitHub account
 - One coding agent, with an account. Some have a free tier
-- Node.js, Git, the GitHub CLI and `uv`: [Lab 1.1](level-1-setup-basics/1-1-install-your-tools.md) installs them
+- Node.js, Git, the GitHub CLI and `uv`: [Lab 1.1](level-1-embed-megalinter/1-1-install-your-tools.md) installs them
 - About 1 hour for Level 1, 4 hours for Level 2, 8 hours 30 for Level 3, at your own pace
 
-[Start with Lab 1.1](level-1-setup-basics/1-1-install-your-tools.md){ .md-button .md-button--primary }
+[Start with Lab 1.1](level-1-embed-megalinter/1-1-install-your-tools.md){ .md-button .md-button--primary }

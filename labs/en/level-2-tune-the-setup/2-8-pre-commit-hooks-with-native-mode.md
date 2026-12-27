@@ -32,7 +32,7 @@ took minutes. Maya asks for the check to happen at commit time, on everyone's ma
 
 ## Before you start
 
-- Lab 2.7 is done
+- Lab 2.9 is done
 - Python's `pre-commit` will be installed by your agent with `uv`
 
 ## Steps
@@ -176,7 +176,7 @@ The MegaLinter comment of the pull request **(9)**, then `.pre-commit-config.yam
 - **cspell blocks the pull request on `filesonly`**: the word is an option of `mega-linter-runner`. The
   agent adds it to the words of `.cspell.json`
 - **The agent writes `rev: main`**: refuse, it is a moving reference. Until v11 is released, the hooks
-  are local hooks calling `mega-linter-runner@beta`; after it, they pin a release tag. Lab 3.12 automates
+  are local hooks calling `mega-linter-runner@beta`; after it, they pin a release tag. Lab 2.11 automates
   that kind of update
 
 ## Check your work

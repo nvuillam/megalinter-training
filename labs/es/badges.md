@@ -2,7 +2,7 @@
 title: "Insignias"
 description: "Una insignia por nivel, otorgada por una auditoría automática de sus repositorios públicos."
 lang: es
-source_rev: 2cb66532a222
+source_rev: "2cb66532a222"
 ---
 
 # Insignias

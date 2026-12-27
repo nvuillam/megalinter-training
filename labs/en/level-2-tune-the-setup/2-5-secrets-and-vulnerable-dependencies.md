@@ -115,7 +115,7 @@ Goal: the whole hackathon on `main`, green.
 #### Why
 
 This is the moment Tomás asked for: his code on `main`, without lowering the bar set in Level 1. The
-ruleset of Lab 1.5 would have refused anything else. If something is still red, the agent handles it the
+ruleset of Lab 1.6 would have refused anything else. If something is still red, the agent handles it the
 way Labs 2.3 and 2.4 did: exclude, fix, or configure with a reason, never a higher threshold.
 
 #### You should now see

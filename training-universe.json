@@ -185,25 +185,25 @@
       "title": "The rest of the hackathon: client, cache, infra, notifications",
       "body": "Hi! Here is everything Aiko and I built during the hackathon and did not merge before the demo: the code host client, the cache, the infrastructure, the notifications, the built page and a release-notes workflow. It works on my laptop. Can your MegaLinter setup take it from here? Tomás"
     },
-    "2.10": {
-      "character": "ravi",
-      "layer": "patchwork/level-2-capstone",
-      "branch": "feature/notifier",
-      "title": "Add the daily digest notifier (Go)",
-      "body": "The platform team needs the digest to run on our smallest container, so I wrote it in Go. First Go code in this repository: is MegaLinter ready for it? Ravi"
-    },
-    "3.10": {
+    "2.12": {
       "character": "kwame",
       "transform": "break-config",
       "branch": "ci/faster-megalinter",
       "title": "Make MegaLinter faster on the CI",
       "body": "I tuned our MegaLinter setup to make the CI faster, copying what we do on the CLI. Should be safe. Kwame"
+    },
+    "2.13": {
+      "character": "ravi",
+      "layer": "patchwork/level-2-capstone",
+      "branch": "feature/notifier",
+      "title": "Add the daily digest notifier (Go)",
+      "body": "The platform team needs the digest to run on our smallest container, so I wrote it in Go. First Go code in this repository: is MegaLinter ready for it? Ravi"
     }
   },
   "levels": [
     {
       "level": 1,
-      "slug": "level-1-setup-basics",
+      "slug": "level-1-embed-megalinter",
       "title": "Setup basics",
       "badge": "MegaLinter Setup Basics",
       "duration": "about 1 h",
@@ -239,7 +239,14 @@
         },
         {
           "lab": 5,
-          "slug": "1-5-capstone-protect-main",
+          "slug": "1-5-every-agent-uses-megalinter",
+          "title": "Every agent on the team uses MegaLinter",
+          "description": "Commit the MegaLinter skills and the agent instructions, so every teammate's agent checks its own work.",
+          "time": 30
+        },
+        {
+          "lab": 6,
+          "slug": "1-6-capstone-protect-main",
           "title": "Capstone: protect main and ship a feature green",
           "description": "Require the MegaLinter check on main, then ship a small feature through a green pull request.",
           "time": 10
@@ -292,17 +299,17 @@
         },
         {
           "lab": 6,
-          "slug": "2-6-let-megalinter-fix-for-you",
-          "title": "Let MegaLinter fix for you",
-          "description": "Turn on APPLY_FIXES so MegaLinter commits the formatting fixes to your pull requests.",
-          "time": 25
+          "slug": "2-6-faster-ci",
+          "title": "Faster CI",
+          "description": "Lint only the changed files on pull requests, the whole repository on main, and cancel outdated runs.",
+          "time": 20
         },
         {
           "lab": 7,
-          "slug": "2-7-reports-where-you-look",
-          "title": "Reports where you look",
-          "description": "Send MegaLinter results to the GitHub Security tab with SARIF, and to your pull requests as a comment.",
-          "time": 20
+          "slug": "2-7-let-megalinter-fix-for-you",
+          "title": "Let MegaLinter fix for you",
+          "description": "Turn on APPLY_FIXES so MegaLinter commits the formatting fixes to your pull requests.",
+          "time": 25
         },
         {
           "lab": 8,
@@ -313,14 +320,35 @@
         },
         {
           "lab": 9,
-          "slug": "2-9-faster-ci",
-          "title": "Faster CI",
-          "description": "Lint only the changed files on pull requests, the whole repository on main, and cancel outdated runs.",
+          "slug": "2-9-reports-where-you-look",
+          "title": "Reports where you look",
+          "description": "Send MegaLinter results to the GitHub Security tab with SARIF, and to your pull requests as a comment.",
           "time": 20
         },
         {
           "lab": 10,
-          "slug": "2-10-capstone-a-new-language",
+          "slug": "2-10-ai-fix-suggestions",
+          "title": "AI fix suggestions in pull request comments",
+          "description": "Turn on the LLM advisor with a free Google AI Studio key and read its suggestions in a pull request.",
+          "time": 35
+        },
+        {
+          "lab": 11,
+          "slug": "2-11-keep-megalinter-up-to-date",
+          "title": "Keep MegaLinter up to date",
+          "description": "Let Dependabot or Renovate propose MegaLinter updates, and upgrade with your agent.",
+          "time": 25
+        },
+        {
+          "lab": 12,
+          "slug": "2-12-troubleshoot-a-broken-setup",
+          "title": "Troubleshoot a broken setup",
+          "description": "A teammate's pull request breaks the MegaLinter setup. Find out why with your agent and repair it.",
+          "time": 30
+        },
+        {
+          "lab": 13,
+          "slug": "2-13-capstone-a-new-language",
           "title": "Capstone: a teammate adds a new language",
           "description": "A teammate adds a Go service. Make MegaLinter ready for it and merge it green, without hiding a problem.",
           "time": 35
@@ -330,7 +358,7 @@
     },
     {
       "level": 3,
-      "slug": "level-3-platform-setup",
+      "slug": "level-3-advanced-usages",
       "title": "Platform setup",
       "badge": "MegaLinter Platform Engineer",
       "duration": "about 8 h 30",
@@ -387,42 +415,14 @@
         },
         {
           "lab": 8,
-          "slug": "3-8-ai-fix-suggestions",
-          "title": "AI fix suggestions in pull request comments",
-          "description": "Turn on the LLM advisor with a free Google AI Studio key and read its suggestions in a pull request.",
-          "time": 35
-        },
-        {
-          "lab": 9,
-          "slug": "3-9-roll-out-on-a-legacy-codebase",
+          "slug": "3-8-roll-out-on-a-legacy-codebase",
           "title": "Roll out on a legacy codebase without blocking the team",
           "description": "Bring MegaLinter to an old service: new errors block, old ones shrink pull request after pull request.",
           "time": 45
         },
         {
-          "lab": 10,
-          "slug": "3-10-troubleshoot-a-broken-setup",
-          "title": "Troubleshoot a broken setup",
-          "description": "A teammate's pull request breaks the MegaLinter setup. Find out why with your agent and repair it.",
-          "time": 30
-        },
-        {
-          "lab": 11,
-          "slug": "3-11-every-agent-uses-megalinter",
-          "title": "Every agent on the team uses MegaLinter",
-          "description": "Commit the MegaLinter skills and the agent instructions, so every teammate's agent checks its own work.",
-          "time": 30
-        },
-        {
-          "lab": 12,
-          "slug": "3-12-keep-megalinter-up-to-date",
-          "title": "Keep MegaLinter up to date",
-          "description": "Let Dependabot or Renovate propose MegaLinter updates, and upgrade with your agent.",
-          "time": 25
-        },
-        {
-          "lab": 13,
-          "slug": "3-13-capstone-the-legacy-service-on-the-platform",
+          "lab": 9,
+          "slug": "3-9-capstone-the-legacy-service-on-the-platform",
           "title": "Capstone: the legacy service on the full platform setup",
           "description": "Put reviewer-stats on the shared configuration, the custom flavor and the hooks, with no error left.",
           "time": 60
@@ -912,7 +912,7 @@
       "file": "notifier/digest/digest.go",
       "rule": "printf|wrong type",
       "kind": "fix",
-      "lab": "2.10",
+      "lab": "2.13",
       "marker": "m.Reviewer, m.Pulls)"
     },
     {
@@ -922,7 +922,7 @@
       "file": "notifier/digest/digest.go",
       "rule": "exported",
       "kind": "fix",
-      "lab": "2.10",
+      "lab": "2.13",
       "marker": "}\n\nfunc Render(m Message)"
     },
     {
@@ -980,7 +980,7 @@
       "file": "stats/compute.py",
       "rule": "E722",
       "kind": "fix",
-      "lab": "3.13"
+      "lab": "3.9"
     },
     {
       "id": "l3-ruff-star-import",
@@ -989,7 +989,7 @@
       "file": "stats/compute.py",
       "rule": "F403",
       "kind": "fix",
-      "lab": "3.13"
+      "lab": "3.9"
     },
     {
       "id": "l3-bandit-shell-true",
@@ -998,7 +998,7 @@
       "file": "stats/compute.py",
       "rule": "B602",
       "kind": "fix",
-      "lab": "3.13"
+      "lab": "3.9"
     },
     {
       "id": "l3-bandit-hardcoded-password",
@@ -1007,7 +1007,7 @@
       "file": "stats/compute.py",
       "rule": "B105",
       "kind": "fix",
-      "lab": "3.13"
+      "lab": "3.9"
     },
     {
       "id": "l3-bandit-pickle",
@@ -1016,7 +1016,7 @@
       "file": "stats/export.py",
       "rule": "B301",
       "kind": "fix",
-      "lab": "3.13"
+      "lab": "3.9"
     },
     {
       "id": "l3-shellcheck-backticks",
@@ -1025,7 +1025,7 @@
       "file": "scripts/nightly.sh",
       "rule": "SC2006",
       "kind": "fix",
-      "lab": "3.13"
+      "lab": "3.9"
     },
     {
       "id": "l3-shellcheck-ls-loop",
@@ -1034,7 +1034,7 @@
       "file": "scripts/rotate-logs.sh",
       "rule": "SC2045",
       "kind": "fix",
-      "lab": "3.13"
+      "lab": "3.9"
     },
     {
       "id": "l3-hadolint-untagged",
@@ -1043,7 +1043,7 @@
       "file": "Dockerfile",
       "rule": "DL3006",
       "kind": "fix",
-      "lab": "3.13"
+      "lab": "3.9"
     },
     {
       "id": "l3-hadolint-add",
@@ -1052,7 +1052,7 @@
       "file": "Dockerfile",
       "rule": "DL3020",
       "kind": "fix",
-      "lab": "3.13"
+      "lab": "3.9"
     },
     {
       "id": "l3-sqlfluff-keywords",
@@ -1061,7 +1061,7 @@
       "file": "reports/waiting_times.sql",
       "rule": "CP01",
       "kind": "fix",
-      "lab": "3.13"
+      "lab": "3.9"
     },
     {
       "id": "l3-markdownlint-heading-space",
@@ -1070,7 +1070,7 @@
       "file": "README.md",
       "rule": "MD018",
       "kind": "fix",
-      "lab": "3.13"
+      "lab": "3.9"
     },
     {
       "id": "l3-cspell-failes",
@@ -1079,7 +1079,7 @@
       "file": "docs/operations.md",
       "rule": "failes",
       "kind": "fix",
-      "lab": "3.13"
+      "lab": "3.9"
     }
   ]
 }

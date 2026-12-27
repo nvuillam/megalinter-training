@@ -2,7 +2,7 @@
 title: "Aide"
 description: "Que faire quand un lab ne se déroule pas comme prévu : les causes habituelles, comment recommencer, et où poser vos questions."
 lang: fr
-source_rev: "cbb8cf763959"
+source_rev: "b4b19212e418"
 ---
 
 # Aide
@@ -29,7 +29,7 @@ source_rev: "cbb8cf763959"
 
 - **Un lab** : demandez à votre agent d'annuler les commits de ce lab sur une branche, et refaites-le
 - **Tout** : supprimez votre fork sur GitHub (**Settings**, **Danger Zone**), forkez à nouveau, et
-  reprenez au [Lab 1.2](level-1-setup-basics/1-2-fork-and-meet-patchwork.md). Les badges déjà obtenus restent à vous
+  reprenez au [Lab 1.2](level-1-embed-megalinter/1-2-fork-and-meet-patchwork.md). Les badges déjà obtenus restent à vous
 
 ## Demander de l'aide
 
@@ -49,7 +49,7 @@ Votre agent lance la commande du cours pour vous. Ce qu'elle fait :
 | `check --lab N.M`          | Vérifie un lab, à partir de vos dépôts publics                                |
 | `check --level N`          | Vérifie tous les labs d'un niveau                                             |
 | `status`                   | Montre où vous en êtes                                                        |
-| `teammate N.M`             | Ouvre la pull request d'un coéquipier (Labs 2.1, 2.10, 3.10)                  |
+| `teammate N.M`             | Ouvre la pull request d'un coéquipier (Labs 2.1, 2.12, 2.13)                  |
 | `scaffold cli` ou `legacy` | Écrit un projet du Niveau 3 dans un nouveau dossier                           |
 | `claim --level N`          | Donne le lien du formulaire de demande de badge                               |
 

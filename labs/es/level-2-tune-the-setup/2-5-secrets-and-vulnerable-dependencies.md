@@ -19,7 +19,7 @@ screenshots:
   - annotated/agent/2-5-deps
   - annotated/web/pr-teammate-green
   - annotated/web/pr-teammate-mergebox
-source_rev: "3370088c00e0"
+source_rev: "b4710fa3b360"
 ---
 
 # Laboratorio 2.5 - Secretos y dependencias vulnerables

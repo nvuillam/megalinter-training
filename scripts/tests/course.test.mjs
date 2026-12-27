@@ -141,7 +141,7 @@ test("Kwame's change breaks EXTENDS and points to a missing ruff configuration",
   assert.match(flat, /PYTHON_RUFF_CONFIG_FILE: \.ruff-ci\.toml/);
 });
 
-test("the suppression audit skips the agent skills committed in Lab 3.11, not the code", () => {
+test("the suppression audit skips the agent skills committed in Lab 1.5, not the code", () => {
   for (const file of [".agents/skills/megalinter-fix/linters/python_ruff.md", ".claude/skills/megalinter-check/SKILL.md", ".github/skills/x/SKILL.md"]) {
     assert.match(file, INSTALLED_SKILLS);
   }
@@ -150,7 +150,7 @@ test("the suppression audit skips the agent skills committed in Lab 3.11, not th
   }
 });
 
-test("Lab 3.12 passes on a merged MegaLinter upgrade of the workflow", async () => {
+test("Lab 2.11 passes on a merged MegaLinter upgrade of the workflow", async () => {
   const ev = {
     tree: async () => [".github/dependabot.yml"],
     file: async () => "updates:\n  - package-ecosystem: github-actions\n",
@@ -158,12 +158,12 @@ test("Lab 3.12 passes on a merged MegaLinter upgrade of the workflow", async () 
     mergedPulls: async () => [{ number: 7, title: "Upgrade MegaLinter to v11", merged_at: "2026-12-01T10:00:00Z" }],
     pullFiles: async () => [".github/workflows/mega-linter.yml"],
   };
-  const result = await rules["3.12"](ev);
+  const result = await rules["2.11"](ev);
   assert.equal(result.ok, true);
   assert.match(result.message, /#7 upgraded it/);
 });
 
-test("Lab 3.12 passes with nothing to upgrade, and never cites a MegaLinter pull request of an earlier lab", async () => {
+test("Lab 2.11 passes with nothing to upgrade, and never cites a MegaLinter pull request of an earlier lab", async () => {
   const ev = {
     tree: async () => [".github/dependabot.yml"],
     file: async () => "updates:\n  - package-ecosystem: github-actions\n",
@@ -171,10 +171,10 @@ test("Lab 3.12 passes with nothing to upgrade, and never cites a MegaLinter pull
     mergedPulls: async () => [{ number: 13, title: "Run MegaLinter with the Patchwork custom flavor", merged_at: "2026-12-08T06:41:52Z" }],
     pullFiles: async () => [".github/workflows/mega-linter.yml"],
   };
-  const result = await rules["3.12"](ev);
+  const result = await rules["2.11"](ev);
   assert.equal(result.ok, true);
   assert.doesNotMatch(result.message, /#13/);
-  assert.equal((await rules["3.12"]({ ...ev, tree: async () => [] })).ok, false);
+  assert.equal((await rules["2.11"]({ ...ev, tree: async () => [] })).ok, false);
 });
 
 test("command line options keep an = inside their value", () => {
@@ -503,13 +503,13 @@ test("Lab 1.4 never accepts a security linter as debt", async () => {
   assert.match(left.details.join("\n"), /db\.py still holds/);
 });
 
-test("Lab 1.5 still passes with the debt of Lab 1.4 in the configuration", async () => {
+test("Lab 1.6 still passes with the debt of Lab 1.4 in the configuration", async () => {
   const ev = {
     requiredChecks: async () => ["MegaLinter"],
     greenMergedPulls: async () => [setupMerged, { ...setupMerged, number: 3 }],
     config: async () => ({ config: parseConfig(DEBT + LYCHEE), text: DEBT + LYCHEE }),
   };
-  assert.equal((await rules["1.5"](ev)).ok, true);
+  assert.equal((await rules["1.6"](ev)).ok, true);
 });
 
 test("the debt of a configuration: thresholds above 1, DISABLE_ERRORS_LINTERS, <KEY>_DISABLE_ERRORS", () => {
@@ -525,37 +525,37 @@ test("the debt of a configuration: thresholds above 1, DISABLE_ERRORS_LINTERS, <
   );
 });
 
-const notifier = { number: 9, state: "closed", merged_at: "2026-12-06T10:00:00Z", head: { sha: "go", ref: universe.teammates["2.10"].branch } };
+const notifier = { number: 9, state: "closed", merged_at: "2026-12-06T10:00:00Z", head: { sha: "go", ref: universe.teammates["2.13"].branch } };
 const level2Done = (configText, left) =>
-  patchworkEvidence({ configText, files: { ...seededFiles(["1.4"], left), ...seededFiles(["2.10"]) }, pulls: [notifier, setupMerged] });
+  patchworkEvidence({ configText, files: { ...seededFiles(["1.4"], left), ...seededFiles(["2.13"]) }, pulls: [notifier, setupMerged] });
 
-test("Lab 2.10 needs the debt of Lab 1.4 paid back, lychee alone may stay", async () => {
-  const clean = await rules["2.10"](level2Done(`APPLY_FIXES: all\n${LYCHEE}`, (seed) => seed.linter === "SPELL_LYCHEE"));
+test("Lab 2.13 needs the debt of Lab 1.4 paid back, lychee alone may stay", async () => {
+  const clean = await rules["2.13"](level2Done(`APPLY_FIXES: all\n${LYCHEE}`, (seed) => seed.linter === "SPELL_LYCHEE"));
   assert.equal(clean.ok, true, JSON.stringify(clean.details));
-  assert.equal((await rules["2.10"](level2Done("APPLY_FIXES: all\n"))).ok, true);
+  assert.equal((await rules["2.13"](level2Done("APPLY_FIXES: all\n"))).ok, true);
 
-  const thresholds = await rules["2.10"](level2Done(DEBT + LYCHEE));
+  const thresholds = await rules["2.13"](level2Done(DEBT + LYCHEE));
   assert.equal(thresholds.ok, false);
   assert.match(thresholds.details.join("\n"), /PYTHON_RUFF_DISABLE_ERRORS_IF_LESS_THAN: 3 is debt left/);
   assert.match(thresholds.details.join("\n"), /TYPESCRIPT_ES_DISABLE_ERRORS_IF_LESS_THAN: 3/);
 
-  const go = await rules["2.10"](level2Done("# Go debt\nGO_REVIVE_DISABLE_ERRORS_IF_LESS_THAN: 4\n"));
+  const go = await rules["2.13"](level2Done("# Go debt\nGO_REVIVE_DISABLE_ERRORS_IF_LESS_THAN: 4\n"));
   assert.match(go.details.join("\n"), /GO_REVIVE_DISABLE_ERRORS_IF_LESS_THAN/);
 
-  const otherLinter = await rules["2.10"](level2Done("# reports only\nDISABLE_ERRORS_LINTERS:\n  - DOCKERFILE_HADOLINT\n"));
+  const otherLinter = await rules["2.13"](level2Done("# reports only\nDISABLE_ERRORS_LINTERS:\n  - DOCKERFILE_HADOLINT\n"));
   assert.match(otherLinter.details.join("\n"), /DISABLE_ERRORS_LINTERS: DOCKERFILE_HADOLINT is debt left/);
 
   // No threshold left, but a Level 1 finding still in the code
-  const unfixed = await rules["2.10"](level2Done("APPLY_FIXES: all\n", (seed) => seed.id === "p1-hadolint-latest"));
+  const unfixed = await rules["2.13"](level2Done("APPLY_FIXES: all\n", (seed) => seed.id === "p1-hadolint-latest"));
   assert.equal(unfixed.ok, false);
   assert.match(unfixed.details.join("\n"), /api\/Dockerfile still holds/);
 });
 
-test("Lab 2.6 finds the fix commit, re-pushed with the 🤖 prefix under the learner's name", async () => {
+test("Lab 2.7 finds the fix commit, re-pushed with the 🤖 prefix under the learner's name", async () => {
   const pull = { number: 4, state: "open", head: { sha: "f", ref: "format" } };
   const commit = (message, login) => ({ commit: { message, author: { date: "2026-12-06T10:00:00Z" } }, author: { login } });
   const run = (message, login = "ada") =>
-    rules["2.6"](
+    rules["2.7"](
       patchworkEvidence({ configText: "APPLY_FIXES: all\n", pulls: [pull], commits: { 4: [commit("Add a helper", "ada"), commit(message, login)] } }),
     );
   assert.equal((await run("🤖 [MegaLinter] Apply linters fixes")).ok, true);

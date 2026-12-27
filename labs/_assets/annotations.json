@@ -629,7 +629,7 @@
         }
       ]
     },
-    "agent/1-5-claim.png": {
+    "agent/1-6-claim.png": {
       "origin": "vscode",
       "pills": [
         {
@@ -648,7 +648,7 @@
         }
       ]
     },
-    "agent/1-5-feature-native.png": {
+    "agent/1-6-feature-native.png": {
       "origin": "vscode",
       "pills": [
         {
@@ -667,7 +667,7 @@
         }
       ]
     },
-    "agent/1-5-feature.png": {
+    "agent/1-6-feature.png": {
       "origin": "vscode",
       "pills": [
         {
@@ -783,7 +783,7 @@
         }
       ]
     },
-    "agent/2-10-claim.png": {
+    "agent/2-13-claim.png": {
       "origin": "vscode",
       "pills": [
         {
@@ -802,7 +802,7 @@
         }
       ]
     },
-    "agent/2-10-fixes.png": {
+    "agent/2-13-fixes.png": {
       "origin": "vscode",
       "pills": [
         {
@@ -1218,7 +1218,7 @@
         }
       ]
     },
-    "agent/2-6-check.png": {
+    "agent/2-7-check.png": {
       "origin": "vscode",
       "pills": [
         {
@@ -1264,7 +1264,7 @@
         }
       ]
     },
-    "agent/2-6-none.png": {
+    "agent/2-7-none.png": {
       "origin": "vscode",
       "pills": [
         {
@@ -1283,7 +1283,7 @@
         }
       ]
     },
-    "agent/2-7-reporters.png": {
+    "agent/2-9-reporters.png": {
       "origin": "vscode",
       "pills": [
         {
@@ -1445,7 +1445,7 @@
         }
       ]
     },
-    "agent/2-9-diff.png": {
+    "agent/2-6-diff.png": {
       "origin": "vscode",
       "pills": [
         {
@@ -1491,7 +1491,7 @@
         }
       ]
     },
-    "agent/2-9-flavor.png": {
+    "agent/2-6-flavor.png": {
       "origin": "vscode",
       "pills": [
         {
@@ -1573,7 +1573,7 @@
         }
       ]
     },
-    "agent/3-10-fix.png": {
+    "agent/2-12-fix.png": {
       "origin": "vscode",
       "pills": [
         {
@@ -1592,7 +1592,7 @@
         }
       ]
     },
-    "agent/3-10-why.png": {
+    "agent/2-12-why.png": {
       "origin": "vscode",
       "pills": [
         {
@@ -1618,7 +1618,7 @@
         }
       ]
     },
-    "agent/3-11-agents.png": {
+    "agent/1-5-agents.png": {
       "origin": "vscode",
       "pills": [
         {
@@ -1651,7 +1651,7 @@
         }
       ]
     },
-    "agent/3-11-skills.png": {
+    "agent/1-5-skills.png": {
       "origin": "vscode",
       "pills": [
         {
@@ -1683,7 +1683,7 @@
         }
       ]
     },
-    "agent/3-12-dep.png": {
+    "agent/2-11-dep.png": {
       "origin": "vscode",
       "pills": [
         {
@@ -1709,7 +1709,7 @@
         }
       ]
     },
-    "agent/3-12-up.png": {
+    "agent/2-11-up.png": {
       "origin": "vscode",
       "pills": [
         {
@@ -1735,7 +1735,7 @@
         }
       ]
     },
-    "agent/3-13-done.png": {
+    "agent/3-9-done.png": {
       "origin": "vscode",
       "pills": [
         {
@@ -1761,7 +1761,7 @@
         }
       ]
     },
-    "agent/3-13-plan.png": {
+    "agent/3-9-plan.png": {
       "origin": "vscode",
       "pills": [
         {
@@ -2067,7 +2067,7 @@
         }
       ]
     },
-    "agent/3-9-pay.png": {
+    "agent/3-8-pay.png": {
       "origin": "vscode",
       "pills": [
         {
@@ -2103,7 +2103,7 @@
         }
       ]
     },
-    "agent/3-9-setup.png": {
+    "agent/3-8-setup.png": {
       "origin": "vscode",
       "pills": [
         {

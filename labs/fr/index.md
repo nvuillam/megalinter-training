@@ -2,7 +2,7 @@
 title: "Mettez MegaLinter en place avec votre agent de code"
 description: "Un cours pratique gratuit : mettez MegaLinter v11 en place avec un agent de code, en natif et en CI, en trois niveaux avec un badge chacun."
 lang: fr
-source_rev: dba9b812d130
+source_rev: "98c8a0ad5120"
 ---
 
 # Mettez MegaLinter en place avec votre agent de code
@@ -52,7 +52,7 @@ vous demande d'intégrer un vieux service sans bloquer personne.
 
 - Un compte GitHub gratuit
 - Un agent de code, avec un compte. Certains ont une offre gratuite
-- Node.js, Git, la CLI GitHub et `uv` : le [Lab 1.1](level-1-setup-basics/1-1-install-your-tools.md) les installe
+- Node.js, Git, la CLI GitHub et `uv` : le [Lab 1.1](level-1-embed-megalinter/1-1-install-your-tools.md) les installe
 - Environ 1 heure pour le Niveau 1, 4 heures pour le Niveau 2, 8 heures 30 pour le Niveau 3, à votre rythme
 
-[Commencer par le Lab 1.1](level-1-setup-basics/1-1-install-your-tools.md){ .md-button .md-button--primary }
+[Commencer par le Lab 1.1](level-1-embed-megalinter/1-1-install-your-tools.md){ .md-button .md-button--primary }

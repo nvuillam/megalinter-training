@@ -19,7 +19,7 @@ const SLOW_OR_WHOLE_REPOSITORY = [
 // The commit MegaLinter pushes with APPLY_FIXES_MODE: commit, also once the megalinter-check skill re-pushed
 // it from the learner's clone with a prefix ("🤖 [MegaLinter] Apply linters fixes"), whoever its author is
 export const AUTO_FIX_COMMIT = /^[^\w[]*\[MegaLinter\]\s*Apply linters/iu;
-// Agent skills installed at the root of a repository (.agents/skills/, .claude/skills/...), as Lab 3.11 commits
+// Agent skills installed at the root of a repository (.agents/skills/, .claude/skills/...), as Lab 1.5 commits
 // them: third-party copies whose documentation shows suppression comments as examples, not your code
 export const INSTALLED_SKILLS = /^\.[\w-]+\/skills\//;
 const TEXT_FILE = /\.(py|ts|js|mjs|cjs|go|sh|ya?ml|json|md|tf|sql|toml|cfg|ini)$|(^|\/)(Dockerfile|\.[\w-]+rc)$/;
@@ -188,7 +188,7 @@ function setting(config, workflowText, name) {
 }
 
 export const rules = {
-  1.1: async (ev, options = {}) => {
+  "1.1": async (ev, options = {}) => {
     if (!options.local) {
       return skip("Lab 1.1 is checked on your machine by the course CLI, not by the audit");
     }
@@ -206,7 +206,7 @@ export const rules = {
     return missing.length ? miss(`Not found on this machine: ${missing.join(", ")}`) : pass("Node.js, Git, the GitHub CLI and uv are installed");
   },
 
-  1.2: async (ev) => {
+  "1.2": async (ev) => {
     const repo = await ev.repo("patchwork");
     if (!repo) {
       return miss(`No repository ${ev.login}/megalinter-training: fork ${ev.universe.course.repo} first`);
@@ -227,7 +227,7 @@ export const rules = {
     return pass("Your fork holds Patchwork on main and the course on the course branch", repo.created_at);
   },
 
-  1.3: async (ev) => {
+  "1.3": async (ev) => {
     const config = await ev.config("patchwork", "main");
     if (!config) {
       return miss("No .mega-linter.yml on main: merge the setup your agent made");
@@ -247,7 +247,7 @@ export const rules = {
     return pass(`MegaLinter runs in CI (${workflow.path}) and ${native.length} linters run natively`);
   },
 
-  1.4: async (ev) => {
+  "1.4": async (ev) => {
     const green = await ev.greenMergedPulls();
     if (green.length === 0) {
       return miss("No merged pull request with a green MegaLinter check yet");
@@ -264,7 +264,25 @@ export const rules = {
     return pass(`Green baseline merged in pull request #${green[green.length - 1].number}`, green[green.length - 1].merged_at);
   },
 
-  1.5: async (ev) => {
+  "1.5": async (ev) => {
+    const tree = await ev.tree("patchwork", "main");
+    const instructions = tree.filter((file) => /^(AGENTS|CLAUDE|GEMINI)\.md$|^\.github\/copilot-instructions\.md$|^\.cursor\/rules\//.test(file));
+    let mentions = false;
+    for (const file of instructions) {
+      mentions = mentions || /megalinter/i.test((await ev.file("patchwork", file, "main")) || "");
+    }
+    if (!mentions) {
+      return miss("No agent instructions (AGENTS.md, CLAUDE.md...) tell agents to use MegaLinter");
+    }
+    const skills = tree.some((file) => /(^|\/)skills\/megalinter-check\/SKILL\.md$/.test(file));
+    const settings = (await ev.file("patchwork", ".claude/settings.json", "main")) || "";
+    if (!skills && !/megalinter@megalinter/.test(settings)) {
+      return miss("The MegaLinter skills are not committed (skills folder) nor enabled for the project (.claude/settings.json)");
+    }
+    return pass("Every agent working on Patchwork finds the MegaLinter skills and instructions");
+  },
+
+  "1.6": async (ev) => {
     const required = await ev.requiredChecks("patchwork", "main");
     if (!required.some((context) => /mega-?linter/i.test(context))) {
       return miss("main does not require the MegaLinter check: add a branch rule (ruleset) that requires it");
@@ -276,7 +294,7 @@ export const rules = {
     return pass("main requires MegaLinter, and features land green", green[0].merged_at);
   },
 
-  2.1: async (ev) => {
+  "2.1": async (ev) => {
     const pull = await ev.teammatePull("2.1");
     if (!pull) {
       return miss("The teammates' pull request is not open yet: let your agent run the course teammate command for Lab 2.1");
@@ -287,7 +305,7 @@ export const rules = {
     return pass(`MegaLinter checked the teammates' pull request #${pull.number}`, pull.created_at);
   },
 
-  2.2: async (ev) => {
+  "2.2": async (ev) => {
     const config = await configAt(ev, "patchwork", await ev.refsFor("2.1"));
     const native = asList(config?.config?.NATIVE_LINTERS);
     if (native.length === 0) {
@@ -303,7 +321,7 @@ export const rules = {
     return pass(`${native.length} fast linters run on your machine, the scanners run in CI`);
   },
 
-  2.3: async (ev) => {
+  "2.3": async (ev) => {
     const refs = await ev.refsFor("2.1");
     const config = (await configAt(ev, "patchwork", refs))?.config;
     if (!config) {
@@ -325,7 +343,7 @@ export const rules = {
     return pass("The bundle and the vendored library are excluded, your code is not");
   },
 
-  2.4: async (ev) => {
+  "2.4": async (ev) => {
     const refs = await ev.refsFor("2.1");
     const problems = await seedOutcomes(ev, "2.4", "patchwork", refs);
     const config = await configAt(ev, "patchwork", refs);
@@ -338,7 +356,7 @@ export const rules = {
     return problems.length ? miss("Some problems are hidden instead of fixed or justified", problems) : pass("Every finding is fixed, configured or justified");
   },
 
-  2.5: async (ev) => {
+  "2.5": async (ev) => {
     const refs = await ev.refsFor("2.1");
     const problems = await seedOutcomes(ev, "2.5", "patchwork", refs);
     for (const ignoreFile of [".trivyignore", ".grype.yaml", "osv-scanner.toml", ".gitleaksignore", ".betterleaksignore", ".secretlintignore"]) {
@@ -364,7 +382,19 @@ export const rules = {
       : pass("No secret in the code, no vulnerable pin, every ignore has a reason");
   },
 
-  2.6: async (ev) => {
+  "2.6": async (ev) => {
+    const workflow = await workflowEnv(ev);
+    const validate = validateAllCodebase(workflow);
+    if (!validate || !/github\.(event_name|ref)/.test(validate)) {
+      return miss("VALIDATE_ALL_CODEBASE does not depend on the event: lint the changed files on pull requests, everything on main");
+    }
+    if (!/cancel-in-progress:\s*true/.test(workflow)) {
+      return miss("Outdated runs are not cancelled (concurrency with cancel-in-progress: true)");
+    }
+    return pass("Pull requests lint their changes, main lints everything, outdated runs stop");
+  },
+
+  "2.7": async (ev) => {
     const config = (await ev.config("patchwork", "main"))?.config;
     const workflow = await workflowEnv(ev);
     const applyFixes = setting(config, workflow, "APPLY_FIXES");
@@ -383,25 +413,7 @@ export const rules = {
     return miss("No pull request received a fix commit from MegaLinter yet");
   },
 
-  2.7: async (ev) => {
-    const config = (await ev.config("patchwork", "main"))?.config;
-    const workflow = await workflowEnv(ev);
-    if (String(setting(config, workflow, "SARIF_REPORTER")).toLowerCase() !== "true") {
-      return miss("SARIF_REPORTER is not true");
-    }
-    if (!/github\/codeql-action\/upload-sarif/.test(workflow)) {
-      return miss("The MegaLinter workflow does not upload the SARIF report (github/codeql-action/upload-sarif)");
-    }
-    if (!/security-events:\s*write/.test(workflow)) {
-      return miss("The workflow needs the security-events: write permission to upload SARIF");
-    }
-    const run = await ev.latestMainRun();
-    return run?.conclusion === "success"
-      ? pass("SARIF reaches the Security tab on main", run.updated_at)
-      : miss("The last MegaLinter run on main did not succeed yet");
-  },
-
-  2.8: async (ev) => {
+  "2.8": async (ev) => {
     const text = await ev.file("patchwork", ".pre-commit-config.yaml", "main");
     if (!text) {
       return miss("No .pre-commit-config.yaml on main");
@@ -444,22 +456,97 @@ export const rules = {
     return problems.length ? miss("The MegaLinter native hooks are not set up right", problems) : pass(`Native hooks ${ids} ${[...forms].join(", ")}`);
   },
 
-  2.9: async (ev) => {
+  "2.9": async (ev) => {
+    const config = (await ev.config("patchwork", "main"))?.config;
     const workflow = await workflowEnv(ev);
-    const validate = validateAllCodebase(workflow);
-    if (!validate || !/github\.(event_name|ref)/.test(validate)) {
-      return miss("VALIDATE_ALL_CODEBASE does not depend on the event: lint the changed files on pull requests, everything on main");
+    if (String(setting(config, workflow, "SARIF_REPORTER")).toLowerCase() !== "true") {
+      return miss("SARIF_REPORTER is not true");
     }
-    if (!/cancel-in-progress:\s*true/.test(workflow)) {
-      return miss("Outdated runs are not cancelled (concurrency with cancel-in-progress: true)");
+    if (!/github\/codeql-action\/upload-sarif/.test(workflow)) {
+      return miss("The MegaLinter workflow does not upload the SARIF report (github/codeql-action/upload-sarif)");
     }
-    return pass("Pull requests lint their changes, main lints everything, outdated runs stop");
+    if (!/security-events:\s*write/.test(workflow)) {
+      return miss("The workflow needs the security-events: write permission to upload SARIF");
+    }
+    const run = await ev.latestMainRun();
+    return run?.conclusion === "success"
+      ? pass("SARIF reaches the Security tab on main", run.updated_at)
+      : miss("The last MegaLinter run on main did not succeed yet");
   },
 
   "2.10": async (ev) => {
-    const pull = await ev.teammatePull("2.10");
+    const config = (await ev.config("patchwork", "main"))?.config;
+    const workflow = await workflowEnv(ev);
+    if (String(setting(config, workflow, "LLM_ADVISOR_ENABLED")).toLowerCase() !== "true") {
+      return miss("LLM_ADVISOR_ENABLED is not true");
+    }
+    if (!/_API_KEY\s*:\s*\$\{\{\s*secrets\./.test(workflow)) {
+      return miss("The workflow does not pass the model key from a repository secret");
+    }
+    const comment = (await ev.issueComments()).find((item) => /AI-Powered Fix Suggestions/i.test(item.body || ""));
+    return comment ? pass("The LLM advisor commented a pull request", comment.created_at) : miss("No pull request comment with AI-Powered Fix Suggestions yet");
+  },
+
+  "2.11": async (ev) => {
+    const tree = await ev.tree("patchwork", "main");
+    const dependabot = tree.includes(".github/dependabot.yml") ? await ev.file("patchwork", ".github/dependabot.yml", "main") : "";
+    const renovate = tree.find((file) => /^(\.github\/)?renovate\.json5?$|^\.renovaterc(\.json)?$/.test(file));
+    if (!/package-ecosystem:\s*["']?github-actions/.test(dependabot || "") && !renovate) {
+      return miss("Neither Dependabot (github-actions) nor Renovate is configured");
+    }
+    // Step 2 may find nothing to upgrade, which the lab accepts: an upgrade is cited only when it was merged
+    // after the update configuration, so a MegaLinter pull request of an earlier lab is never taken for one
+    const commits = await ev.fileCommits("patchwork", dependabot ? ".github/dependabot.yml" : renovate);
+    const configuredAt = commits.at(-1)?.commit?.committer?.date || "";
+    // Any language: a merged pull request naming MegaLinter that changes its workflow or configuration
+    for (const pull of (await ev.mergedPulls()).filter((p) => /mega-?linter/i.test(p.title) && p.merged_at > configuredAt)) {
+      const files = await ev.pullFiles("patchwork", pull.number);
+      if (files.some((file) => /^\.github\/workflows\/|(^|\/)\.mega-linter\.ya?ml$|\.pre-commit-config\.yaml$/.test(file))) {
+        return pass(`MegaLinter updates arrive as pull requests, and #${pull.number} upgraded it`, pull.merged_at);
+      }
+    }
+    return pass(`MegaLinter updates arrive as pull requests (${dependabot ? "Dependabot" : "Renovate"})`, configuredAt || undefined);
+  },
+
+  "2.12": async (ev) => {
+    const pull = await ev.teammatePull("2.12");
     if (!pull) {
-      return miss("The notifier pull request is not open yet: let your agent run the course teammate command for Lab 2.10");
+      return miss("Kwame's pull request is not open yet: let your agent run the course teammate command for Lab 2.12");
+    }
+    const config = await ev.config("patchwork", "main");
+    if (!config?.config) {
+      return miss("The configuration on main is not valid YAML");
+    }
+    const problems = [...config.broken];
+    for (const [key, value] of Object.entries(config.config)) {
+      if (/_CONFIG_FILE$/.test(key) && value && value !== "LINTER_DEFAULT" && !/^https?:/.test(value)) {
+        const folder = config.config.LINTER_RULES_PATH || ".github/linters";
+        if ((await ev.file("patchwork", value, "main")) === null && (await ev.file("patchwork", `${folder}/${value}`, "main")) === null) {
+          problems.push(`${key} points to ${value}, which does not exist`);
+        }
+      }
+    }
+    if (problems.length) {
+      return miss("The setup is still broken on main", problems);
+    }
+    const green = await ev.greenMergedPulls("patchwork", (item) => new Date(item.merged_at) >= new Date(pull.created_at));
+    if (green.length) {
+      return pass("The setup is repaired, and main is green again", green[0].merged_at);
+    }
+    // A repair that undoes both of Kwame's changes leaves an empty pull request: closing it is fine too
+    if (pull.state === "closed" && !pull.merged_at) {
+      const run = await ev.latestMainRun("patchwork");
+      if (run?.conclusion === "success") {
+        return pass("Kwame's broken change was closed, and main is green", pull.closed_at);
+      }
+    }
+    return miss("Merge the repair through a green pull request");
+  },
+
+  "2.13": async (ev) => {
+    const pull = await ev.teammatePull("2.13");
+    if (!pull) {
+      return miss("The notifier pull request is not open yet: let your agent run the course teammate command for Lab 2.13");
     }
     if (!pull.merged_at) {
       return miss(`Pull request #${pull.number} is not merged yet`);
@@ -470,7 +557,7 @@ export const rules = {
     const config = await ev.config("patchwork", "main");
     const disabled = [...asList(config?.config?.DISABLE_LINTERS), ...asList(config?.config?.DISABLE)];
     const hiddenGo = disabled.filter((key) => key === "GO" || key.startsWith("GO_"));
-    const problems = [...(await seedOutcomes(ev, "2.10")), ...hiddenGo.map((key) => `${key} is disabled: Go is linted, not hidden`)];
+    const problems = [...(await seedOutcomes(ev, "2.13")), ...hiddenGo.map((key) => `${key} is disabled: Go is linted, not hidden`)];
     // The end of Level 2: the debt of Lab 1.4 is paid back, its findings fixed
     const debt = debtEntries(config?.config);
     for (const entry of debt.filter((item) => !DEBT_KEPT_AFTER_LEVEL_2.includes(item.key))) {
@@ -483,7 +570,7 @@ export const rules = {
       : pass(`The Go notifier landed green in #${pull.number}, and the debt of Level 1 is paid back`, pull.merged_at);
   },
 
-  3.1: async (ev) => {
+  "3.1": async (ev) => {
     const configRepo = await ev.repo("config");
     if (!configRepo || configRepo.private) {
       return miss(`No public repository ${ev.login}/${ev.repoName("config")}`);
@@ -502,7 +589,7 @@ export const rules = {
       : miss("Merge the switch to the shared configuration through a green pull request");
   },
 
-  3.2: async (ev) => {
+  "3.2": async (ev) => {
     const cli = await ev.repo("cli");
     if (!cli || cli.private) {
       return miss(`No public repository ${ev.login}/${ev.repoName("cli")}: create it with the course scaffold and push it`);
@@ -542,7 +629,7 @@ export const rules = {
       : miss(`MegaLinter has not run in ${ev.repoName("cli")} yet: push the setup and open its pull request`);
   },
 
-  3.3: async (ev) => {
+  "3.3": async (ev) => {
     const cli = await ev.repo("cli");
     if (!cli) {
       return miss(`No repository ${ev.login}/${ev.repoName("cli")}: do Lab 3.2 first`);
@@ -561,7 +648,7 @@ export const rules = {
       : pass(`Pull request #${green[0].number} landed green on ${ev.repoName("cli")}, behind the required MegaLinter check`, green[0].merged_at);
   },
 
-  3.4: async (ev) => {
+  "3.4": async (ev) => {
     const tree = await ev.tree("config", (await ev.repo("config"))?.default_branch || "main");
     const descriptors = tree.filter((file) => /(^|\/)mega-linter-plugin-[^/]+\/[^/]+\.megalinter-descriptor\.yml$/.test(file));
     if (descriptors.length === 0) {
@@ -581,7 +668,7 @@ export const rules = {
     return leftovers.length ? miss("Your plugin still has findings to fix", leftovers) : pass("Your plugin runs on Patchwork, and nothing is left to fix");
   },
 
-  3.5: async (ev) => {
+  "3.5": async (ev) => {
     const config = (await ev.config("patchwork", "main"))?.config || {};
     // PRE_COMMANDS for the whole run, or <LINTER_KEY>_PRE_COMMANDS for one linter (PYTHON_MYPY_PRE_COMMANDS)
     const commands = (suffix) =>
@@ -597,7 +684,7 @@ export const rules = {
       : miss("The last MegaLinter run on main is not green");
   },
 
-  3.6: async (ev) => {
+  "3.6": async (ev) => {
     const flavorRepo = await ev.repo("flavor");
     if (!flavorRepo) {
       return miss(`No repository ${ev.login}/${ev.repoName("flavor")}`);
@@ -623,7 +710,7 @@ export const rules = {
       : miss("The Patchwork workflow does not use your custom flavor");
   },
 
-  3.7: async (ev) => {
+  "3.7": async (ev) => {
     const config = (await ev.config("patchwork", "main"))?.config;
     const workflow = await workflowEnv(ev);
     if (String(setting(config, workflow, "API_REPORTER")).toLowerCase() !== "true") {
@@ -637,20 +724,7 @@ export const rules = {
     return missing.length ? miss("The workflow must pass these from repository secrets", missing) : pass("Every MegaLinter run is sent to Grafana Cloud");
   },
 
-  3.8: async (ev) => {
-    const config = (await ev.config("patchwork", "main"))?.config;
-    const workflow = await workflowEnv(ev);
-    if (String(setting(config, workflow, "LLM_ADVISOR_ENABLED")).toLowerCase() !== "true") {
-      return miss("LLM_ADVISOR_ENABLED is not true");
-    }
-    if (!/_API_KEY\s*:\s*\$\{\{\s*secrets\./.test(workflow)) {
-      return miss("The workflow does not pass the model key from a repository secret");
-    }
-    const comment = (await ev.issueComments()).find((item) => /AI-Powered Fix Suggestions/i.test(item.body || ""));
-    return comment ? pass("The LLM advisor commented a pull request", comment.created_at) : miss("No pull request comment with AI-Powered Fix Suggestions yet");
-  },
-
-  3.9: async (ev) => {
+  "3.8": async (ev) => {
     const legacy = await ev.repo("legacy");
     if (!legacy) {
       return miss(`No repository ${ev.login}/${ev.repoName("legacy")}`);
@@ -677,81 +751,7 @@ export const rules = {
       : miss("Merge at least two green pull requests on reviewer-stats");
   },
 
-  "3.10": async (ev) => {
-    const pull = await ev.teammatePull("3.10");
-    if (!pull) {
-      return miss("Kwame's pull request is not open yet: let your agent run the course teammate command for Lab 3.10");
-    }
-    const config = await ev.config("patchwork", "main");
-    if (!config?.config) {
-      return miss("The configuration on main is not valid YAML");
-    }
-    const problems = [...config.broken];
-    for (const [key, value] of Object.entries(config.config)) {
-      if (/_CONFIG_FILE$/.test(key) && value && value !== "LINTER_DEFAULT" && !/^https?:/.test(value)) {
-        const folder = config.config.LINTER_RULES_PATH || ".github/linters";
-        if ((await ev.file("patchwork", value, "main")) === null && (await ev.file("patchwork", `${folder}/${value}`, "main")) === null) {
-          problems.push(`${key} points to ${value}, which does not exist`);
-        }
-      }
-    }
-    if (problems.length) {
-      return miss("The setup is still broken on main", problems);
-    }
-    const green = await ev.greenMergedPulls("patchwork", (item) => new Date(item.merged_at) >= new Date(pull.created_at));
-    if (green.length) {
-      return pass("The setup is repaired, and main is green again", green[0].merged_at);
-    }
-    // A repair that undoes both of Kwame's changes leaves an empty pull request: closing it is fine too
-    if (pull.state === "closed" && !pull.merged_at) {
-      const run = await ev.latestMainRun("patchwork");
-      if (run?.conclusion === "success") {
-        return pass("Kwame's broken change was closed, and main is green", pull.closed_at);
-      }
-    }
-    return miss("Merge the repair through a green pull request");
-  },
-
-  3.11: async (ev) => {
-    const tree = await ev.tree("patchwork", "main");
-    const instructions = tree.filter((file) => /^(AGENTS|CLAUDE|GEMINI)\.md$|^\.github\/copilot-instructions\.md$|^\.cursor\/rules\//.test(file));
-    let mentions = false;
-    for (const file of instructions) {
-      mentions = mentions || /megalinter/i.test((await ev.file("patchwork", file, "main")) || "");
-    }
-    if (!mentions) {
-      return miss("No agent instructions (AGENTS.md, CLAUDE.md...) tell agents to use MegaLinter");
-    }
-    const skills = tree.some((file) => /(^|\/)skills\/megalinter-check\/SKILL\.md$/.test(file));
-    const settings = (await ev.file("patchwork", ".claude/settings.json", "main")) || "";
-    if (!skills && !/megalinter@megalinter/.test(settings)) {
-      return miss("The MegaLinter skills are not committed (skills folder) nor enabled for the project (.claude/settings.json)");
-    }
-    return pass("Every agent working on Patchwork finds the MegaLinter skills and instructions");
-  },
-
-  3.12: async (ev) => {
-    const tree = await ev.tree("patchwork", "main");
-    const dependabot = tree.includes(".github/dependabot.yml") ? await ev.file("patchwork", ".github/dependabot.yml", "main") : "";
-    const renovate = tree.find((file) => /^(\.github\/)?renovate\.json5?$|^\.renovaterc(\.json)?$/.test(file));
-    if (!/package-ecosystem:\s*["']?github-actions/.test(dependabot || "") && !renovate) {
-      return miss("Neither Dependabot (github-actions) nor Renovate is configured");
-    }
-    // Step 2 may find nothing to upgrade, which the lab accepts: an upgrade is cited only when it was merged
-    // after the update configuration, so a MegaLinter pull request of an earlier lab is never taken for one
-    const commits = await ev.fileCommits("patchwork", dependabot ? ".github/dependabot.yml" : renovate);
-    const configuredAt = commits.at(-1)?.commit?.committer?.date || "";
-    // Any language: a merged pull request naming MegaLinter that changes its workflow or configuration
-    for (const pull of (await ev.mergedPulls()).filter((p) => /mega-?linter/i.test(p.title) && p.merged_at > configuredAt)) {
-      const files = await ev.pullFiles("patchwork", pull.number);
-      if (files.some((file) => /^\.github\/workflows\/|(^|\/)\.mega-linter\.ya?ml$|\.pre-commit-config\.yaml$/.test(file))) {
-        return pass(`MegaLinter updates arrive as pull requests, and #${pull.number} upgraded it`, pull.merged_at);
-      }
-    }
-    return pass(`MegaLinter updates arrive as pull requests (${dependabot ? "Dependabot" : "Renovate"})`, configuredAt || undefined);
-  },
-
-  3.13: async (ev) => {
+  "3.9": async (ev) => {
     const legacy = await ev.repo("legacy");
     if (!legacy) {
       return miss(`No repository ${ev.login}/${ev.repoName("legacy")}`);
@@ -761,7 +761,7 @@ export const rules = {
     if (!config?.extendsUrls.some((url) => url.toLowerCase().includes(`/${ev.login}/${ev.repoName("config")}/`.toLowerCase()))) {
       problems.push("reviewer-stats does not EXTENDS the shared configuration");
     }
-    // The shared configuration of Lab 3.1 keeps SPELL_LYCHEE, as Lab 2.10 does: not legacy debt
+    // The shared configuration of Lab 3.1 keeps SPELL_LYCHEE, as Lab 2.13 does: not legacy debt
     const debt = asList(config?.config?.DISABLE_ERRORS_LINTERS).filter((key) => !DEBT_KEPT_AFTER_LEVEL_2.includes(key));
     if (debt.length) {
       problems.push(`DISABLE_ERRORS_LINTERS still lists ${debt.join(", ")}`);

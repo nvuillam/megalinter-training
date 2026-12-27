@@ -18,7 +18,7 @@ screenshots:
   - annotated/agent/2-8-hooks
   - annotated/agent/2-8-refused
   - annotated/web/pr-hooks-green
-source_rev: "291ec799b342"
+source_rev: "8328a1af5f9d"
 ---
 
 # Laboratorio 2.8 - Hooks de pre-commit con el modo nativo

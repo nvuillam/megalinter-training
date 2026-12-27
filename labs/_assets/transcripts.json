@@ -243,7 +243,7 @@
         }
       ]
     },
-    "1-5-feature": {
+    "1-6-feature": {
       "source": "Level 1 walk 2026-12-05, 145536-claude-1-5-step2-1",
       "blocks": [
         {
@@ -293,7 +293,7 @@
         }
       ]
     },
-    "1-5-claim": {
+    "1-6-claim": {
       "source": "Level 1 walk 2026-12-05, 150553-claude-1-5-step99-2",
       "blocks": [
         {

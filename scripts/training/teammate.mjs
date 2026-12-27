@@ -165,7 +165,7 @@ export async function teammateFiles(universe, layer, readMain) {
   return files;
 }
 
-// Lab 3.10: a teammate "speeds up" the CI and breaks the setup in two ways an agent must diagnose
+// Lab 2.12: a teammate "speeds up" the CI and breaks the setup in two ways an agent must diagnose
 export function breakConfig(text, login) {
   // A key set twice is invalid YAML: the ruff setting replaces the learner's own
   const lines = text

@@ -24,7 +24,7 @@ lang: en
 
 - **One lab**: ask your agent to revert the commits of that lab on a branch, and do it again
 - **Everything**: delete your fork on GitHub (**Settings**, **Danger Zone**), fork again, and restart at
-  [Lab 1.2](level-1-setup-basics/1-2-fork-and-meet-patchwork.md). Badges already earned stay yours
+  [Lab 1.2](level-1-embed-megalinter/1-2-fork-and-meet-patchwork.md). Badges already earned stay yours
 
 ## Ask
 
@@ -44,7 +44,7 @@ Your agent runs the course command for you. What it does:
 | `check --lab N.M`          | Checks one lab, from your public repositories                                 |
 | `check --level N`          | Checks every lab of a level                                                   |
 | `status`                   | Shows how far you are                                                         |
-| `teammate N.M`             | Opens the pull request of a teammate (Labs 2.1, 2.10, 3.10)                   |
+| `teammate N.M`             | Opens the pull request of a teammate (Labs 2.1, 2.12, 2.13)                   |
 | `scaffold cli` or `legacy` | Writes a Level 3 project into a new folder                                    |
 | `claim --level N`          | Gives the link of the badge claim form                                        |
 

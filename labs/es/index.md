@@ -2,7 +2,7 @@
 title: "Configure MegaLinter con su agente de programación"
 description: "Un curso práctico y gratuito: configure MegaLinter v11 con un agente de programación, en modo nativo y en CI, en tres niveles con una insignia cada uno."
 lang: es
-source_rev: dba9b812d130
+source_rev: "98c8a0ad5120"
 ---
 
 # Configure MegaLinter con su agente de programación
@@ -51,7 +51,7 @@ le pide que incorpore un servicio antiguo sin bloquear a nadie.
 
 - Una cuenta gratuita de GitHub
 - Un agente de programación, con una cuenta. Algunos tienen un plan gratuito
-- Node.js, Git, la CLI de GitHub y `uv`: el [Laboratorio 1.1](level-1-setup-basics/1-1-install-your-tools.md) los instala
+- Node.js, Git, la CLI de GitHub y `uv`: el [Laboratorio 1.1](level-1-embed-megalinter/1-1-install-your-tools.md) los instala
 - Alrededor de 1 hora para el Nivel 1, 4 horas para el Nivel 2 y 8 horas y media para el Nivel 3, a su propio ritmo
 
-[Empiece por el Laboratorio 1.1](level-1-setup-basics/1-1-install-your-tools.md){ .md-button .md-button--primary }
+[Empiece por el Laboratorio 1.1](level-1-embed-megalinter/1-1-install-your-tools.md){ .md-button .md-button--primary }

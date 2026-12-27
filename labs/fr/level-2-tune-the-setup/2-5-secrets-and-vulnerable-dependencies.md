@@ -19,7 +19,7 @@ screenshots:
   - annotated/agent/2-5-deps
   - annotated/web/pr-teammate-green
   - annotated/web/pr-teammate-mergebox
-source_rev: "3370088c00e0"
+source_rev: "b4710fa3b360"
 ---
 
 # Lab 2.5 - Secrets et dépendances vulnérables
@@ -124,7 +124,7 @@ Objectif : tout le hackathon sur `main`, au vert.
 #### Pourquoi
 
 C'est le moment que Tomás attendait : son code sur `main`, sans baisser la barre fixée au Niveau 1. Le
-ruleset du Lab 1.5 aurait refusé toute autre chose. Si quelque chose est encore rouge, l'agent le traite
+ruleset du Lab 1.6 aurait refusé toute autre chose. Si quelque chose est encore rouge, l'agent le traite
 comme aux Labs 2.3 et 2.4 : exclure, corriger, ou configurer avec une raison, jamais relever un seuil.
 
 #### Vous devriez maintenant voir

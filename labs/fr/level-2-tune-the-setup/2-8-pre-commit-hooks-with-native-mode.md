@@ -18,7 +18,7 @@ screenshots:
   - annotated/agent/2-8-hooks
   - annotated/agent/2-8-refused
   - annotated/web/pr-hooks-green
-source_rev: "291ec799b342"
+source_rev: "8328a1af5f9d"
 ---
 
 # Lab 2.8 - Des hooks pre-commit avec le mode natif
@@ -34,7 +34,7 @@ sur la machine de chacun.
 
 ## Avant de commencer
 
-- Le Lab 2.7 est terminé
+- Le Lab 2.9 est terminé
 - Votre agent installera `pre-commit` (l'outil Python) avec `uv`
 
 ## Étapes
@@ -183,7 +183,7 @@ Le commentaire MegaLinter de la pull request **(9)**, puis `.pre-commit-config.y
   L'agent l'ajoute aux mots de `.cspell.json`
 - **L'agent écrit `rev: main`** : refusez, c'est une référence qui bouge. Jusqu'à la publication de la
   v11, les hooks sont des hooks locaux qui appellent `mega-linter-runner@beta` ; ensuite, ils épinglent un
-  tag de release. Le Lab 3.12 automatise ce genre de mise à jour
+  tag de release. Le Lab 2.11 automatise ce genre de mise à jour
 
 ## Vérifiez votre travail
 
