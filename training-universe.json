@@ -264,7 +264,7 @@
       "slug": "level-2-tune-the-setup",
       "title": "Tune the setup",
       "badge": "MegaLinter Setup Expert",
-      "duration": "about 5 h 20",
+      "duration": "about 5 h 05",
       "minMinutes": 120,
       "labs": [
         {
@@ -300,21 +300,21 @@
           "slug": "2-5-secrets-and-vulnerable-dependencies",
           "title": "Secrets and vulnerable dependencies",
           "description": "Remove the hackathon secret, bump the vulnerable pins and justify the ignores that remain, with your agent.",
-          "time": 30
+          "time": 25
         },
         {
           "lab": 6,
           "slug": "2-6-faster-ci",
           "title": "Faster CI",
           "description": "Lint only the changed files on pull requests, the whole repository on main, and cancel outdated runs.",
-          "time": 20
+          "time": 15
         },
         {
           "lab": 7,
           "slug": "2-7-let-megalinter-fix-for-you",
           "title": "Let MegaLinter fix for you",
           "description": "Turn on APPLY_FIXES so MegaLinter commits the formatting fixes to your pull requests.",
-          "time": 25
+          "time": 20
         },
         {
           "lab": 8,

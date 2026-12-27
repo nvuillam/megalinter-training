@@ -10,7 +10,7 @@ your code, natively on your machine and in CI, then tune it and discover its adv
 | Level                                | Labs | Time         | Badge                        |
 |:-------------------------------------|-----:|:-------------|:-----------------------------|
 | 1. Embed MegaLinter in your delivery |    6 | about 1 h 35 | MegaLinter Setup Basics      |
-| 2. Tune the setup                    |   13 | about 5 h 20 | MegaLinter Setup Expert      |
+| 2. Tune the setup                    |   13 | about 5 h 05 | MegaLinter Setup Expert      |
 | 3. Advanced usages                   |    9 | about 6 h 30 | MegaLinter Platform Engineer |
 
 Works with Claude Code, Codex, GitHub Copilot, Gemini CLI and Cursor. Free accounts are enough:

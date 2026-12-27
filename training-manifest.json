@@ -460,7 +460,7 @@
       "number": "2.5",
       "level": 2,
       "title": "Secrets and vulnerable dependencies",
-      "time": 30,
+      "time": 25,
       "file": "labs/en/level-2-tune-the-setup/2-5-secrets-and-vulnerable-dependencies.md",
       "depends_on": {
         "variables": [
@@ -502,7 +502,7 @@
       "number": "2.6",
       "level": 2,
       "title": "Faster CI",
-      "time": 20,
+      "time": 15,
       "file": "labs/en/level-2-tune-the-setup/2-6-faster-ci.md",
       "depends_on": {
         "variables": [
@@ -540,7 +540,7 @@
       "number": "2.7",
       "level": 2,
       "title": "Let MegaLinter fix for you",
-      "time": 25,
+      "time": 20,
       "file": "labs/en/level-2-tune-the-setup/2-7-let-megalinter-fix-for-you.md",
       "depends_on": {
         "variables": [
