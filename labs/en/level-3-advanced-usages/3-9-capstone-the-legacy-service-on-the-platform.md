@@ -56,8 +56,8 @@ Goal: `reviewer-stats` on the full platform setup.
       whole repository
 2. Give your agent these five points and ask for a plan first. It proposes one pull request per kind
    of fix, with the errors each one removes **(1)**, how it checks each merge **(2)**, and the decisions it
-   needs from you before it starts, such as a hardcoded password or a container user. Answer them, then let it work through the
-   pull requests: you may let it merge each one once it is green
+   needs from you before it starts, such as an error to justify or a container user. Answer them, then let it
+   work through the pull requests: you may let it merge each one once it is green
 
 ![The agent's plan for the legacy service: one pull request per kind of fix with the errors it removes, and the notes on how each merge is checked](../../_assets/annotated/agent/3-9-plan.png)
 
@@ -85,6 +85,8 @@ you need.
 
 - **The flavor lacks a linter reviewer-stats needs**: add it to `megalinter-custom-flavor.yml`, wait for
   the build, then run the legacy workflow again
+- **A check of GitHub code scanning is red**: the agent added the upload to the Security tab, which reports
+  the whole debt at once. It is not one of the five points: ask it to leave the upload out
 - **A fix in the legacy code changes its behavior**: `reviewer-stats` has no tests. Ask your agent to add
   a test before a risky fix
 
