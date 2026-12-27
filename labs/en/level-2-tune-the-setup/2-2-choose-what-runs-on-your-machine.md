@@ -54,7 +54,7 @@ Goal: see which linters suit your machine now.
    linters to add to your machine **(2)**, then what happens to the ones already listed **(3)**: a linter
    that measured too slow on your last run leaves the list:
 
-    ![Claude Code proposes to add KUBERNETES_KUBECONFORM and TERRAFORM_TERRAFORM_FMT to NATIVE_LINTERS, and keeps the linters already listed](../../_assets/annotated/agent/2-2-proposal.png)
+    ![Claude Code proposes to add TERRAFORM_TERRAFORM_FMT to NATIVE_LINTERS, and keeps the linters already listed](../../_assets/annotated/agent/2-2-proposal.png)
 
     and the linters left to CI **(4)**:
 
@@ -81,7 +81,7 @@ active linter with `recommended`, `reason`, `in_flavor` and `measured_seconds`.
 
 #### You should now see
 
-New candidates for the new file types, such as `KUBERNETES_KUBECONFORM` and `TERRAFORM_TERRAFORM_FMT`,
+A new candidate for the new file types, `TERRAFORM_TERRAFORM_FMT`,
 maybe a linter to remove because it measured too slow on your last run, and in the CI list
 `REPOSITORY_TRIVY`, `REPOSITORY_CHECKOV`, `SPELL_CSPELL` and `COPYPASTE_JSCPD`. The skill
 may also suggest excluding the built and vendored code: that is the next lab.
@@ -102,7 +102,7 @@ Goal: `NATIVE_LINTERS` updated, the new linters installed.
     answer **No hooks**: you add them in Lab 2.8.
 
     It writes `NATIVE_LINTERS`, installs the new linters and runs a native check. In
-    `.mega-linter.yml`, `KUBERNETES_KUBECONFORM` **(5)** and `TERRAFORM_TERRAFORM_FMT` **(6)** join the list.
+    `.mega-linter.yml`, `SQL_SQLFLUFF` **(5)** and `TERRAFORM_TERRAFORM_FMT` **(6)** join the list.
     The agent reports what the first native run found **(7)**. The run also applies the fixes of the
     formatters (`APPLY_FIXES: all`) to the teammates' files, and leaves them uncommitted for you to review
     **(8)**:
@@ -130,7 +130,7 @@ accepts. The thresholds of Lab 1.4 apply to native runs as they do in CI.
 <details markdown="1"><summary>Under the hood: what the agent ran</summary>
 
 ```text title="What the agent ran"
-npx mega-linter-runner@beta --native-setup TERRAFORM_TERRAFORM_FMT KUBERNETES_KUBECONFORM ... --json
+npx mega-linter-runner@beta --native-setup TERRAFORM_TERRAFORM_FMT ... --json
 ```
 
 </details>
@@ -140,7 +140,7 @@ npx mega-linter-runner@beta --native-setup TERRAFORM_TERRAFORM_FMT KUBERNETES_KU
 A commit changing `NATIVE_LINTERS`, and, when the agent ran it, a native run that lists the linters it
 skipped ("not listed in NATIVE_LINTERS").
 
-**`NATIVE_LINTERS`** gains the keys of the new fast linters, such as `KUBERNETES_KUBECONFORM` or
+**`NATIVE_LINTERS`** gains the keys of the new fast linters, such as `SQL_SQLFLUFF` or
 `TERRAFORM_TERRAFORM_FMT`: from now on, native runs use them too. The linters left to CI, such as
 `REPOSITORY_CHECKOV` or `REPOSITORY_TRIVY`, are not in the list: they still run in CI, on every pull request.
 

@@ -427,7 +427,6 @@
           "PYTHON_FLAKE8",
           "TYPESCRIPT_ES",
           "REPOSITORY_CHECKOV",
-          "KUBERNETES_KUBECONFORM",
           "ACTION_ACTIONLINT",
           "ACTION_ZIZMOR",
           "SPELL_CSPELL",
@@ -1524,8 +1523,7 @@
         "lab-1-4"
       ],
       "KUBERNETES_KUBECONFORM": [
-        "lab-2-2",
-        "lab-2-4"
+        "lab-2-2"
       ],
       "KUBERNETES_KUBESCAPE": [
         "lab-2-2"
@@ -2203,17 +2201,6 @@
       "linter": "REPOSITORY_CHECKOV",
       "file": "kubernetes/deployment.yaml",
       "rule": "CKV_K8S_16",
-      "kind": "fix",
-      "state": "patchwork-2",
-      "labs": [
-        "lab-2-4"
-      ]
-    },
-    {
-      "id": "p2-kubeconform-replicas",
-      "linter": "KUBERNETES_KUBECONFORM",
-      "file": "kubernetes/deployment.yaml",
-      "rule": "replicas",
       "kind": "fix",
       "state": "patchwork-2",
       "labs": [

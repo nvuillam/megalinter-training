@@ -48,7 +48,7 @@ jobs:
         env:
           IMAGE: ghcr.io/oxsecurity/megalinter:${{ matrix.megalinter }}
         run: |
-          docker run --rm -e DISABLE_LINTERS=REPOSITORY_GRYPE,TERRAFORM_TFLINT,JSON_V8R,YAML_V8R \
+          docker run --rm -e DISABLE_LINTERS=REPOSITORY_GRYPE,TERRAFORM_TFLINT,KUBERNETES_KUBECONFORM,JSON_V8R,YAML_V8R \
             -e JSON_REPORTER=true -e SARIF_REPORTER=true -e VALIDATE_ALL_CODEBASE=true \
             -e GITHUB_COMMENT_REPORTER=false -e GITHUB_STATUS_REPORTER=false -e APPLY_FIXES=none \
             -e SHOW_ELAPSED_TIME=true -e MEGALINTER_VOLUME_ROOT="$RUNNER_TEMP/state" -e FLAVOR_SUGGESTIONS=false \

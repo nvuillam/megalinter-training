@@ -87,7 +87,10 @@ Goal: every linter of `NATIVE_LINTERS` runs in your hooks.
 
 1. Open a terminal in your clone, and run the command your agent gives you, which ends with
    `--approve-repo`.
-2. Read what you allow, then confirm.
+2. It lists the files that can run code, and the commands MegaLinter would run on your machine. Read them,
+   then answer `y`. A command after `PYTHON_PYLINT_PRE_COMMANDS` runs only
+   with pylint, which stays in CI. If you see a `pip install` after `PRE_COMMANDS` alone, answer `N`: it would
+   change the packages of your machine. Ask your agent to attach it to the linter that needs it.
 
 #### Why
 

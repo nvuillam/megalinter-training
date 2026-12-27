@@ -843,16 +843,6 @@
       "marker": "privileged: true"
     },
     {
-      "id": "p2-kubeconform-replicas",
-      "state": "patchwork-2",
-      "linter": "KUBERNETES_KUBECONFORM",
-      "file": "kubernetes/deployment.yaml",
-      "rule": "replicas",
-      "kind": "fix",
-      "lab": "2.4",
-      "marker": "replicas: \"2\""
-    },
-    {
       "id": "p2-actionlint-shellcheck",
       "state": "patchwork-2",
       "linter": "ACTION_ACTIONLINT",

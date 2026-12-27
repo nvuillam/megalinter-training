@@ -81,7 +81,8 @@ Goal: MegaLinter in CI and on your machine, from one request.
     ```text title="Ask your agent"
     Leave these linters out of MegaLinter, with the reason in a comment:
     - REPOSITORY_GRYPE: slow, Trivy and OSV-Scanner find the same vulnerabilities
-    - TERRAFORM_TFLINT, JSON_V8R and YAML_V8R: they fail when a website does
+    - TERRAFORM_TFLINT, KUBERNETES_KUBECONFORM, JSON_V8R and YAML_V8R: they fail when a
+      website does
     ```
 
 #### Why
@@ -92,8 +93,8 @@ installer, with options chosen from what it found in the repository. That gives 
 
 Grype downloads its whole vulnerability database on each CI run: more than a minute of waiting, for
 vulnerabilities that Trivy and OSV-Scanner report too. TFLint downloads its plugins from GitHub, which limits
-anonymous downloads, and v8r its schemas from a website: a check that fails for no reason teaches a team to
-ignore it. Checkov and Trivy still check the Terraform files. Choosing your tools before you read their
+anonymous downloads, kubeconform and v8r their schemas from a website: a check that fails for no reason
+teaches a team to ignore it. Checkov and Trivy still check the Terraform and Kubernetes files. Choosing your tools before you read their
 findings is part of a setup. Turning a linter off because it found something is
 not: Lab 1.4 refuses it.
 
@@ -124,7 +125,7 @@ Open `.mega-linter.yml` beside the agent. Its keys:
 - **`APPLY_FIXES: all`** **(7)**: every linter that can fix its findings (formatters, ruff, eslint...) fixes them
   during the run; `none` only reports
 - **`SHOW_ELAPSED_TIME: true`** **(8)**: the report shows how long each linter took
-- **`DISABLE_LINTERS`**, lower in the file: the four linters you left out, with their reasons
+- **`DISABLE_LINTERS`**, lower in the file: the five linters you left out, with their reasons
 
 ![VS Code: the new files in the Explorer, .mega-linter.yml open with its keys, and Claude Code loading the megalinter-setup skill and running the installer with the beta release](../../_assets/annotated/agent/1-3-setup.png)
 

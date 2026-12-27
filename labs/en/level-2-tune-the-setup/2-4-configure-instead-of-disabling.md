@@ -9,7 +9,7 @@ depends_on:
   variables: [PYTHON_PYLINT_PRE_COMMANDS, DISABLE_LINTERS, DISABLE_ERRORS_LINTERS, LINTER_RULES_PATH]
   runner_options: [--native]
   skills: [megalinter-fix, megalinter-check]
-  linters: [PYTHON_BANDIT, PYTHON_PYLINT, PYTHON_RUFF, PYTHON_FLAKE8, TYPESCRIPT_ES, REPOSITORY_CHECKOV, KUBERNETES_KUBECONFORM, ACTION_ACTIONLINT, ACTION_ZIZMOR, SPELL_CSPELL, MARKDOWN_MARKDOWNLINT, REPOSITORY_TRIVY]
+  linters: [PYTHON_BANDIT, PYTHON_PYLINT, PYTHON_RUFF, PYTHON_FLAKE8, TYPESCRIPT_ES, REPOSITORY_CHECKOV, ACTION_ACTIONLINT, ACTION_ZIZMOR, SPELL_CSPELL, MARKDOWN_MARKDOWNLINT, REPOSITORY_TRIVY]
   reporters: []
   ci: [gitHubActions]
   docs: [config-linters, config-activation]
@@ -59,11 +59,10 @@ Goal: the code problems fixed, in every language.
 #### Why
 
 Each of these is a real risk or a real bug: an HTTP call without a timeout that can hang forever, an MD5
-cache key and a YAML loader that runs code (bandit), a bucket
-anyone can read and a container with root on the node (checkov), a number of replicas written as a
-string (kubeconform), a workflow input pasted into a shell (actionlint, zizmor). The fix guide of each
-linter, loaded by the skill, says how to fix rather than silence. The secrets and the dependencies wait
-for Lab 2.5: they need decisions beyond the code.
+cache key and a YAML loader that runs code (bandit), a bucket anyone can read and a container with root on
+the node (checkov), a workflow input pasted into a shell (actionlint, zizmor). The fix guide of each linter,
+loaded by the skill, says how to fix rather than silence. The secrets and the dependencies wait for Lab 2.5:
+they need decisions beyond the code.
 
 One finding never reaches the error list: the Markdown list of `docs/hackathon.md`. `APPLY_FIXES` fixed it
 during the run, so the report counts it in the **Fixed** column, and your native run fixes it in your
@@ -100,8 +99,9 @@ Goal: false positives handled by configuration, each with a reason.
     - the team's names in `config/team.yml` (cspell): **add them to the project dictionary**
     - `random.choice` in `github_client.py` (bandit B311): **justify it inline**. It picks a backup reviewer,
       it is not security
-    - `import-error` on `yaml` and `requests` (pylint): **install them for pylint**, with a comment:
-      MegaLinter does not install the API's dependencies
+    - `import-error` on `yaml` and `requests` (pylint, pyright, ty): **install them in CI, with the
+      `PRE_COMMANDS` of each linter**, with a comment: MegaLinter does not install the API's dependencies.
+      Refuse a `PRE_COMMANDS` for the whole run: on your machine, it would change your own Python
 
 #### Why
 
@@ -127,7 +127,7 @@ The keys to read:
 - **`PYTHON_PYLINT_PRE_COMMANDS`**: a command MegaLinter runs before pylint. In the MegaLinter image,
   pylint has its own virtual environment: the command installs `requests` and `PyYAML` there, with the
   `pip` of that environment (`/venvs/pylint/bin/pip`) or with `venv: pylint`, so pylint can read the
-  modules the API imports
+  modules the API imports. It runs only when pylint does, so in CI: pylint is not in `NATIVE_LINTERS`
 - **`# checkov:skip=<ID>:<reason>`** in the resource: checkov skips that check on that resource only,
   and prints the reason in its report
 
@@ -240,7 +240,7 @@ only run in CI, such as pylint or checkov, may be left: the agent fixes them in 
 - **pylint fails with `E0015 Unrecognized option found: suggestion-mode`**: MegaLinter's default pylint
   configuration sets an option pylint 4 removed, fixed in recent beta images. Until your image has the
   fix, a `.pylintrc` holding `errors-only=yes` keeps the same rules
-- **kubeconform and checkov still report the deployment**: ask the agent to run both on the file again; a
+- **checkov still reports the deployment**: ask the agent to run it on the file again; a
   Kubernetes fix often needs the `securityContext` and the resource limits together
 - **zizmor still reports the workflow**: the input must go through an environment variable, not be
   pasted with `${{ }}` inside `run:`
