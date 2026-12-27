@@ -1,6 +1,6 @@
 ---
 id: lab-1-5
-title: "Laboratorio 3.11 - Todos los agentes del equipo usan MegaLinter"
+title: "Laboratorio 1.5 - Todos los agentes del equipo usan MegaLinter"
 description: "Haga commit de las skills de MegaLinter y de las instrucciones para agentes, para que el agente de cada compañero verifique su propio trabajo."
 level: 1
 lab: 5
@@ -20,7 +20,7 @@ screenshots:
 source_rev: "1f1ac02bec3a"
 ---
 
-# Laboratorio 3.11 - Todos los agentes del equipo usan MegaLinter
+# Laboratorio 1.5 - Todos los agentes del equipo usan MegaLinter
 
 Usted instaló el plugin de MegaLinter en su propia máquina. Sus compañeros usan otros agentes, y algunos
 nunca instalaron nada. Este laboratorio coloca en el propio repositorio lo que todo agente necesita.
@@ -32,7 +32,7 @@ en la CI, porque nada les dice que verifiquen antes. Maya: "Haga que el reposito
 
 ## Antes de empezar
 
-- Los Laboratorios 3.1 a 3.10 están terminados
+- Los Laboratorios 3.1 a 2.12 están terminados
 
 ## Pasos
 
@@ -104,7 +104,7 @@ qué **(6)** y señala las excepciones que un revisor debe mirar, como pide `AGE
 ## Verifique su trabajo
 
 ```text title="Pídale a su agente"
-Verifique mi trabajo del Laboratorio 3.11 con la CLI del curso:
+Verifique mi trabajo del Laboratorio 1.5 con la CLI del curso:
 npx -y github:oxsecurity/megalinter-training check --lab 1.5
 ```
 

@@ -118,7 +118,7 @@ Las claves de `.github/workflows/mega-linter.yml`:
 ![El workflow en VS Code: los disparadores push y pull_request, APPLY_FIXES_EVENT, APPLY_FIXES_MODE y concurrency](../../_assets/annotated/agent/1-3-workflow-triggers.png)
 
 - **`VALIDATE_ALL_CODEBASE: true`** **(13)**, en el paso MegaLinter: cada ejecución analiza todo el
-  repositorio, no solo los archivos modificados. El Laboratorio 2.9 lo cambia
+  repositorio, no solo los archivos modificados. El Laboratorio 2.6 lo cambia
 
 ![El paso MegaLinter del workflow en VS Code: uses oxsecurity/megalinter@beta, y VALIDATE_ALL_CODEBASE: true](../../_assets/annotated/agent/1-3-workflow-step.png)
 

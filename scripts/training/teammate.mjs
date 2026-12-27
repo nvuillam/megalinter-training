@@ -4,7 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import { pullOfBranch } from "../lib/github.mjs";
 import { CONFIG_FILES } from "../lib/megalinter-config.mjs";
-import { listFiles, ROOT, toPosix } from "../lib/util.mjs";
+import { layerPath, listFiles, ROOT } from "../lib/util.mjs";
 import { forkFromCwd, learner } from "./context.mjs";
 
 // Commits through the API, so the learner's working copy is never touched
@@ -39,7 +39,7 @@ export function layerFiles(layer) {
   const source = path.join(ROOT, "scripts", "start-states", ...layer.split("/"), "files");
   const files = {};
   for (const file of listFiles(source)) {
-    files[toPosix(path.relative(source, file))] = fs.readFileSync(file, "utf8").replace(/\r\n/g, "\n");
+    files[layerPath(path.relative(source, file))] = fs.readFileSync(file, "utf8").replace(/\r\n/g, "\n");
   }
   return files;
 }

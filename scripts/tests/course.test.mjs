@@ -1,11 +1,13 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
 import { parseClaim } from "../badges/parse-claim.mjs";
 import { updateRecord } from "../badges/award.mjs";
 import { buildManifest } from "../build/universe.mjs";
-import { assertSeeds } from "../build/seeds.mjs";
+import { assertQuiet, assertSeeds } from "../build/seeds.mjs";
 import { LAB_WORDS, formatLab, formatPage, paintPills, reflowPrompts } from "../build/lab-blocks.mjs";
 import { learnByDoing, showcase } from "../build/doc-links.mjs";
 import { annotatedName, pillFromBox } from "../build/annotate.mjs";
@@ -16,6 +18,7 @@ import { asList, isExcluded, isV11OrLater, megalinterActionRef, parseConfig, unj
 import { PILL_PALETTE, pillCss } from "../lib/pills.mjs";
 import { ROOT, allLabs, parseArgs, readUniverse, splitFrontMatter } from "../lib/util.mjs";
 import { pullOfBranch } from "../lib/github.mjs";
+import { writeState } from "../lib/start-state.mjs";
 import { breakConfig, mergeLayerFile, mergeRequirements, teammateFiles } from "../training/teammate.mjs";
 import { claimUrl } from "../training/claim.mjs";
 import { checkLab } from "../verify/check-lab-template.mjs";
@@ -327,7 +330,7 @@ test("a seed matches a rule id without its prefix, and findings that name its fi
 });
 
 test("the documentation blocks list the levels and the labs of a page", () => {
-  assert.match(showcase(universe), /\| \*\*3\. Platform setup\*\* \| +13 \|/);
+  assert.match(showcase(universe), /\| \*\*3\. Advanced usages\*\* +\| +9 \|/);
   assert.match(learnByDoing(universe, "install-native"), /Lab 1\.3/);
   assert.equal(learnByDoing(universe, "no-such-page"), null);
 });
@@ -671,4 +674,49 @@ test("a file the learner did not touch takes the teammate's version, one the tea
   assert.equal(mergeLayerFile("a.txt", "one\n", "mine\n", "one\n"), null);
   assert.equal(mergeLayerFile("a.txt", null, null, "new\n"), "new\n");
   assert.equal(mergeLayerFile("a.txt", "a\nb\nc\nd\ne\n", "A\nb\nc\nd\ne\n", "a\nb\nc\nd\nE\n"), "A\nb\nc\nd\nE\n");
+});
+
+test("the Patchwork start state is a repository that already delivers through pull requests", () => {
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), "start-state-"));
+  try {
+    writeState(universe, "patchwork-1", out);
+    const git = (args) => execFileSync("git", args, { cwd: out, encoding: "utf8" });
+    const files = git(["ls-files", "--stage"]).trim().split("\n");
+    const names = files.map((line) => line.split("\t")[1]);
+    for (const file of [".gitignore", ".gitattributes", ".github/workflows/tests.yml", "AGENTS.md", "CLAUDE.md", "GEMINI.md"]) {
+      assert.ok(names.includes(file), file);
+    }
+    assert.ok(!names.some((name) => name.endsWith("_gitignore")));
+    for (const line of files.filter((item) => item.endsWith(".sh"))) assert.match(line, /^100755 /);
+    assert.doesNotMatch(git(["show", "HEAD:AGENTS.md"]), /\r|megalinter/i);
+    for (const pointer of ["CLAUDE.md", "GEMINI.md"]) assert.match(git(["show", `HEAD:${pointer}`]), /^@AGENTS\.md$/m);
+    assert.ok(names.some((name) => name === "api/tests/test_scoring.py"));
+  } finally {
+    fs.rmSync(out, { recursive: true, force: true });
+  }
+});
+
+test("the seeds check refuses a finding in the files of the delivery process", () => {
+  const finding = (file) => ({ linters: [{ name: "YAML_YAMLLINT", findings: [{ file, rule: "truthy", line: 4 }] }] });
+  assert.equal(assertQuiet(universe, "patchwork-1", finding(".github/workflows/tests.yml")).length, 1);
+  assert.equal(assertQuiet(universe, "patchwork-1", finding("./AGENTS.md")).length, 1);
+  assert.equal(assertQuiet(universe, "patchwork-1", finding("config/settings.yml")).length, 0);
+});
+
+test("Lab 1.2 needs a fork holding Patchwork and its delivery process", async () => {
+  const FORK = `ada/${universe.repos.find((repo) => repo.id === "patchwork").name}`;
+  const fork = { fork: true, default_branch: "main", parent: { full_name: universe.course.repo }, created_at: "2026-12-27T10:00:00Z" };
+  const ev = (tree, repo = fork) => ({
+    login: "ada",
+    universe,
+    repo: async () => repo,
+    tree: async () => tree,
+    gh: { branch: async (owner, name) => `${owner}/${name}` === FORK && { name: "course" } },
+  });
+  const tree = ["api/patchwork/app.py", "AGENTS.md", "CLAUDE.md", "GEMINI.md", ".github/workflows/tests.yml"];
+  assert.equal((await rules["1.2"](ev(tree))).ok, true);
+  const partial = await rules["1.2"](ev(tree.slice(0, 2)));
+  assert.equal(partial.ok, false);
+  assert.match(partial.message, /CLAUDE\.md, GEMINI\.md/);
+  assert.equal((await rules["1.2"](ev(tree, { ...fork, fork: false }))).ok, false);
 });

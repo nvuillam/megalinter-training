@@ -83,7 +83,7 @@ Objetivo: el plugin se ejecuta en Patchwork.
 Declarar el plugin en la configuración compartida lo activa a la vez en todos los repositorios que la
 extienden. MegaLinter lee el archivo compartido al inicio de cada ejecución: volver a lanzar la última
 ejecución de `main` basta para ver el plugin, sin cambiar nada en Patchwork. En `main`, MegaLinter
-analiza todo el repositorio; una pull request solo analizaría los archivos que cambia (Laboratorio 2.9).
+analiza todo el repositorio; una pull request solo analizaría los archivos que cambia (Laboratorio 2.6).
 
 #### Lo que debería ver ahora
 

@@ -71,15 +71,25 @@ export function labFilePath(locale, lab) {
   return path.join(ROOT, "labs", locale, lab.file);
 }
 
+// npm packs no .gitignore: the start states hold it as _gitignore, renamed when it is written
+export function layerPath(relative) {
+  return toPosix(relative).replace(/(^|\/)_gitignore$/, "$1.gitignore");
+}
+
+// A walk of the course on a test repository that is not a fork (e2e, one fork per account): MEGALINTER_TRAINING_WALK=1
+export function isWalk() {
+  return process.env.MEGALINTER_TRAINING_WALK === "1";
+}
+
 export function copyLayer(layer, target) {
   const source = path.join(ROOT, "scripts", "start-states", ...layer.split("/"), "files");
   const written = [];
   for (const file of listFiles(source)) {
-    const relative = path.relative(source, file);
+    const relative = layerPath(path.relative(source, file));
     const destination = path.join(target, relative);
     fs.mkdirSync(path.dirname(destination), { recursive: true });
     fs.copyFileSync(file, destination);
-    written.push(toPosix(relative));
+    written.push(relative);
   }
   return written;
 }

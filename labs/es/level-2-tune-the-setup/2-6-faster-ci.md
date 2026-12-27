@@ -1,6 +1,6 @@
 ---
 id: lab-2-6
-title: "Laboratorio 2.9 - Una CI más rápida"
+title: "Laboratorio 2.6 - Una CI más rápida"
 description: "Analice solo los archivos modificados en las pull requests, todo el repositorio en main, y cancele las ejecuciones obsoletas."
 level: 2
 lab: 6
@@ -21,7 +21,7 @@ screenshots:
 source_rev: "baca8c72a979"
 ---
 
-# Laboratorio 2.9 - Una CI más rápida
+# Laboratorio 2.6 - Una CI más rápida
 
 Por defecto, MegaLinter analiza todo el repositorio en cada ejecución. Es lo correcto en `main`. En una
 pull request, lo que importa son los archivos modificados, y la ejecución de un commit que usted ya
@@ -68,7 +68,7 @@ agente solo comprueba que está ahí.
 
 Los umbrales cuentan los errores de los archivos que se analizaron. En una pull request, eso es el diff:
 una pull request que añade un error a un linter que todavía tiene deuda puede pasar, y `main`, que lo
-analiza todo, se pone en rojo después de la fusión. Por eso el Laboratorio 2.10 elimina los últimos
+analiza todo, se pone en rojo después de la fusión. Por eso el Laboratorio 2.13 elimina los últimos
 umbrales.
 
 <details markdown="1"><summary>Bajo el capó: lo que cambió el agente</summary>
@@ -151,7 +151,7 @@ un repositorio que construye su propia imagen **(12)**.
 ## Verifique su trabajo
 
 ```text title="Pídale a su agente"
-Verifique mi trabajo del Laboratorio 2.9:
+Verifique mi trabajo del Laboratorio 2.6:
 npx -y github:oxsecurity/megalinter-training check --lab 2.6
 ```
 

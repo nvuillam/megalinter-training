@@ -81,7 +81,7 @@ Objetivo: algo útil después de que se ejecuten los linters.
     ```
 
 2. Fusiónela.
-3. Una pull request solo analiza los archivos que cambia (Laboratorio 2.9): cuando no cambia ningún
+3. Una pull request solo analiza los archivos que cambia (Laboratorio 2.6): cuando no cambia ningún
    archivo Python, mypy y su comando previo no se ejecutan, y la ejecución de `main` tras la fusión es la
    primera en probarlos. Si falla, envíe **(6)**:
 

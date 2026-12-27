@@ -124,7 +124,7 @@ Objetivo: todo el hackathon en `main`, en verde.
 #### Por qué
 
 Este es el momento que Tomás pedía: su código en `main`, sin bajar el listón fijado en el Nivel 1. El
-ruleset del Laboratorio 1.5 habría rechazado cualquier otra cosa. Si algo sigue en rojo, el agente lo
+ruleset del Laboratorio 1.6 habría rechazado cualquier otra cosa. Si algo sigue en rojo, el agente lo
 trata como en los Laboratorios 2.3 y 2.4: excluir, corregir o configurar con un motivo, nunca un umbral
 más alto.
 

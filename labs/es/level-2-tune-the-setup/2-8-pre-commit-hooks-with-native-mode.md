@@ -34,7 +34,7 @@ de todos.
 
 ## Antes de empezar
 
-- El Laboratorio 2.7 está terminado
+- El Laboratorio 2.9 está terminado
 - Su agente instalará `pre-commit` de Python con `uv`
 
 ## Pasos
@@ -182,7 +182,7 @@ El comentario de MegaLinter de la pull request **(9)**, y luego `.pre-commit-con
   agente la añade a las palabras de `.cspell.json`
 - **El agente escribe `rev: main`**: niéguese, es una referencia que cambia. Hasta que se publique v11,
   los hooks son hooks locales que llaman a `mega-linter-runner@beta`; después, fijan una etiqueta de
-  versión. El Laboratorio 3.12 automatiza ese tipo de actualización
+  versión. El Laboratorio 2.11 automatiza ese tipo de actualización
 
 ## Verifique su trabajo
 

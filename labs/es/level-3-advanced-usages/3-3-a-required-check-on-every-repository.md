@@ -22,7 +22,7 @@ source_rev: "f73cbec94b29"
 
 # Laboratorio 3.3 - Una comprobación obligatoria en cada repositorio
 
-En el Laboratorio 1.5 creó un ruleset con clics, para un repositorio. Una plataforma tiene muchos, y la
+En el Laboratorio 1.6 creó un ruleset con clics, para un repositorio. Una plataforma tiene muchos, y la
 regla debe ser la misma en todos: este laboratorio hace que su agente la escriba con la API de GitHub, y
 luego integra las correcciones de la CLI detrás de ella.
 
@@ -64,7 +64,7 @@ Objetivo: `main` de `megalinter-training-cli` exige la comprobación MegaLinter,
 
 #### Por qué
 
-Un ruleset es JSON: lo que hizo con clics en el Laboratorio 1.5 puede escribirse una vez, guardarse con
+Un ruleset es JSON: lo que hizo con clics en el Laboratorio 1.6 puede escribirse una vez, guardarse con
 la configuración compartida y aplicarse a cada repositorio con una sola llamada a la API. En una
 organización de GitHub, un ruleset de organización puede incluso abarcar todos los repositorios a la vez.
 La comprobación se encuentra por su nombre, `MegaLinter`, el nombre del job del workflow que escribió el

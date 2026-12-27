@@ -1,6 +1,6 @@
 ---
 id: lab-2-7
-title: "Laboratorio 2.6 - Deje que MegaLinter corrija por usted"
+title: "Laboratorio 2.7 - Deje que MegaLinter corrija por usted"
 description: "Active APPLY_FIXES para que MegaLinter haga commit de las correcciones de formato en sus pull requests."
 level: 2
 lab: 7
@@ -21,7 +21,7 @@ screenshots:
 source_rev: "b5ca2f95ff53"
 ---
 
-# Laboratorio 2.6 - Deje que MegaLinter corrija por usted
+# Laboratorio 2.7 - Deje que MegaLinter corrija por usted
 
 El formato es trabajo para una máquina. Con `APPLY_FIXES`, MegaLinter ejecuta los formateadores en modo
 corrección y hace commit del resultado en la pull request, para que nadie dedique una revisión a la
@@ -188,7 +188,7 @@ hace que los formateadores bloqueen, como los demás linters.
 ## Verifique su trabajo
 
 ```text title="Pídale a su agente"
-Verifique mi trabajo del Laboratorio 2.6:
+Verifique mi trabajo del Laboratorio 2.7:
 npx -y github:oxsecurity/megalinter-training check --lab 2.7
 ```
 

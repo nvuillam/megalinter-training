@@ -1,0 +1,27 @@
+---
+# Runs the tests of the API on each pull request, and on main after each merge.
+name: Tests
+"on":
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions: {}
+
+jobs:
+  tests:
+    name: Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Run the API tests
+        working-directory: api
+        env:
+          PYTHONPATH: "."
+        run: pipx run pytest==9.1.1

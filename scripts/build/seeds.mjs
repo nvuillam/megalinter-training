@@ -3,23 +3,10 @@
 // write  --state <id> --out <dir>        writes the start state of a practice repository, as a git repository
 // assert --state <id> --report <json>    checks every seed of that state in a MegaLinter JSON report
 //                                        (JSON_REPORTER and SARIF_REPORTER on), writes a summary table
-import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
-import { copyLayer, fail, isMain, parseArgs, readUniverse } from "../lib/util.mjs";
-
-export function writeState(universe, stateId, out) {
-  const state = universe.startStates.find((s) => s.id === stateId);
-  if (!state) throw new Error(`Unknown state ${stateId}`);
-  fs.rmSync(out, { recursive: true, force: true });
-  fs.mkdirSync(out, { recursive: true });
-  for (const layer of state.layers) copyLayer(layer, out);
-  const git = (args) => execFileSync("git", args, { cwd: out, stdio: "pipe" });
-  git(["init", "-q", "-b", "main"]);
-  git(["add", "--all"]);
-  git(["-c", "user.name=Patchwork team (fictional)", "-c", "user.email=patchwork@example.invalid", "commit", "-q", "-m", `Start state ${stateId}`]);
-  return state;
-}
+import { writeState } from "../lib/start-state.mjs";
+import { fail, isMain, parseArgs, readUniverse } from "../lib/util.mjs";
 
 // Some SARIF outputs drop the letter prefix of a rule id (shellcheck gives 2086 for SC2086): a numeric
 // rule id also matches with each letter prefix the seed's rule uses
@@ -77,13 +64,26 @@ export function assertSeeds(universe, stateId, report) {
   return results;
 }
 
+// The files of the delivery process the learner finds in place (startStates[].quietFiles): a finding there would
+// add noise to the first report
+export function assertQuiet(universe, stateId, report) {
+  const files = universe.startStates.find((s) => s.id === stateId)?.quietFiles || [];
+  const noise = [];
+  for (const linter of report.linters || []) {
+    for (const finding of linter.findings || []) {
+      if (files.includes(findingPath(finding))) noise.push(`${linter.name} ${finding.rule || ""} in ${findingPath(finding)} line ${finding.line ?? "?"}`);
+    }
+  }
+  return noise;
+}
+
 export function summary(stateId, results) {
   const lines = [
     `### Seeds of ${stateId}: ${results.filter((r) => r.ok).length}/${results.length} fire`,
     "",
     "| Seed | Linter | File | Lab | Result |",
     "|:--|:--|:--|:--|:--|",
-    ...results.map((r) => `| ${r.seed.id} | ${r.seed.linter} | ${r.seed.file} | ${r.seed.lab} | ${r.ok ? "✅" : "❌"} ${r.detail.replace(/\|/g, "\\|")} |`),
+    ...results.map((r) => `| ${r.seed.id} | ${r.seed.linter} | ${r.seed.file} | ${r.seed.lab} | ${r.ok ? "✅" : r.seed.knownIssue ? "⚠️" : "❌"} ${r.seed.knownIssue ? `[known](https://github.com/${r.seed.knownIssue.replace("#", "/issues/")}) ` : ""}${r.detail.replace(/\|/g, "\\|")} |`),
   ];
   return lines.join("\n");
 }
@@ -101,7 +101,11 @@ if (isMain(import.meta.url)) {
     const text = summary(args.state, results);
     console.log(text);
     if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${text}\n\n`);
-    if (results.some((r) => !r.ok)) process.exit(1);
+    // A seed silenced by a known MegaLinter bug (knownIssue) does not fail the check: the next drift stays visible
+    for (const { seed } of results.filter((r) => r.ok && r.seed.knownIssue)) console.log(`::notice::${seed.id} fires again: remove its knownIssue (${seed.knownIssue})`);
+    const noise = assertQuiet(universe, args.state, report);
+    for (const line of noise) console.log(`::error::Unexpected finding: ${line}`);
+    if (noise.length > 0 || results.some((r) => !r.ok && !r.seed.knownIssue)) process.exit(1);
   } else {
     fail("Usage: seeds.mjs write --state <id> --out <dir> | assert --state <id> --report <mega-linter-report.json>");
   }

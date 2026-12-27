@@ -1,6 +1,6 @@
 ---
 id: lab-2-13
-title: "Laboratorio 2.10 - Proyecto final: un compañero de equipo añade un nuevo lenguaje"
+title: "Laboratorio 2.13 - Proyecto final: un compañero de equipo añade un nuevo lenguaje"
 description: "Un compañero de equipo añade un servicio en Go. Prepare MegaLinter para él y fusiónelo en verde, sin ocultar ningún problema."
 level: 2
 lab: 13
@@ -23,7 +23,7 @@ screenshots:
 source_rev: "dfda69fdc4d6"
 ---
 
-# Laboratorio 2.10 - Proyecto final: un compañero de equipo añade un nuevo lenguaje
+# Laboratorio 2.13 - Proyecto final: un compañero de equipo añade un nuevo lenguaje
 
 Ravi, del equipo de plataforma, añade a Patchwork un notificador en Go: el primer código Go del
 repositorio. Este proyecto final usa todo lo del Nivel 2, por su cuenta: leer el informe, corregir,
@@ -37,7 +37,7 @@ Ravi en su pull request.
 
 ## Antes de empezar
 
-- Los Laboratorios 2.1 a 2.9 están terminados
+- Los Laboratorios 2.1 a 2.6 están terminados
 
 ## Pasos
 

@@ -100,13 +100,13 @@ i18n:
     holders_none: Nobody yet. Be the first!
     holders_columns: [Holder, Level, Date]
     levels:
-      1: Setup basics
+      1: Embed MegaLinter in your delivery
       2: Tune the setup
-      3: Platform setup
+      3: Advanced usages
     durations:
-      1: about 1 h
-      2: about 4 h
-      3: about 8 h 30
+      1: about 1 h 35
+      2: about 5 h 20
+      3: about 6 h 30
   fr:
     language_name: Français
     hero_eyebrow: Formation pratique · MegaLinter v11
@@ -131,13 +131,13 @@ i18n:
     holders_none: Personne pour l'instant. Soyez le premier !
     holders_columns: [Titulaire, Niveau, Date]
     levels:
-      1: Les bases de la configuration
+      1: Intégrer MegaLinter à votre livraison
       2: Ajuster la configuration
-      3: Une configuration de plateforme
+      3: Usages avancés
     durations:
-      1: environ 1 h
-      2: environ 4 h
-      3: environ 8 h 30
+      1: environ 1 h 35
+      2: environ 5 h 20
+      3: environ 6 h 30
   es:
     language_name: Español
     hero_eyebrow: Curso práctico · MegaLinter v11
@@ -162,10 +162,10 @@ i18n:
     holders_none: Nadie todavía. ¡Sea el primero!
     holders_columns: [Titular, Nivel, Fecha]
     levels:
-      1: Fundamentos de la configuración
+      1: Integrar MegaLinter en su entrega
       2: Ajustar la configuración
-      3: Configuración de plataforma
+      3: Usos avanzados
     durations:
-      1: aproximadamente 1 h
-      2: aproximadamente 4 h
-      3: aproximadamente 8 h 30
+      1: aproximadamente 1 h 35
+      2: aproximadamente 5 h 20
+      3: aproximadamente 6 h 30

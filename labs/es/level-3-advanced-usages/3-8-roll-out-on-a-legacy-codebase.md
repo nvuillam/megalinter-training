@@ -1,6 +1,6 @@
 ---
 id: lab-3-8
-title: "Laboratorio 3.9 - Despliegue en un código heredado sin bloquear al equipo"
+title: "Laboratorio 3.8 - Despliegue en un código heredado sin bloquear al equipo"
 description: "Lleve MegaLinter a un servicio antiguo: los errores nuevos bloquean, los antiguos disminuyen pull request tras pull request."
 level: 3
 lab: 8
@@ -21,7 +21,7 @@ screenshots:
 source_rev: "7616a7360027"
 ---
 
-# Laboratorio 3.9 - Despliegue en un código heredado sin bloquear al equipo
+# Laboratorio 3.8 - Despliegue en un código heredado sin bloquear al equipo
 
 Una primera ejecución de MegaLinter sobre código antiguo encuentra cientos de errores. Activarlo como
 comprobación bloqueante detiene al equipo durante semanas; activarlo como simple aviso no cambia nada.
@@ -75,7 +75,7 @@ Objetivo: MegaLinter activo, nada bloqueante todavía, el código nuevo cumple e
 
 2. La skill `megalinter-setup` puede preguntarle, o decidirlo a partir de su prompt:
     - **Dónde se ejecuta MegaLinter**: **Solo CI**. Los hooks nativos llegan con el proyecto final,
-      Laboratorio 3.13
+      Laboratorio 3.9
     - **Crear una pull request o ejecutar MegaLinter en local**: **Crear una pull request**
 
 3. Fusiónela cuando esté en verde.
@@ -139,7 +139,7 @@ con ello **(8)**:
 ## Verifique su trabajo
 
 ```text title="Pídale a su agente"
-Verifique mi trabajo del Laboratorio 3.9 con la CLI del curso:
+Verifique mi trabajo del Laboratorio 3.8 con la CLI del curso:
 npx -y github:oxsecurity/megalinter-training check --lab 3.8
 ```
 

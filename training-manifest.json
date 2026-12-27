@@ -82,7 +82,7 @@
       "number": "1.3",
       "level": 1,
       "title": "Let your agent set MegaLinter up",
-      "time": 15,
+      "time": 20,
       "file": "labs/en/level-1-embed-megalinter/1-3-let-the-agent-set-megalinter-up.md",
       "depends_on": {
         "variables": [
@@ -196,7 +196,7 @@
       "number": "1.5",
       "level": 1,
       "title": "Every agent on the team uses MegaLinter",
-      "time": 30,
+      "time": 20,
       "file": "labs/en/level-1-embed-megalinter/1-5-every-agent-uses-megalinter.md",
       "depends_on": {
         "variables": [],
@@ -233,7 +233,7 @@
       "number": "1.6",
       "level": 1,
       "title": "Capstone: protect main and ship a feature green",
-      "time": 10,
+      "time": 15,
       "file": "labs/en/level-1-embed-megalinter/1-6-capstone-protect-main.md",
       "depends_on": {
         "variables": [],
@@ -583,7 +583,7 @@
       "number": "2.8",
       "level": 2,
       "title": "Pre-commit hooks with native mode",
-      "time": 25,
+      "time": 15,
       "file": "labs/en/level-2-tune-the-setup/2-8-pre-commit-hooks-with-native-mode.md",
       "depends_on": {
         "variables": [

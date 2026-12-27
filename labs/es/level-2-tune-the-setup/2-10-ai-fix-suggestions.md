@@ -1,6 +1,6 @@
 ---
 id: lab-2-10
-title: "Laboratorio 3.8 - Sugerencias de corrección por IA en los comentarios de pull request"
+title: "Laboratorio 2.10 - Sugerencias de corrección por IA en los comentarios de pull request"
 description: "Active el LLM advisor con una clave gratuita de Google AI Studio y lea sus sugerencias en una pull request."
 level: 2
 lab: 10
@@ -17,7 +17,7 @@ depends_on:
 source_rev: "8a2f6d8646e6"
 ---
 
-# Laboratorio 3.8 - Sugerencias de corrección por IA en los comentarios de pull request
+# Laboratorio 2.10 - Sugerencias de corrección por IA en los comentarios de pull request
 
 No todos los compañeros trabajan con un agente de programación. El LLM advisor añade una sugerencia de
 corrección para cada error directamente en el comentario de MegaLinter de la pull request, para que
@@ -106,7 +106,7 @@ El comentario con sugerencias en la pull request, y luego la pull request fusion
 ## Verifique su trabajo
 
 ```text title="Pídale a su agente"
-Verifique mi trabajo del Laboratorio 3.8 con la CLI del curso:
+Verifique mi trabajo del Laboratorio 2.10 con la CLI del curso:
 npx -y github:oxsecurity/megalinter-training check --lab 2.10
 ```
 

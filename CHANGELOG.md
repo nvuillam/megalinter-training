@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- **The course is reorganized around your agentic delivery process**, and most labs have a new number:
+    - **Level 1, Embed MegaLinter in your delivery**: CI, native mode, and instructions that make every agent
+      check its own work
+    - **Level 2, Tune the setup**: also holds the AI fix suggestions, the upgrades and the troubleshooting
+    - **Level 3, Advanced usages**: several repositories, plugins, custom flavor, Grafana
+- **Patchwork now starts with a delivery process**: tests in GitHub Actions, and an `AGENTS.md` that Claude Code
+  and Gemini CLI find through `CLAUDE.md` and `GEMINI.md`
+- On Windows, Patchwork is checked out with LF line endings: the native linters report what CI reports
 - Lab 3.1 explains why native runs and hooks ignore the shared configuration on your machine, and how to
   trust the repository (`--trust-repo-commands`); Lab 3.13 pictures how the agent checks each merge
 - The Lab 2.4 check skips the agent skills committed in Lab 3.11: their documentation examples carry

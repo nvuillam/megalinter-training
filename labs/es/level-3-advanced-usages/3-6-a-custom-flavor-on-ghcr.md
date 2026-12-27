@@ -29,7 +29,7 @@ construida y publicada por un workflow.
 
 ## La situación
 
-El Laboratorio 2.9 mostró que ningún flavor oficial cubre la mezcla de lenguajes de Patchwork. El equipo de
+El Laboratorio 2.6 mostró que ningún flavor oficial cubre la mezcla de lenguajes de Patchwork. El equipo de
 plataforma pide una imagen construida para los repositorios de Patchwork, publicada en el registro de
 contenedores de GitHub.
 

@@ -1,6 +1,6 @@
 ---
 id: lab-3-9
-title: "Laboratorio 3.13 - Proyecto final: el servicio heredado en la configuración completa de la plataforma"
+title: "Laboratorio 3.9 - Proyecto final: el servicio heredado en la configuración completa de la plataforma"
 description: "Ponga reviewer-stats en la configuración compartida, el flavor personalizado y los hooks, sin ningún error pendiente."
 level: 3
 lab: 9
@@ -20,7 +20,7 @@ screenshots:
 source_rev: "a7091d667800"
 ---
 
-# Laboratorio 3.13 - Proyecto final: el servicio heredado en la configuración completa de la plataforma
+# Laboratorio 3.9 - Proyecto final: el servicio heredado en la configuración completa de la plataforma
 
 El último laboratorio lo reúne todo en el servicio que más lo necesitaba. Usted decide los prompts: lo que
 cuenta es el resultado.
@@ -32,7 +32,7 @@ quiere que sea como Patchwork: las reglas compartidas, la imagen rápida, los ho
 
 ## Antes de empezar
 
-- Los Laboratorios 3.1 a 3.12 están terminados
+- Los Laboratorios 3.1 a 2.11 están terminados
 
 ## Pasos
 
@@ -49,7 +49,7 @@ Objetivo: `reviewer-stats` en la configuración completa de la plataforma.
     - su `.pre-commit-config.yaml` tiene los hooks nativos de MegaLinter
     - `DISABLE_ERRORS_LINTERS` está vacío: cada error heredado está corregido, o justificado con un motivo.
       Solo `SPELL_LYCHEE`, que la configuración compartida deja como no bloqueante, puede quedarse
-    - la última ejecución de MegaLinter en su rama `main` está en verde: desde el Laboratorio 3.9, los push
+    - la última ejecución de MegaLinter en su rama `main` está en verde: desde el Laboratorio 3.8, los push
       a `main` analizan todo el repositorio
 2. Dé estos cinco puntos a su agente y pídale primero un plan. Propone una pull request por tipo de
    corrección, con los errores que elimina cada una **(1)**, cómo comprueba cada fusión **(2)**, y las

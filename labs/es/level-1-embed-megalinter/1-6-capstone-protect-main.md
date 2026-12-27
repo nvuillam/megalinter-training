@@ -1,6 +1,6 @@
 ---
 id: lab-1-6
-title: "Laboratorio 1.5 - Proyecto final: proteja main y entregue una funcionalidad en verde"
+title: "Laboratorio 1.6 - Proyecto final: proteja main y entregue una funcionalidad en verde"
 description: "Exija la comprobación de MegaLinter en main y luego entregue una pequeña funcionalidad mediante una pull request en verde."
 level: 1
 lab: 6
@@ -27,7 +27,7 @@ screenshots:
 source_rev: "b437b5bac961"
 ---
 
-# Laboratorio 1.5 - Proyecto final: proteja main y entregue una funcionalidad en verde
+# Laboratorio 1.6 - Proyecto final: proteja main y entregue una funcionalidad en verde
 
 Una comprobación que nadie está obligado a pasar es una sugerencia. Este laboratorio convierte MegaLinter
 en una barrera en `main` y luego demuestra que funciona con un cambio real, de la petición a la fusión.

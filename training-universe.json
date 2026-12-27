@@ -1,6 +1,6 @@
 {
   "course": {
-    "title": "Set MegaLinter up with your coding agent",
+    "title": "Embed MegaLinter in your agentic delivery",
     "repo": "oxsecurity/megalinter-training",
     "site": "https://oxsecurity.github.io/megalinter-training/",
     "megalinterVersion": "v11",
@@ -143,7 +143,12 @@
       "layers": [
         "patchwork/level-1"
       ],
-      "branch": "practice/start-level-1"
+      "quietFiles": [
+        ".github/workflows/tests.yml",
+        "AGENTS.md",
+        "CLAUDE.md",
+        "GEMINI.md"
+      ]
     },
     {
       "id": "patchwork-2",
@@ -204,10 +209,10 @@
     {
       "level": 1,
       "slug": "level-1-embed-megalinter",
-      "title": "Setup basics",
+      "title": "Embed MegaLinter in your delivery",
       "badge": "MegaLinter Setup Basics",
-      "duration": "about 1 h",
-      "minMinutes": 30,
+      "duration": "about 1 h 35",
+      "minMinutes": 45,
       "labs": [
         {
           "lab": 1,
@@ -228,7 +233,7 @@
           "slug": "1-3-let-the-agent-set-megalinter-up",
           "title": "Let your agent set MegaLinter up",
           "description": "Ask your agent to set MegaLinter up in CI and on your machine, with the megalinter-setup skill.",
-          "time": 15
+          "time": 20
         },
         {
           "lab": 4,
@@ -242,25 +247,25 @@
           "slug": "1-5-every-agent-uses-megalinter",
           "title": "Every agent on the team uses MegaLinter",
           "description": "Commit the MegaLinter skills and the agent instructions, so every teammate's agent checks its own work.",
-          "time": 30
+          "time": 20
         },
         {
           "lab": 6,
           "slug": "1-6-capstone-protect-main",
           "title": "Capstone: protect main and ship a feature green",
           "description": "Require the MegaLinter check on main, then ship a small feature through a green pull request.",
-          "time": 10
+          "time": 15
         }
       ],
-      "learn": "Install the MegaLinter plugin in your agent, let it set MegaLinter up in CI and natively, and reach a green baseline"
+      "learn": "Set MegaLinter up in CI and natively on an existing repository, reach a green baseline, and make every agent check its own work"
     },
     {
       "level": 2,
       "slug": "level-2-tune-the-setup",
       "title": "Tune the setup",
       "badge": "MegaLinter Setup Expert",
-      "duration": "about 4 h",
-      "minMinutes": 90,
+      "duration": "about 5 h 20",
+      "minMinutes": 120,
       "labs": [
         {
           "lab": 1,
@@ -316,7 +321,7 @@
           "slug": "2-8-pre-commit-hooks-with-native-mode",
           "title": "Pre-commit hooks with native mode",
           "description": "Run MegaLinter natively on every commit with the pre-commit hooks, without Docker.",
-          "time": 25
+          "time": 15
         },
         {
           "lab": 9,
@@ -354,15 +359,15 @@
           "time": 35
         }
       ],
-      "learn": "Choose native linters, exclude what is not yours, configure instead of disabling, handle secrets, auto-fix, reports, hooks"
+      "learn": "Tune the native runs and the CI job, exclude what is not yours, configure instead of disabling, handle secrets, auto-fix, git hooks, reports, AI suggestions, upgrades"
     },
     {
       "level": 3,
       "slug": "level-3-advanced-usages",
-      "title": "Platform setup",
+      "title": "Advanced usages",
       "badge": "MegaLinter Platform Engineer",
-      "duration": "about 8 h 30",
-      "minMinutes": 240,
+      "duration": "about 6 h 30",
+      "minMinutes": 180,
       "labs": [
         {
           "lab": 1,
@@ -428,7 +433,7 @@
           "time": 60
         }
       ],
-      "learn": "Share one configuration across repositories, write a plugin, build a custom flavor, observability, roll out on a legacy codebase"
+      "learn": "Share one configuration across repositories, write a plugin, build a custom flavor, send results to Grafana, roll out on a legacy codebase"
     }
   ],
   "seededIssues": [
@@ -468,7 +473,8 @@
       "linter": "PYTHON_BLACK",
       "file": "api/patchwork/db.py",
       "kind": "fix",
-      "lab": "1.4"
+      "lab": "1.4",
+      "knownIssue": "oxsecurity/megalinter#9763"
     },
     {
       "id": "p1-bandit-sql-injection",
@@ -498,7 +504,7 @@
       "rule": "operator|Unsupported operand",
       "kind": "fix",
       "lab": "1.4",
-      "marker": "+ \"1\""
+      "marker": "\"Reviews: \" + count"
     },
     {
       "id": "p1-ts-explicit-any",

@@ -1,6 +1,6 @@
 ---
 id: lab-2-9
-title: "Laboratorio 2.7 - Informes donde usted mira"
+title: "Laboratorio 2.9 - Informes donde usted mira"
 description: "Envíe los resultados de MegaLinter a la pestaña Security de GitHub con SARIF, y a sus pull requests como comentario."
 level: 2
 lab: 9
@@ -21,7 +21,7 @@ screenshots:
 source_rev: "1b89b5432e2f"
 ---
 
-# Laboratorio 2.7 - Informes donde usted mira
+# Laboratorio 2.9 - Informes donde usted mira
 
 Un informe que nadie abre no cambia nada. MegaLinter ya comenta sus pull requests; este laboratorio
 envía además cada hallazgo a la pestaña **Security** de GitHub, donde el equipo de seguridad mira cada
@@ -35,7 +35,7 @@ herramientas.
 
 ## Antes de empezar
 
-- El Laboratorio 2.6 está terminado
+- El Laboratorio 2.7 está terminado
 
 ## Pasos
 
@@ -187,7 +187,7 @@ Markdown mostrado como resumen del job, la configuración del IDE).
 ## Verifique su trabajo
 
 ```text title="Pídale a su agente"
-Verifique mi trabajo del Laboratorio 2.7:
+Verifique mi trabajo del Laboratorio 2.9:
 npx -y github:oxsecurity/megalinter-training check --lab 2.9
 ```
 

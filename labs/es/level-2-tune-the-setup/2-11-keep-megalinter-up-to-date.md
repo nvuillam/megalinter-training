@@ -1,6 +1,6 @@
 ---
 id: lab-2-11
-title: "Laboratorio 3.12 - Mantenga MegaLinter actualizado"
+title: "Laboratorio 2.11 - Mantenga MegaLinter actualizado"
 description: "Deje que Dependabot o Renovate propongan las actualizaciones de MegaLinter, y actualice con su agente."
 level: 2
 lab: 11
@@ -20,7 +20,7 @@ screenshots:
 source_rev: "4c35074cb841"
 ---
 
-# Laboratorio 3.12 - Mantenga MegaLinter actualizado
+# Laboratorio 2.11 - Mantenga MegaLinter actualizado
 
 Los linters mejoran cada semana: reglas nuevas, menos falsos positivos, correcciones de seguridad. Una
 configuración que nunca cambia se queda atrás sin que nadie lo note. Este laboratorio hace que las
@@ -34,7 +34,7 @@ repositorios reciban las actualizaciones de MegaLinter sin que nadie tenga que a
 
 ## Antes de empezar
 
-- El Laboratorio 3.11 está terminado
+- El Laboratorio 1.5 está terminado
 
 ## Pasos
 
@@ -83,7 +83,7 @@ Objetivo: una pull request de actualización, hecha por la skill.
 
 2. La skill `megalinter-setup` se ejecuta en modo upgrade, y puede preguntarle:
     - **Cómo se instalaron las skills de MegaLinter**: **como plugin**, en el Laboratorio 1.1, salvo que
-      las haya incluido en el repositorio en el Laboratorio 3.11
+      las haya incluido en el repositorio en el Laboratorio 1.5
     - **Una personalización suya entra en conflicto con la nueva plantilla**: conserve la suya
     - **Crear una pull request o ejecutar MegaLinter en local**: **Crear una pull request**
 
@@ -115,7 +115,7 @@ explica cómo **(6)**.
 ## Verifique su trabajo
 
 ```text title="Pídale a su agente"
-Verifique mi trabajo del Laboratorio 3.12 con la CLI del curso:
+Verifique mi trabajo del Laboratorio 2.11 con la CLI del curso:
 npx -y github:oxsecurity/megalinter-training check --lab 2.11
 ```
 

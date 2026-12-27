@@ -1,6 +1,7 @@
 // One rule per lab. A rule asserts an OUTCOME in public repositories, never how the learner got there:
 // rebasing, squashing, editing on the web or using another agent all pass.
 import YAML from "yaml";
+import { isWalk } from "../lib/util.mjs";
 import { asList, isExcluded, isV11OrLater, megalinterActionRef, unjustifiedDisables, unjustifiedSuppressions } from "../lib/megalinter-config.mjs";
 
 const pass = (message, time) => ({ ok: true, message, time });
@@ -211,7 +212,7 @@ export const rules = {
     if (!repo) {
       return miss(`No repository ${ev.login}/megalinter-training: fork ${ev.universe.course.repo} first`);
     }
-    if (!repo.fork || repo.parent?.full_name !== ev.universe.course.repo) {
+    if (!isWalk() && (!repo.fork || repo.parent?.full_name !== ev.universe.course.repo)) {
       return miss(`${ev.login}/megalinter-training must be a fork of ${ev.universe.course.repo}`);
     }
     if (repo.default_branch !== "main") {
@@ -223,6 +224,10 @@ export const rules = {
     const tree = await ev.tree("patchwork", "main");
     if (!tree.includes("api/patchwork/app.py") || tree.includes("training-universe.json")) {
       return miss("main does not hold the Patchwork app alone: let your agent run the course init");
+    }
+    const missing = ["AGENTS.md", "CLAUDE.md", "GEMINI.md", ".github/workflows/tests.yml"].filter((file) => !tree.includes(file));
+    if (missing.length > 0) {
+      return miss(`main lost files of the Patchwork delivery process: ${missing.join(", ")}`);
     }
     return pass("Your fork holds Patchwork on main and the course on the course branch", repo.created_at);
   },

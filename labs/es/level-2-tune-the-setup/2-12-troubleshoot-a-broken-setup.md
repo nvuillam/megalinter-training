@@ -1,6 +1,6 @@
 ---
 id: lab-2-12
-title: "Laboratorio 3.10 - Diagnostique una configuración rota"
+title: "Laboratorio 2.12 - Diagnostique una configuración rota"
 description: "La pull request de un compañero rompe la configuración de MegaLinter. Averigüe por qué con su agente y repárela."
 level: 2
 lab: 12
@@ -20,7 +20,7 @@ screenshots:
 source_rev: "9e7f6d91ad40"
 ---
 
-# Laboratorio 3.10 - Diagnostique una configuración rota
+# Laboratorio 2.12 - Diagnostique una configuración rota
 
 Las configuraciones se rompen: una errata en una URL, un archivo de configuración del que nunca se hizo
 commit. La habilidad consiste en leer el fallo, encontrar la causa y repararlo sin descartar la intención
@@ -46,7 +46,7 @@ Objetivo: la pull request rota abierta en su fork.
 1. Envíe:
 
     ```text title="Pídale a su agente"
-    Abra la pull request de Kwame del Laboratorio 3.10 con la CLI del curso:
+    Abra la pull request de Kwame del Laboratorio 2.12 con la CLI del curso:
     npx -y github:oxsecurity/megalinter-training teammate 2.12
     ```
 
@@ -122,7 +122,7 @@ Kwame, lo que también vale:
 ## Verifique su trabajo
 
 ```text title="Pídale a su agente"
-Verifique mi trabajo del Laboratorio 3.10 con la CLI del curso:
+Verifique mi trabajo del Laboratorio 2.12 con la CLI del curso:
 npx -y github:oxsecurity/megalinter-training check --lab 2.12
 ```
 
