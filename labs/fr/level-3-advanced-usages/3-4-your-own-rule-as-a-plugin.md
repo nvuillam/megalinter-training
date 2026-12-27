@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/3-4-plugin
   - annotated/agent/3-4-reports
-source_rev: "0e2810d43df3"
+source_rev: "0bcdb49e4cf1"
 ---
 
 # Lab 3.4 - Votre propre règle sous forme de plugin MegaLinter
@@ -51,9 +51,9 @@ Objectif : un descripteur de plugin dans le dépôt de configuration.
 1. Envoyez :
 
     ```text title="Demandez à votre agent"
-    En suivant https://megalinter.io/latest/plugins/ et chaque exigence de cette page,
+    En suivant https://megalinter.io/beta/plugins/ et chaque exigence de cette page,
     écrivez dans megalinter-training-config un plugin mega-linter-plugin-hackathon dont le
-    linter signale chaque ligne HACKATHON-TODO avec grep. Poussez-le.
+    linter signale chaque ligne HACKATHON-TODO avec grep. Mergez-le via une pull request.
     ```
 
 #### Pourquoi
@@ -119,9 +119,8 @@ La pull request mergée, au vert, et plus aucun `HACKATHON-TODO` sur `main`.
 
 ## En cas de problème
 
-- **L'agent pousse le plugin sur une branche, ou ouvre une pull request pour lui, à cause d'un ruleset** :
-  le ruleset du Lab 3.3 ne protège que `megalinter-training-cli`. `rulesets/main.json` est rangé dans le
-  dépôt de configuration, pas appliqué à lui : demandez à votre agent de pousser sur `main`
+- **L'agent laisse le plugin sur une branche** : MegaLinter le lit depuis `main`. Demandez à votre agent de
+  le merger
 - **Le linter analyse 0 fichier** (`has no file to lint` dans le log) : `lint_all_files: true` garde un
   linter actif, il ne lui donne pas de fichiers. Demandez à votre agent `file_extensions: ["*"]` dans le
   descripteur
@@ -141,5 +140,5 @@ npx -y github:oxsecurity/megalinter-training check --lab 3.4
 
 ## Pour aller plus loin
 
-- [Plugins](https://megalinter.io/latest/plugins/) et le catalogue des plugins
+- [Plugins](https://megalinter.io/beta/plugins/) et le catalogue des plugins
 - [Schéma des descripteurs](https://megalinter.io/latest/descriptor-schema/)

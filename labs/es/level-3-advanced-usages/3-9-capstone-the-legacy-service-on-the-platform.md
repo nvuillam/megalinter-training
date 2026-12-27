@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/3-9-plan
   - annotated/agent/3-9-done
-source_rev: "a7091d667800"
+source_rev: "2682a6b9cd20"
 ---
 
 # Laboratorio 3.9 - Proyecto final: el servicio heredado en la configuración completa de la plataforma
@@ -58,9 +58,8 @@ Objetivo: `reviewer-stats` en la configuración completa de la plataforma.
       a `main` analizan todo el repositorio
 2. Dé estos cinco puntos a su agente y pídale primero un plan. Propone una pull request por tipo de
    corrección, con los errores que elimina cada una **(1)**, cómo comprueba cada fusión **(2)**, y las
-   decisiones que necesita de usted antes de empezar, como una contraseña escrita en el código o el usuario
-   de un contenedor.
-   Respóndalas y déjele avanzar por las pull requests: puede dejar que fusione cada una cuando esté en
+   decisiones que necesita de usted antes de empezar, como un error que justificar o el usuario de un
+   contenedor. Respóndalas y déjele avanzar por las pull requests: puede dejar que fusione cada una cuando esté en
    verde
 
 ![El plan del agente para el servicio legacy: una pull request por tipo de corrección con los errores que elimina, y cómo se comprueba cada fusión](../../_assets/annotated/agent/3-9-plan.png)
@@ -90,6 +89,9 @@ empiece con el Nivel 1, ajuste con el Nivel 2 y tome del Nivel 3 solo lo que nec
 
 - **Al flavor le falta un linter que reviewer-stats necesita**: añádalo a `megalinter-custom-flavor.yml`,
   espere a que termine la compilación y vuelva a ejecutar el workflow del proyecto heredado
+- **Una comprobación de code scanning de GitHub está en rojo**: el agente añadió la subida a la pestaña
+  Security, que informa de toda la deuda a la vez. No es uno de los cinco puntos: pídale que deje fuera esa
+  subida
 - **Una corrección en el código heredado cambia su comportamiento**: `reviewer-stats` no tiene tests. Pida
   a su agente que añada un test antes de una corrección arriesgada
 

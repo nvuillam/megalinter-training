@@ -18,7 +18,7 @@ screenshots:
   - annotated/agent/3-8-setup
   - annotated/web/legacy-debt
   - annotated/agent/3-8-pay
-source_rev: "7616a7360027"
+source_rev: "2db7090d0ec4"
 ---
 
 # Laboratorio 3.8 - Despliegue en un código heredado sin bloquear al equipo
@@ -79,6 +79,8 @@ Objetivo: MegaLinter activo, nada bloqueante todavía, el código nuevo cumple e
     ```
 
 2. La skill `megalinter-setup` puede preguntarle, o decidirlo a partir de su prompt:
+    - **Qué linters que fallan pasan a la deuda**: **todos**, también los linters de seguridad. Siguen
+      informando, y son los primeros que hay que saldar
     - **Dónde se ejecuta MegaLinter**: **Solo CI**. Los hooks nativos llegan con el proyecto final,
       Laboratorio 3.9
     - **Crear una pull request o ejecutar MegaLinter en local**: **Crear una pull request**
@@ -91,6 +93,10 @@ Dos ajustes funcionan juntos. `VALIDATE_ALL_CODEBASE` en false en las pull reque
 cambio se verifica en los archivos que toca: un error nuevo en un archivo modificado se reporta.
 `DISABLE_ERRORS_LINTERS` mantiene los linters en ejecución y reportando, pero sus errores no hacen fallar
 la ejecución. La lista es la deuda, por escrito; cada entrada eliminada es deuda pagada.
+
+En el Laboratorio 1.4, ningún hallazgo de seguridad se aceptaba como deuda: Patchwork tenía pocos, y usted
+los corrigió. Un servicio legacy puede tener demasiados para corregirlos antes de su primera ejecución.
+Aquí siguen visibles, y son los primeros que usted paga.
 
 #### Lo que debería ver ahora
 
@@ -114,8 +120,9 @@ Objetivo: la lista con una entrada menos.
 1. Envíe:
 
     ```text title="Pídale a su agente"
-    En megalinter-training-legacy, corrija el linter de DISABLE_ERRORS_LINTERS con menos
-    errores, quítelo de la lista, y ponga la pull request en verde.
+    La he fusionado. En una nueva pull request en megalinter-training-legacy, corrija el
+    linter de DISABLE_ERRORS_LINTERS con menos errores, quítelo de la lista, y póngala en
+    verde.
     ```
 
 2. Fusiónela.
@@ -137,6 +144,8 @@ con ello **(8)**:
 
 - **El agente sube la corrección a la rama de la pull request de configuración, ya fusionada**: ninguna
   pull request la lleva. Pida una nueva pull request desde `main`
+- **El último commit, "[MegaLinter] Apply linters fixes", espera una aprobación o no tiene ninguna
+  comprobación**: como en el Laboratorio 2.7, pida a su agente que lo traiga y haga push de un commit vacío
 - **El modo diff no analiza nada**: el checkout debe recuperar el historial (`fetch-depth: 0`)
 - **El agente quiere corregirlo todo a la vez**: niéguese; un diff de 300 líneas en todo un servicio es la
   revisión que nadie hace bien

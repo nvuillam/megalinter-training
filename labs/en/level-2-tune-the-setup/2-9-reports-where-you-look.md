@@ -164,13 +164,13 @@ the job summary, the IDE configuration).
   image, which writes a single **MegaLinter** run
 - **No zizmor alert in the Security tab**, and `[Sarif] ERROR: there is no SARIF output file found` for
   ACTION_ZIZMOR in the log: with `APPLY_FIXES`, `zizmor --fix` prints a message inside its SARIF, and
-  MegaLinter dropped it. Fixed by [#9786](https://github.com/oxsecurity/megalinter/pull/9786): use the beta
-  image once it is merged. The other linters' findings are not affected
+  MegaLinter dropped it. Fixed by [#9786](https://github.com/oxsecurity/megalinter/pull/9786): the
+  beta image has the fix. The other linters' findings are not affected
 - **"Code scanning is not enabled"**: your fork is private. The course needs it public
 - **The upload says `locationFromSarifResult: expected at least one location`**: a linter failed without
   findings (a download that failed, for example), and MegaLinter reported the failure without a file, which code
   scanning refuses for the whole report. Fixed by
-  [#9791](https://github.com/oxsecurity/megalinter/pull/9791): use the beta image once it is merged, or
+  [#9791](https://github.com/oxsecurity/megalinter/pull/9791): the beta image has the fix. You can also
   re-run the job once the linter passes
 
 ## Check your work

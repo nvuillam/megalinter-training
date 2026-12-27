@@ -18,7 +18,7 @@ screenshots:
   - annotated/agent/3-6-flavor
   - annotated/web/flavor-package
   - annotated/agent/3-6-use
-source_rev: "0cbc8f42e337"
+source_rev: "d0517ec9e238"
 ---
 
 # Lab 3.6 - Une flavor personnalisée sur ghcr.io
@@ -41,7 +41,7 @@ conteneurs de GitHub.
 ## Avant de commencer
 
 - Le Lab 3.5 est terminé
-- Le build de l'image prend 15 à 25 minutes : lancez-le d'abord, continuez la lecture pendant qu'il tourne
+- Le build de l'image prend environ 5 minutes : lancez-le d'abord, continuez la lecture pendant qu'il tourne
 
 ## Étapes
 
@@ -87,10 +87,10 @@ npx mega-linter-runner@beta --custom-flavor-setup --custom-flavor-linters PYTHON
 
 Le dépôt avec `megalinter-custom-flavor.yml`, et une exécution de workflow qui construit l'image dans
 son onglet Actions. La flavor contient les linters de la dernière exécution de Patchwork, Go compris
-**(1)** ; l'agent liste ce qu'il a généré **(2)**, ce qu'il faut savoir **(3)**, et les étapes suivantes
-**(4)** :
+**(1)**. L'agent liste ce qu'il a généré : la liste des linters **(2)** et le workflow qui construit
+l'image **(3)**. Votre plugin reste hors de l'image, `PLUGINS` le charge toujours **(4)** :
 
-![VS Code montre megalinter-custom-flavor.yml avec les linters Go, à côté des listes de l'agent : fichiers générés, points à savoir et étapes suivantes](../../_assets/annotated/agent/3-6-flavor.png)
+![VS Code montre megalinter-custom-flavor.yml avec les linters Go, à côté de la liste des fichiers générés par l'agent et de sa remarque sur le plugin](../../_assets/annotated/agent/3-6-flavor.png)
 
 ### 2. Publiez l'image
 

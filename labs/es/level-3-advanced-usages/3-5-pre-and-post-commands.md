@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/3-5-pre
   - annotated/agent/3-5-post
-source_rev: "ce4b336c9bdf"
+source_rev: "a3b89a10ac02"
 ---
 
 # Laboratorio 3.5 - Comandos previos y posteriores
@@ -54,19 +54,22 @@ Objetivo: mypy ve los tipos reales de las dependencias.
     ```text title="Pídale a su agente"
     Siguiendo https://megalinter.io/latest/config-precommands/, haga que mypy vea los
     tipos de las dependencias de la API (api/requirements.txt, y los stubs de requests y
-    PyYAML) con una entrada PRE_COMMANDS. Explique dónde se ejecuta.
+    PyYAML) con PYTHON_MYPY_PRE_COMMANDS. Explique dónde se ejecuta.
     ```
 
 #### Por qué
 
-Un comando previo se ejecuta en el contenedor de MegaLinter antes que cualquier linter. Su opción `venv`
-lo ejecuta dentro del entorno virtual de un linter de Python concreto, así que los paquetes solo son
-visibles para ese linter. Úselo para lo que necesitan los linters, nunca para una compilación completa.
+Un comando previo se ejecuta antes que los linters: en la CI, dentro del contenedor de MegaLinter. `PRE_COMMANDS` se ejecuta
+en cada ejecución, también en su máquina una vez que usted aprobó el repositorio (Laboratorio 2.8).
+`PYTHON_MYPY_PRE_COMMANDS` solo se ejecuta con mypy, que se queda en la CI: su propio Python no cambia. Su
+opción `venv` lo ejecuta dentro del entorno virtual de un linter de Python concreto, así que los paquetes
+solo son visibles para ese linter. Úselo para lo que necesitan los linters, nunca para una compilación
+completa.
 
 #### Lo que debería ver ahora
 
-Una entrada `PRE_COMMANDS` con su `command`, o `PYTHON_MYPY_PRE_COMMANDS` **(2)**, que solo se ejecuta
-cuando se ejecuta mypy. El agente explica dónde se ejecuta: en el contenedor de MegaLinter **(3)**, dentro
+Una entrada `PYTHON_MYPY_PRE_COMMANDS` con su `command` **(2)**, que solo se ejecuta cuando se ejecuta
+mypy. El agente explica dónde se ejecuta: en el contenedor de MegaLinter **(3)**, dentro
 del entorno virtual de mypy **(4)**, y que `continue_if_failed: false` detiene la ejecución si falla
 **(5)**:
 

@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/3-5-pre
   - annotated/agent/3-5-post
-source_rev: "ce4b336c9bdf"
+source_rev: "a3b89a10ac02"
 ---
 
 # Lab 3.5 - Commandes avant et après
@@ -54,21 +54,23 @@ Objectif : mypy voit les vrais types des dépendances.
     ```text title="Demandez à votre agent"
     En suivant https://megalinter.io/latest/config-precommands/, faites voir à mypy les types
     des dépendances de l'API (api/requirements.txt, et les stubs de requests et PyYAML) avec
-    une entrée PRE_COMMANDS. Expliquez où elle s'exécute.
+    PYTHON_MYPY_PRE_COMMANDS. Expliquez où elle s'exécute.
     ```
 
 #### Pourquoi
 
-Une pré-commande tourne dans le conteneur MegaLinter avant tout linter. Son option `venv` la lance dans
-l'environnement virtuel d'un linter Python donné, pour que les paquets ne soient visibles que de ce
-linter. Utilisez-la pour ce dont les linters ont besoin, jamais pour un build complet.
+Une pré-commande tourne avant les linters : en CI, dans le conteneur MegaLinter. `PRE_COMMANDS` tourne à chaque
+exécution, sur votre machine aussi une fois que vous avez approuvé le dépôt (Lab 2.8).
+`PYTHON_MYPY_PRE_COMMANDS` ne tourne qu'avec mypy, qui reste en CI : votre propre Python ne change pas. Son
+option `venv` la lance dans l'environnement virtuel d'un linter Python donné, pour que les paquets ne
+soient visibles que de ce linter. Utilisez-la pour ce dont les linters ont besoin, jamais pour un build
+complet.
 
 #### Vous devriez maintenant voir
 
-Une entrée `PRE_COMMANDS` avec sa `command`, ou `PYTHON_MYPY_PRE_COMMANDS` **(2)**, qui ne tourne que
-quand mypy tourne. L'agent explique où elle s'exécute : dans le conteneur MegaLinter **(3)**, dans
-l'environnement virtuel de mypy **(4)**, et que `continue_if_failed: false` arrête le run si elle échoue
-**(5)** :
+Une entrée `PYTHON_MYPY_PRE_COMMANDS` avec sa `command` **(2)**, qui ne tourne que quand mypy tourne.
+L'agent explique où elle s'exécute : dans le conteneur MegaLinter **(3)**, dans l'environnement virtuel de
+mypy **(4)**, et que `continue_if_failed: false` arrête le run si elle échoue **(5)** :
 
 ![VS Code montre l'entrée PYTHON_MYPY_PRE_COMMANDS ajoutée à .mega-linter.yml, à côté de l'explication de l'agent sur l'endroit où elle s'exécute](../../_assets/annotated/agent/3-5-pre.png)
 

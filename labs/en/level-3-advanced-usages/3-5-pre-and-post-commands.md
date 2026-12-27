@@ -58,11 +58,11 @@ Goal: mypy sees the real types of the dependencies.
 
 #### Why
 
-A pre-command runs in the MegaLinter container before the linters. `PRE_COMMANDS` runs at each run, also on
-your machine once you approved the repository (Lab 2.8). `PYTHON_MYPY_PRE_COMMANDS` runs only with mypy, which
-stays in CI: your own Python does not change. Its `venv` option runs it inside the
-virtual environment of a given Python linter, so the packages are visible to that linter only. Use it
-for what the linters need, never for a full build.
+A pre-command runs before the linters: in CI, inside the MegaLinter container. `PRE_COMMANDS` runs at each
+run, also on your machine once you approved the repository (Lab 2.8). `PYTHON_MYPY_PRE_COMMANDS` runs only
+with mypy, which stays in CI: your own Python does not change. Its `venv` option runs it inside the virtual
+environment of a given Python linter, so the packages are visible to that linter only. Use it for what the
+linters need, never for a full build.
 
 #### You should now see
 

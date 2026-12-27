@@ -6,7 +6,7 @@ level: 2
 lab: 12
 lang: fr
 depends_on:
-  variables: [EXTENDS, PYTHON_RUFF_CONFIG_FILE]
+  variables: [EXTENDS, PYTHON_RUFF_CONFIG_FILE, LINTER_TIMEOUT_SECONDS]
   runner_options: []
   skills: [megalinter-check, megalinter-setup]
   linters: [PYTHON_RUFF]
@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/2-12-why
   - annotated/agent/2-12-fix
-source_rev: "9e7f6d91ad40"
+source_rev: "c61a253b0f51"
 ---
 
 # Lab 2.12 - Dépannez une configuration cassée
@@ -28,13 +28,13 @@ l'intention du coéquipier.
 
 ## La situation
 
-Kwame ouvre une pull request sur Patchwork : « J'ai ajusté notre configuration MegaLinter pour
-accélérer la CI, en copiant ce qu'on fait sur la CLI. Ça devrait être sans risque. » MegaLinter échoue
-avant d'avoir linté quoi que ce soit.
+Kwame, dont l'équipe travaille sur un autre dépôt de Patchwork, ouvre une pull request : « J'ai ajusté
+notre configuration MegaLinter pour accélérer la CI, en copiant ce qu'on fait de notre côté. Ça devrait
+être sans risque. » MegaLinter échoue avant d'avoir linté quoi que ce soit.
 
 ## Avant de commencer
 
-- Le Lab 3.1 est terminé : Patchwork étend la configuration partagée
+- Le Lab 2.11 est terminé, et `main` est au vert
 
 ## Étapes
 
@@ -64,8 +64,9 @@ Objectif : les causes, nommées, avant toute modification.
 1. Envoyez :
 
     ```text title="Demandez à votre agent"
-    Pourquoi MegaLinter échoue-t-il sur la pull request de Kwame ? Nommez chaque cause et
-    ce que Kwame voulait probablement faire. Ne changez rien pour l'instant.
+    Pourquoi MegaLinter échoue-t-il sur la pull request de Kwame ? Vérifiez chaque réglage
+    dans la documentation, et dites ce que Kwame voulait probablement faire. Ne changez rien
+    pour l'instant.
     ```
 
 #### Pourquoi
@@ -76,13 +77,16 @@ modification plutôt qu'à l'annuler.
 
 #### Vous devriez maintenant voir
 
-Deux problèmes. `EXTENDS` pointe vers un fichier qui n'existe pas dans le dépôt de configuration :
-MegaLinter s'arrête avant qu'aucun linter ne tourne. `PYTHON_RUFF_CONFIG_FILE` nomme un fichier de
-configuration qui n'a jamais été commité : il échoue en silence, ruff tourne avec ses règles par défaut. L'agent nomme
-l'URL introuvable **(1)**, le fichier manquant **(2)**, et peut ajouter ce que l'`EXTENDS` cassé fait
-aussi perdre : tout ce qu'apporte la configuration partagée **(3)**.
+Deux problèmes, et une modification qui mérite d'être gardée :
 
-![Le diagnostic de l'agent sur la pull request de Kwame : l'URL d'EXTENDS renvoie 404, le fichier de configuration ruff n'existe pas, et les réglages partagés que la modification fait perdre](../../_assets/annotated/agent/2-12-why.png)
+- **`EXTENDS`** **(1)** charge une configuration depuis une URL, et il n'y a rien à cette adresse :
+  MegaLinter s'arrête avant qu'aucun linter ne tourne
+- **`PYTHON_RUFF_CONFIG_FILE`** **(2)** nomme un fichier qui n'a jamais été commité. Celui-ci échoue en
+  silence : ruff tourne avec ses propres règles par défaut, et personne ne le remarquerait
+- **`LINTER_TIMEOUT_SECONDS: 180`** **(3)** est valide, et fait ce que Kwame voulait : aucun linter ne
+  retient la CI plus de trois minutes
+
+![Le diagnostic de l'agent sur la pull request de Kwame : l'URL d'EXTENDS renvoie 404, le fichier de configuration ruff n'existe pas, et le délai maximal est valide](../../_assets/annotated/agent/2-12-why.png)
 
 ### 3. Réparez et mergez
 
@@ -90,35 +94,34 @@ Objectif : la pull request de Kwame au vert, ou remplacée par une pull request 
 
 #### À faire
 
-1. Décidez avec votre agent : restaurez l'URL de la configuration partagée, et soit ajoutez la
-   configuration ruff que Kwame voulait partager, soit supprimez cette ligne. Envoyez votre décision
-   avec le prompt **(4)**, par exemple `Restaurez l'URL de la configuration partagée, et supprimez la ligne
-   PYTHON_RUFF_CONFIG_FILE.` sur la ligne d'avant :
+1. Décidez ce que vous gardez, puis envoyez votre décision **(4)**. Par exemple :
 
     ```text title="Demandez à votre agent"
-    Réparez la branche de Kwame comme nous l'avons décidé, et mettez-la au vert.
+    Sur la branche de Kwame, gardez le délai maximal, et supprimez les deux réglages qui
+    pointent vers des fichiers qui n'existent pas. Mettez-la au vert.
     ```
 
-2. Mergez-la. Quand la réparation rétablit exactement le fichier de `main`, la pull request n'a plus
-   aucune modification : GitHub la merge quand même, et c'est son exécution au vert que lit la vérification.
+2. Mergez-la.
+
+#### Pourquoi
+
+`EXTENDS` est une bonne idée au mauvais moment : une seule configuration partagée par plusieurs dépôts.
+Kwame a écrit le lien avant le fichier. Vous la construisez pour de vrai au Lab 3.1.
 
 #### Vous devriez maintenant voir
 
-La pull request de Kwame mergée, au vert, et `main` étend toujours la configuration partagée. L'agent dit
-ce qu'il a rétabli et que les checks passent **(5)**. Quand la réparation annule les deux changements, la
-pull request ne change plus rien : votre agent peut proposer de la fermer avec un mot pour Kwame, ce qui
+La pull request de Kwame mergée, au vert, avec son délai maximal. L'agent dit ce qu'il a retiré et que les
+checks passent **(5)**. Si vous décidez de ne rien garder, fermer la pull request avec un mot pour Kwame
 convient aussi :
 
-![Le compte rendu de l'agent après la réparation de la branche de Kwame : EXTENDS revient à la configuration partagée, la ligne ruff a disparu, les deux checks MegaLinter sont au vert](../../_assets/annotated/agent/2-12-fix.png)
+![Le compte rendu de l'agent après la réparation de la branche de Kwame : les deux réglages cassés ont disparu, le délai maximal est conservé, les checks sont au vert](../../_assets/annotated/agent/2-12-fix.png)
 
 ## En cas de problème
 
-- **L'agent dit que la pull request ne peut pas être mergée car elle n'a plus aucune modification** :
-  mergez-la quand même, GitHub l'accepte et le lab demande une réparation mergée au vert
 - **L'agent annule toute la modification** : ça fonctionne, mais demandez d'abord ce que Kwame voulait.
   Une bonne revue garde la partie utile
-- **MegaLinter échoue encore après la réparation** : la configuration est lue depuis `main` du dépôt de
-  configuration. Vérifiez que l'URL s'ouvre dans votre navigateur
+- **L'agent crée plutôt les fichiers manquants** : demandez ce qu'ils contiendraient. Un fichier que
+  personne n'a demandé, écrit pour faire disparaître une erreur, est une chose de plus à maintenir
 
 ## Vérifiez votre travail
 

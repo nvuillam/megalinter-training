@@ -18,7 +18,7 @@ screenshots:
   - annotated/agent/3-8-setup
   - annotated/web/legacy-debt
   - annotated/agent/3-8-pay
-source_rev: "7616a7360027"
+source_rev: "2db7090d0ec4"
 ---
 
 # Lab 3.8 - Déployez progressivement sur un code historique sans bloquer l'équipe
@@ -79,6 +79,8 @@ Objectif : MegaLinter activé, rien de bloquant pour l'instant, le nouveau code 
     ```
 
 2. Le skill `megalinter-setup` peut vous demander, ou décider d'après votre prompt :
+    - **Quels linters en échec vont dans la dette** : **tous**, les linters de sécurité aussi. Ils
+      continuent de signaler, et ce sont les premiers à rembourser
     - **Où MegaLinter tourne** : **CI uniquement**. Les hooks natifs viennent avec le défi final, Lab 3.9
     - **Créer une pull request ou lancer MegaLinter en local** : **Créer une pull request**
 
@@ -91,6 +93,10 @@ qu'une modification est vérifiée sur les fichiers qu'elle touche : une nouvell
 touché est signalée. `DISABLE_ERRORS_LINTERS` laisse les linters s'exécuter et produire leurs rapports,
 mais leurs erreurs ne font pas échouer l'exécution. La liste, c'est la dette, écrite noir sur blanc ;
 chaque entrée retirée est une dette remboursée.
+
+Au Lab 1.4, aucun résultat de sécurité n'était accepté comme dette : Patchwork en avait peu, et vous les
+avez corrigés. Un service legacy peut en avoir trop pour les corriger avant sa première exécution. Ici, ils
+restent visibles, et vous les remboursez en premier.
 
 #### Vous devriez maintenant voir
 
@@ -114,8 +120,9 @@ Objectif : la liste raccourcie d'une entrée.
 1. Envoyez :
 
     ```text title="Demandez à votre agent"
-    Sur megalinter-training-legacy, corrigez le linter de DISABLE_ERRORS_LINTERS qui a le
-    moins d'erreurs, retirez-le de la liste, et mettez la pull request au vert.
+    Je l'ai mergée. Dans une nouvelle pull request sur megalinter-training-legacy, corrigez
+    le linter de DISABLE_ERRORS_LINTERS qui a le moins d'erreurs, retirez-le de la liste, et
+    mettez la pull request au vert.
     ```
 
 2. Mergez-la.
@@ -138,6 +145,8 @@ avec **(8)** :
 
 - **L'agent pousse la correction sur la branche de la pull request d'installation, déjà mergée** : aucune
   pull request ne la porte. Demandez une nouvelle pull request depuis `main`
+- **Le dernier commit, « [MegaLinter] Apply linters fixes », attend une approbation ou n'a aucun check** :
+  comme au Lab 2.7, demandez à votre agent de le récupérer et de pousser un commit vide
 - **Le mode diff ne linte rien** : le checkout doit récupérer l'historique (`fetch-depth: 0`)
 - **L'agent veut tout corriger d'un coup** : refusez ; un diff de 300 lignes sur tout un service, c'est
   la revue que personne ne fait bien

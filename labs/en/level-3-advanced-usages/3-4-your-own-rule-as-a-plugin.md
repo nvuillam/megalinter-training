@@ -136,5 +136,5 @@ npx -y github:oxsecurity/megalinter-training check --lab 3.4
 
 ## Go deeper
 
-- [Plugins](https://megalinter.io/latest/plugins/) and the plugins catalog
+- [Plugins](https://megalinter.io/beta/plugins/) and the plugins catalog
 - [Descriptor schema](https://megalinter.io/latest/descriptor-schema/)

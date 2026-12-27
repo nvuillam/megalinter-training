@@ -13,11 +13,11 @@ depends_on:
   reporters: []
   ci: [gitHubActions]
   docs: [install-version]
-  hooks: [megalinter-native-incremental]
+  hooks: []
 screenshots:
   - annotated/agent/2-11-dep
   - annotated/agent/2-11-up
-source_rev: "4c35074cb841"
+source_rev: "9c69f0388db2"
 ---
 
 # Laboratorio 2.11 - Mantenga MegaLinter actualizado
@@ -29,12 +29,13 @@ sale una versión mayor.
 
 ## La situación
 
-Ravi descubrió que `reviewer-stats` ejecutaba un MegaLinter de hace dos años. Maya quiere que todos los
-repositorios reciban las actualizaciones de MegaLinter sin que nadie tenga que acordarse.
+El equipo de Kwame encontró un MegaLinter de hace dos años en uno de sus repositorios: le faltaban las
+reglas que tenían todos los demás. Maya quiere que Patchwork reciba sus actualizaciones sin que nadie tenga
+que acordarse.
 
 ## Antes de empezar
 
-- El Laboratorio 1.5 está terminado
+- El Laboratorio 2.10 está terminado
 
 ## Pasos
 
@@ -57,17 +58,17 @@ Objetivo: una pull request cada vez que MegaLinter (y las demás actions) tiene 
 
 Dependabot y Renovate leen los workflows y proponen una pull request por cada versión nueva. Su
 comprobación de MegaLinter se ejecuta en esa pull request, así que usted ve si la nueva versión encuentra
-algo nuevo antes de fusionar. Dependabot no actualiza el `rev` de los hooks de pre-commit: Renovate
-sí lo hace, o la actualización del paso 2.
+algo nuevo antes de fusionar. La actualización solo llega a la CI: los git hooks de su máquina conservan la
+versión con la que se instalaron, hasta la actualización del paso 2.
 
 #### Lo que debería ver ahora
 
 `.github/dependabot.yml` en `main` (o una configuración de Renovate si la prefiere) **(1)**. El agente
-puede añadir que MegaLinter en sí solo está cubierto en parte: su flavor del Laboratorio 3.6 no tiene
-etiquetas de versión que Dependabot pueda seguir **(2)**. En un fork, compruebe que las actualizaciones de
+puede añadir que MegaLinter en sí solo está cubierto en parte mientras el curso usa la beta: `beta` no es
+una versión que Dependabot pueda seguir **(2)**. En un fork, compruebe que las actualizaciones de
 versión de Dependabot están activadas **(3)**:
 
-![VS Code muestra .github/dependabot.yml con su frecuencia semanal y su espera, junto a las notas del agente sobre el flavor personalizado y los forks](../../_assets/annotated/agent/2-11-dep.png)
+![VS Code muestra .github/dependabot.yml con su frecuencia semanal y su espera, junto a las notas del agente sobre la beta y los forks](../../_assets/annotated/agent/2-11-dep.png)
 
 ### 2. Actualice con el agente
 
@@ -82,29 +83,28 @@ Objetivo: una pull request de actualización, hecha por la skill.
     ```
 
 2. La skill `megalinter-setup` se ejecuta en modo upgrade, y puede preguntarle:
-    - **Cómo se instalaron las skills de MegaLinter**: **como plugin**, en el Laboratorio 1.1, salvo que
-      las haya incluido en el repositorio en el Laboratorio 1.5
+    - **Cómo se instalaron las skills de MegaLinter**: **incluidas en el repositorio**, en el
+      Laboratorio 1.5
     - **Una personalización suya entra en conflicto con la nueva plantilla**: conserve la suya
     - **Crear una pull request o ejecutar MegaLinter en local**: **Crear una pull request**
 
-3. Fusiónela cuando esté en verde. Si el agente no encuentra nada que actualizar, pídale en su lugar que
-   lance el builder de su repositorio de flavor: desde el Laboratorio 3.6, así es como un MegaLinter más
-   reciente llega a Patchwork
+3. Fusiónela cuando esté en verde. Si el agente no encuentra nada que actualizar, no hay nada
+   que fusionar
 
 #### Por qué
 
 Una versión mayor puede cambiar plantillas, valores por defecto y nombres de variables. El modo de
 actualización ejecuta el actualizador oficial, vuelve a aplicar sus personalizaciones y renueva las skills
-y los subagentes, algo que un simple cambio de versión no hace.
+y los git hooks, algo que un simple cambio de versión no hace.
 
 #### Lo que debería ver ahora
 
 Una pull request fusionada que actualiza MegaLinter. Si no había nada que actualizar, el agente lo dice
 tras su prompt **(4)**, con lo que comprobó **(5)**, y no abre ninguna pull request: también es un
-resultado correcto. Patchwork usa la imagen de su flavor, que solo cambia cuando se reconstruye: el agente
-explica cómo **(6)**.
+resultado correcto. Patchwork usa la beta, que avanza por sí sola: cada ejecución de la CI descarga la más
+reciente **(6)**.
 
-![La respuesta del agente a la actualización: nada que actualizar en Patchwork, lo que comprobó y el comando que reconstruye la imagen del flavor](../../_assets/annotated/agent/2-11-up.png)
+![La respuesta del agente a la actualización: nada que actualizar en Patchwork, lo que comprobó y por qué la beta avanza por sí sola](../../_assets/annotated/agent/2-11-up.png)
 
 ## Si algo sale mal
 

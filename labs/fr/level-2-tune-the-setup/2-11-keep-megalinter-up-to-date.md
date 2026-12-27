@@ -13,11 +13,11 @@ depends_on:
   reporters: []
   ci: [gitHubActions]
   docs: [install-version]
-  hooks: [megalinter-native-incremental]
+  hooks: []
 screenshots:
   - annotated/agent/2-11-dep
   - annotated/agent/2-11-up
-source_rev: "4c35074cb841"
+source_rev: "9c69f0388db2"
 ---
 
 # Lab 2.11 - Gardez MegaLinter à jour
@@ -29,12 +29,13 @@ quand une version majeure sort.
 
 ## La situation
 
-Ravi a découvert que `reviewer-stats` utilisait un MegaLinter vieux de deux ans. Maya veut que chaque
-dépôt reçoive les mises à jour de MegaLinter sans que personne ait besoin d'y penser.
+L'équipe de Kwame a trouvé un MegaLinter vieux de deux ans dans l'un de ses dépôts : il lui manquait les
+règles que tous les autres avaient. Maya veut que Patchwork reçoive ses mises à jour sans que personne ait
+besoin d'y penser.
 
 ## Avant de commencer
 
-- Le Lab 1.5 est terminé
+- Le Lab 2.10 est terminé
 
 ## Étapes
 
@@ -57,17 +58,17 @@ Objectif : une pull request chaque fois que MegaLinter (et les autres actions) s
 
 Dependabot et Renovate lisent les workflows et proposent une pull request par nouvelle version. Votre
 check MegaLinter s'exécute sur cette pull request : vous voyez si la nouvelle version trouve quelque
-chose de nouveau avant de merger. Dependabot ne met pas à jour le `rev` des hooks pre-commit : Renovate
-le fait, ou la mise à niveau de l'étape 2.
+chose de nouveau avant de merger. La mise à jour n'atteint que la CI : les hooks git de votre machine
+gardent la version avec laquelle ils ont été installés, jusqu'à la mise à niveau de l'étape 2.
 
 #### Vous devriez maintenant voir
 
 `.github/dependabot.yml` sur `main` (ou une configuration Renovate si vous la préférez) **(1)**. L'agent
-peut ajouter que MegaLinter lui-même n'est que partiellement couvert : votre flavor du Lab 3.6 n'a pas de
-tags de version que Dependabot pourrait suivre **(2)**. Sur un fork, vérifiez que les mises à jour de
-version de Dependabot sont activées **(3)** :
+peut ajouter que MegaLinter lui-même n'est que partiellement couvert tant que le cours utilise la beta :
+`beta` n'est pas une version que Dependabot peut suivre **(2)**. Sur un fork, vérifiez que les mises
+à jour de version de Dependabot sont activées **(3)** :
 
-![VS Code montre .github/dependabot.yml avec sa fréquence hebdomadaire et son délai d'attente, à côté des remarques de l'agent sur la flavor personnalisée et sur les forks](../../_assets/annotated/agent/2-11-dep.png)
+![VS Code montre .github/dependabot.yml avec sa fréquence hebdomadaire et son délai d'attente, à côté des remarques de l'agent sur la beta et sur les forks](../../_assets/annotated/agent/2-11-dep.png)
 
 ### 2. Mettez à niveau avec l'agent
 
@@ -83,29 +84,27 @@ Objectif : une pull request de mise à niveau, faite par le skill.
     ```
 
 2. Le skill `megalinter-setup` s'exécute en mode upgrade, et peut vous demander :
-    - **Comment les skills MegaLinter ont été installés** : **en plugin**, au Lab 1.1, sauf si vous les
-      avez commités au Lab 1.5
+    - **Comment les skills MegaLinter ont été installés** : **commités dans le dépôt**, au Lab 1.5
     - **Une de vos personnalisations entre en conflit avec le nouveau modèle** : gardez la vôtre
     - **Créer une pull request ou lancer MegaLinter en local** : **Créer une pull request**
 
-3. Mergez-la quand elle est au vert. Si l'agent ne trouve rien à mettre à niveau, demandez-lui plutôt de
-   lancer le builder de votre dépôt de flavor : depuis le Lab 3.6, c'est ainsi qu'un MegaLinter plus
-   récent arrive dans Patchwork
+3. Mergez-la quand elle est au vert. Si l'agent ne trouve rien à mettre à niveau, il n'y a rien à
+   merger
 
 #### Pourquoi
 
 Une version majeure peut changer les modèles, les valeurs par défaut et les noms de variables. Le mode
 mise à niveau lance l'outil de mise à niveau officiel, réapplique vos personnalisations, et rafraîchit
-les skills et les sous-agents, ce qu'une simple montée de version ne fait pas.
+les skills et les hooks git, ce qu'une simple montée de version ne fait pas.
 
 #### Vous devriez maintenant voir
 
 Une pull request mergée qui met MegaLinter à niveau. Si rien n'avait besoin d'être mis à niveau, l'agent le
 dit après votre prompt **(4)**, avec ce qu'il a vérifié **(5)**, et n'ouvre pas de pull request : c'est
-aussi un résultat correct. Patchwork utilise l'image de votre flavor, qui ne change que quand elle est
-reconstruite : l'agent dit comment **(6)**.
+aussi un résultat correct. Patchwork utilise la beta, qui avance toute seule : chaque exécution de la CI
+télécharge la dernière **(6)**.
 
-![La réponse de l'agent à la mise à niveau : rien à mettre à niveau dans Patchwork, ce qu'il a vérifié, et la commande qui reconstruit l'image de la flavor](../../_assets/annotated/agent/2-11-up.png)
+![La réponse de l'agent à la mise à niveau : rien à mettre à niveau dans Patchwork, ce qu'il a vérifié, et pourquoi la beta avance toute seule](../../_assets/annotated/agent/2-11-up.png)
 
 ## En cas de problème
 

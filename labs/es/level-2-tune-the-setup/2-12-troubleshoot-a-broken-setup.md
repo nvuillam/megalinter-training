@@ -6,7 +6,7 @@ level: 2
 lab: 12
 lang: es
 depends_on:
-  variables: [EXTENDS, PYTHON_RUFF_CONFIG_FILE]
+  variables: [EXTENDS, PYTHON_RUFF_CONFIG_FILE, LINTER_TIMEOUT_SECONDS]
   runner_options: []
   skills: [megalinter-check, megalinter-setup]
   linters: [PYTHON_RUFF]
@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/2-12-why
   - annotated/agent/2-12-fix
-source_rev: "9e7f6d91ad40"
+source_rev: "c61a253b0f51"
 ---
 
 # Laboratorio 2.12 - Diagnostique una configuración rota
@@ -28,12 +28,13 @@ del compañero.
 
 ## La situación
 
-Kwame abre una pull request en Patchwork: "Ajusté nuestra configuración de MegaLinter para que la CI sea
-más rápida, copiando lo que hacemos en la CLI. Debería ser seguro." MegaLinter falla antes de analizar nada.
+Kwame, cuyo equipo trabaja en otro repositorio de Patchwork, abre una pull request: "Ajusté nuestra
+configuración de MegaLinter para que la CI sea más rápida, copiando lo que hacemos por nuestro lado. Debería
+ser seguro." MegaLinter falla antes de analizar nada.
 
 ## Antes de empezar
 
-- El Laboratorio 3.1 está terminado: Patchwork extiende la configuración compartida
+- El Laboratorio 2.11 está terminado, y `main` está en verde
 
 ## Pasos
 
@@ -63,8 +64,8 @@ Objetivo: las causas, identificadas, antes de cualquier cambio.
 1. Envíe:
 
     ```text title="Pídale a su agente"
-    ¿Por qué falla MegaLinter en la pull request de Kwame? Nombre cada causa y lo que
-    Kwame probablemente quería hacer. No cambie nada todavía.
+    ¿Por qué falla MegaLinter en la pull request de Kwame? Compruebe cada ajuste en la
+    documentación, y diga lo que Kwame probablemente quería hacer. No cambie nada todavía.
     ```
 
 #### Por qué
@@ -74,14 +75,16 @@ hacer Kwame preserva su intención: la corrección puede consistir en completar 
 
 #### Lo que debería ver ahora
 
-Dos problemas. `EXTENDS` apunta a un archivo que no existe en el repositorio de configuración:
-MegaLinter se detiene antes de que se ejecute ningún linter. `PYTHON_RUFF_CONFIG_FILE` nombra un archivo
-de configuración del que nunca se hizo commit: falla en silencio, ruff se ejecuta con sus reglas por
-defecto. El agente
-nombra la URL inexistente **(1)**, el archivo que falta **(2)**, y puede añadir lo que el `EXTENDS` roto
-también pierde: todo lo que aporta la configuración compartida **(3)**.
+Dos problemas, y un cambio que vale la pena conservar:
 
-![El diagnóstico del agente sobre la pull request de Kwame: la URL de EXTENDS devuelve 404, el archivo de configuración de ruff no existe, y los ajustes compartidos que el cambio pierde](../../_assets/annotated/agent/2-12-why.png)
+- **`EXTENDS`** **(1)** carga una configuración desde una URL, y allí no hay nada: MegaLinter se detiene
+  antes de que se ejecute ningún linter
+- **`PYTHON_RUFF_CONFIG_FILE`** **(2)** nombra un archivo del que nunca se hizo commit. Este falla en
+  silencio: ruff se ejecuta con sus propias reglas por defecto, y nadie se daría cuenta
+- **`LINTER_TIMEOUT_SECONDS: 180`** **(3)** es válido, y hace lo que Kwame quería: ningún linter retiene la
+  CI más de tres minutos
+
+![El diagnóstico del agente sobre la pull request de Kwame: la URL de EXTENDS devuelve 404, el archivo de configuración de ruff no existe, y el límite de tiempo es válido](../../_assets/annotated/agent/2-12-why.png)
 
 ### 3. Repare y fusione
 
@@ -89,35 +92,34 @@ Objetivo: la pull request de Kwame en verde, o sustituida por una que funcione.
 
 #### Qué hacer
 
-1. Decida con su agente: restaure la URL de la configuración compartida, y añada la configuración de ruff
-   que Kwame quería compartir o elimine esa línea. Envíe su decisión con el prompt **(4)**, por ejemplo
-   `Restaure la URL de la configuración compartida, y elimine la línea PYTHON_RUFF_CONFIG_FILE.` en la
-   línea anterior:
+1. Decida qué conservar y luego envíe su decisión **(4)**. Por ejemplo:
 
     ```text title="Pídale a su agente"
-    Repare la rama de Kwame como decidimos, y póngala en verde.
+    En la rama de Kwame, conserve el límite de tiempo, y elimine los dos ajustes que apuntan
+    a archivos que no existen. Póngala en verde.
     ```
 
-2. Fusiónela. Cuando la reparación devuelve exactamente el archivo de `main`, la pull request ya no tiene
-   ningún cambio: GitHub la fusiona igualmente, y su ejecución en verde es lo que lee la verificación.
+2. Fusiónela.
+
+#### Por qué
+
+`EXTENDS` es una buena idea en mal momento: una sola configuración compartida por varios repositorios.
+Kwame escribió el enlace antes que el archivo. Usted la construye de verdad en el Laboratorio 3.1.
 
 #### Lo que debería ver ahora
 
-La pull request de Kwame fusionada, en verde, y `main` sigue extendiendo la configuración compartida. El
-agente indica lo que restauró y que las comprobaciones pasan **(5)**. Cuando la reparación deshace los
-dos cambios, la pull request ya no cambia nada: su agente puede proponer cerrarla con una nota para
-Kwame, lo que también vale:
+La pull request de Kwame fusionada, en verde, con su límite de tiempo. El agente indica lo que eliminó y
+que las comprobaciones pasan **(5)**. Si usted decide no conservar nada, cerrar la pull request con una nota
+para Kwame también vale:
 
-![El informe del agente tras reparar la rama de Kwame: EXTENDS vuelve a la configuración compartida, la línea de ruff desaparece, las dos comprobaciones de MegaLinter en verde](../../_assets/annotated/agent/2-12-fix.png)
+![El informe del agente tras reparar la rama de Kwame: los dos ajustes rotos eliminados, el límite de tiempo conservado, las comprobaciones en verde](../../_assets/annotated/agent/2-12-fix.png)
 
 ## Si algo sale mal
 
-- **El agente dice que la pull request no se puede fusionar porque ya no tiene cambios**: fusiónela
-  igualmente, GitHub la acepta y el laboratorio necesita una reparación fusionada en verde
 - **El agente revierte todo el cambio**: funciona, pero pregunte primero qué quería Kwame. Una buena
   revisión conserva la parte útil
-- **MegaLinter sigue fallando después de la reparación**: la configuración se lee desde `main` del
-  repositorio de configuración. Compruebe que la URL se carga en su navegador
+- **El agente crea en su lugar los archivos que faltan**: pregunte qué contendrían. Un archivo que nadie
+  pidió, escrito para hacer desaparecer un error, es una cosa más que mantener
 
 ## Verifique su trabajo
 

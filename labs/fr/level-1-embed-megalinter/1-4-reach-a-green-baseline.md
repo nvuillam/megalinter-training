@@ -27,7 +27,7 @@ screenshots:
   - annotated/web/pr-mergebox-green
   - annotated/web/pr-setup-merged
   - annotated/web/pr-setup-success
-source_rev: "7c345c8aa199"
+source_rev: "fe8045462f35"
 ---
 
 # Lab 1.4 - Lisez le rapport et atteignez un état de référence au vert
@@ -39,9 +39,9 @@ rembourse cette dette.
 
 ## La situation
 
-Votre pull request du Lab 1.3 affiche une longue liste de linters en erreur. La règle de Maya est simple :
-« Corrigez aujourd'hui ce qui est dangereux. Notez le reste, et ne le laissez jamais grossir. » Une
-configuration qui attend un code parfait n'est jamais mergée, et une configuration qui coupe les
+Votre pull request du Lab 1.3 a des tests au vert et une longue liste de linters en erreur. La règle de
+Maya est simple : « Corrigez aujourd'hui ce qui est dangereux. Notez le reste, et ne le laissez jamais
+grossir. » Une configuration qui attend un code parfait n'est jamais mergée, et une configuration qui coupe les
 vérifications cache les problèmes pour toujours.
 
 ## Avant de commencer
@@ -59,8 +59,8 @@ Objectif : savoir ce que MegaLinter a trouvé avant de modifier quoi que ce soit
 1. Envoyez **(1)** :
 
     ```text title="Demandez à votre agent"
-    Triez les résultats de MegaLinter sur ma pull request de configuration : vrais problèmes, ou
-    faux positifs pour ce projet ?
+    Triez les résultats de MegaLinter sur ma pull request de configuration : vrais
+    problèmes, ou faux positifs pour ce projet ?
     ```
 
 #### Pourquoi
@@ -72,13 +72,13 @@ les résultats avant de toucher à quoi que ce soit.
 #### Vous devriez maintenant voir
 
 Les résultats lus dans la CI par un sous-agent de surveillance **(2)**, triés avec la raison de chacun : la
-plupart sont de vrais problèmes à corriger dans le code **(3)** : l'injection SQL, la chaîne additionnée à un
+plupart sont de vrais problèmes à corriger dans le code **(3)** : l'injection SQL, le texte collé à un
 nombre, les dépendances vulnérables, le script de déploiement...
 
 ![Claude Code obtient les résultats de la CI d'un sous-agent de surveillance, puis liste les vrais problèmes dans un tableau](../../_assets/annotated/agent/1-4-report.png)
 
 Quelques-uns sont des faux positifs à traiter dans la configuration **(4)**, comme les `assert` dans les
-tests, ou zizmor qui n'arrive pas à joindre GitHub. L'agent peut aussi signaler des problèmes qu'aucun
+tests, ou les mots du projet que cspell ne connaît pas. L'agent peut aussi signaler des problèmes qu'aucun
 linter n'a remontés.
 
 ![La seconde partie de la réponse de l'agent : les faux positifs probables, chacun avec la correction la plus ciblée](../../_assets/annotated/agent/1-4-report-fp.png)
@@ -92,8 +92,9 @@ Objectif : les problèmes dangereux corrigés dès aujourd'hui.
 1. Envoyez **(1)** :
 
     ```text title="Demandez à votre agent"
-    Corrigez maintenant les résultats dangereux : problèmes de sécurité et vrais bugs. Laissez le
-    reste pour plus tard, et vérifiez vos corrections avec MegaLinter sur ma machine.
+    Corrigez maintenant les résultats dangereux : problèmes de sécurité et vrais bugs.
+    Laissez le reste pour plus tard, et vérifiez vos corrections avec MegaLinter sur ma
+    machine.
     ```
 
 2. Lisez le diff que l'agent vous montre. Demandez une explication pour toute modification que vous ne
@@ -102,11 +103,11 @@ Objectif : les problèmes dangereux corrigés dès aujourd'hui.
 #### Pourquoi
 
 Certains résultats ne peuvent pas attendre : la requête de `db.py` est une injection SQL (bandit),
-`scoring.py` additionne une chaîne et un nombre (mypy), le script de déploiement casse sur un chemin
-contenant une espace (shellcheck), et un fichier JSON ou YAML cassé arrête l'application (jsonlint,
-yamllint). Le reste, comme une variable inutilisée ou une faute d'orthographe, est réel mais pas urgent.
-Lancer la vérification native après les corrections vous donne une réponse en quelques secondes, avant
-la CI.
+`scoring.py` colle un texte et un nombre (mypy : cette fonction plante quand on l'appelle, et aucun test ne l'appelle),
+le script de déploiement casse sur un chemin contenant une espace (shellcheck), et un fichier
+JSON ou YAML cassé arrête l'application (jsonlint, yamllint). Le reste, comme une variable inutilisée ou
+une faute d'orthographe, est réel mais pas urgent. Lancer la vérification native après les corrections
+vous donne une réponse en quelques secondes, avant la CI.
 
 <details markdown="1"><summary>Sous le capot : ce que l'agent a lancé</summary>
 
@@ -196,7 +197,7 @@ Objectif : les résultats restants notés, et incapables de grossir.
 
 2. L'agent vous pose ses questions avant d'écrire quoi que ce soit **(2)**, un onglet par décision :
 
-    ![Claude Code pose deux questions : comment régler zizmor, un linter de sécurité qu'il refuse en dette, et s'il faut commiter et pousser](../../_assets/annotated/agent/1-4-debt-question.png)
+    ![Claude Code pose deux questions : quels nombres d'erreurs utiliser, et si vous acceptez la règle de dette, qui laisse de côté tous les linters de sécurité](../../_assets/annotated/agent/1-4-debt-question.png)
 
     Répondez avec ces règles :
     - **Acceptez** : `<LINTER_KEY>_DISABLE_ERRORS_IF_LESS_THAN` pour chaque linter encore en erreur, réglé
@@ -204,15 +205,15 @@ Objectif : les résultats restants notés, et incapables de grossir.
     - **Acceptez, rarement** : `DISABLE_ERRORS_LINTERS` pour un linter dont le nombre d'erreurs change sans
       que votre code change, comme `SPELL_LYCHEE` (un site web peut tomber n'importe quel jour), avec un
       commentaire
-    - **Refusez** : `DISABLE_LINTERS` ou `DISABLE`. Ils cachent le linter : ses résultats disparaissent du
-      rapport, et personne ne rembourse cette dette
+    - **Refusez** : un linter de plus dans `DISABLE_LINTERS` ou `DISABLE`. Ils cachent le linter : ses
+      résultats disparaissent du rapport, et personne ne rembourse cette dette
     - **Refusez** : toute dette sur un linter de sécurité (bandit, checkov, zizmor, les scanners de secrets
       et de dépendances). Un résultat de sécurité se corrige aujourd'hui, il ne s'accepte jamais : l'audit
-      du badge le refuse. Pour les `unpinned-uses` de zizmor sur le workflow, répondez **figer les actions
-      sur des SHA de commit**
-    - **Corrigez maintenant** ce qu'un seuil ne peut pas contenir : hadolint compte une erreur par
-      Dockerfile, donc un seuil laisserait passer de nouveaux résultats dans le même fichier
-    - **Commitez et poussez** : seule la CI lance tous les linters, elle donne donc les nombres exacts
+      du badge le refuse
+    - **Poussez, et utilisez les nombres de la CI** : seule la CI lance tous les linters, elle donne donc
+      les nombres exacts
+    - **Un résultat qui n'a pas de sens ici**, comme Trivy qui demande un `HEALTHCHECK` dans une image qui
+      lance une commande et s'arrête : acceptez une exception pour cette règle seulement, avec sa raison
 
 #### Pourquoi
 
@@ -243,9 +244,9 @@ Les linters et les nombres dépendent de ce qui reste dans votre dépôt.
 
 #### Vous devriez maintenant voir
 
-`.mega-linter.yml` avec un seuil par linter encore en erreur, chacun avec un commentaire, et aucun linter
-dans `DISABLE_LINTERS`. L'agent commite, pousse (il peut vous le demander avant : répondez oui), et résume
-la dette acceptée **(9)** : aucun seuil sur un linter de sécurité.
+`.mega-linter.yml` avec un seuil par linter encore en erreur, chacun avec un commentaire, et aucun
+nouveau linter dans `DISABLE_LINTERS`. L'agent commite, pousse (il peut vous le demander avant :
+répondez oui), et résume la dette acceptée **(9)** : aucun seuil sur un linter de sécurité.
 
 ![VS Code affiche les seuils dans .mega-linter.yml à côté du résumé de la dette acceptée par Claude Code](../../_assets/annotated/agent/1-4-debt.png)
 
@@ -274,7 +275,8 @@ Objectif : MegaLinter au vert en CI, et la configuration sur `main`.
 1. Envoyez **(1)** :
 
     ```text title="Demandez à votre agent"
-    Commitez, poussez, et dites-moi quand la vérification MegaLinter de ma pull request est au vert.
+    Commitez, poussez, et dites-moi quand la vérification MegaLinter de ma pull request est
+    au vert.
     ```
 
     L'agent pousse ce qui reste et surveille la CI **(2)**, corrige ce qui est encore rouge, et vous dit
@@ -291,6 +293,12 @@ Objectif : MegaLinter au vert en CI, et la configuration sur `main`.
    **Merge pull request** **(5)**.
 
     ![Le bloc de merge d'une pull request : All checks have passed, et le bouton vert Merge pull request](../../_assets/annotated/web/pr-mergebox-green.png)
+
+3. Votre agent ne voit pas ce que vous faites sur GitHub. Dites-le-lui :
+
+    ```text title="Demandez à votre agent"
+    J'ai mergé la pull request : revenez sur un main à jour.
+    ```
 
 #### Pourquoi
 
@@ -325,9 +333,14 @@ bloque pas les erreurs par défaut (`FORMATTERS_DISABLE_ERRORS`). Le Niveau 2 re
 - **zizmor signale `unpinned-uses` dans le workflow MegaLinter** : demandez à votre agent d'épingler
   chaque action sur un SHA de commit, avec la version en commentaire. `oxsecurity/megalinter` épinglé sur
   le commit de son tag `beta` lance toujours l'image `megalinter:beta` : le cours continue de suivre la beta
+- **Un linter échoue sur un téléchargement, comme une erreur `503`** : un site web n'a pas répondu. Ce
+  n'est pas un résultat : demandez à votre agent de relancer le job en échec
 - **La pull request n'a aucune vérification après un commit « [MegaLinter] Apply linters fixes »** : GitHub
   ne lance pas les workflows sur un commit poussé par un workflow. Demandez à votre agent de pousser un
   commit vide, ou relancez le workflow depuis l'onglet Actions
+- **La CI est de nouveau rouge après les seuils** : c'est normal, il faut parfois deux ou trois pushs. La
+  CI compte des erreurs que votre machine ne compte pas, et l'agent ajuste les derniers linters d'après son
+  rapport
 - **La CI échoue sur un linter qui passait en natif** : c'est normal, la CI lance plus de linters. Lisez
   le commentaire sur la pull request
 

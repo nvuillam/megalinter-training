@@ -18,7 +18,7 @@ screenshots:
   - annotated/web/pr-sarif-files
   - annotated/web/code-scanning
   - annotated/agent/2-9-reporters
-source_rev: "1b89b5432e2f"
+source_rev: "43e4f68ac576"
 ---
 
 # Laboratorio 2.9 - Informes donde usted mira
@@ -171,18 +171,14 @@ Markdown mostrado como resumen del job, la configuración del IDE).
   la imagen beta, que escribe una sola ejecución **MegaLinter**
 - **Ninguna alerta de zizmor en la pestaña Security**, y `[Sarif] ERROR: there is no SARIF output file found`
   para ACTION_ZIZMOR en el log: con `APPLY_FIXES`, `zizmor --fix` escribe un mensaje en medio de su SARIF, y
-  MegaLinter lo descartaba. Corregido por [#9786](https://github.com/oxsecurity/megalinter/pull/9786): use
-  la imagen beta una vez fusionada la corrección. Los resultados de los demás linters no se ven afectados
+  MegaLinter lo descartaba. Corregido por [#9786](https://github.com/oxsecurity/megalinter/pull/9786): la
+  imagen beta incluye la corrección. Los resultados de los demás linters no se ven afectados
 - **"Code scanning is not enabled"**: su fork es privado. El curso lo necesita público
-- **tflint falla con `403 API rate limit exceeded`** al descargar sus plugins: MegaLinter no le da su
-  token, y GitHub limita las descargas anónimas por dirección de runner. Pulse **Re-run failed jobs**
-  unos minutos más tarde, o deje que tflint use el token con
-  `TERRAFORM_TFLINT_UNSECURED_ENV_VARIABLES: [GITHUB_TOKEN]` en `.mega-linter.yml`
 - **El envío indica `locationFromSarifResult: expected at least one location`**: un linter falló sin
-  hallazgos (tflint arriba, por ejemplo), y MegaLinter informó del fallo sin archivo, lo que code scanning
+  hallazgos (una descarga fallida, por ejemplo), y MegaLinter informó del fallo sin archivo, lo que code scanning
   rechaza para todo el informe. Corregido por
-  [#9791](https://github.com/oxsecurity/megalinter/pull/9791): use la imagen beta una vez fusionado, o
-  vuelva a ejecutar el job cuando el linter pase
+  [#9791](https://github.com/oxsecurity/megalinter/pull/9791): la imagen beta incluye la corrección.
+  También puede volver a ejecutar el job cuando el linter pase
 
 ## Verifique su trabajo
 

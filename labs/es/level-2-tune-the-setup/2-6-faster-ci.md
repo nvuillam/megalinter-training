@@ -18,7 +18,7 @@ screenshots:
   - annotated/agent/2-6-diff
   - annotated/web/pr-diff-green
   - annotated/agent/2-6-flavor
-source_rev: "baca8c72a979"
+source_rev: "2d761851864f"
 ---
 
 # Laboratorio 2.6 - Una CI más rápida
@@ -123,7 +123,7 @@ Objetivo: saber si un flavor sería más rápido.
    de CI, donde MegaLinter escribe su propia sugerencia. Acepte **(8)**:
 
     ```text title="Pídale a su agente"
-    Sí, lea lo que recomienda MegaLinter.
+    Sí, lea lo que recomienda MegaLinter en el log de la última ejecución de main.
     ```
 
 #### Por qué

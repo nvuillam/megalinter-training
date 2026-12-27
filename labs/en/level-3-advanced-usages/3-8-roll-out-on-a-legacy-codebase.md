@@ -91,6 +91,9 @@ on the files it touches: a new error in a touched file is reported. `DISABLE_ERR
 linters running and reporting, but their errors do not fail the run. The list is the debt, written
 down; each entry removed is debt paid.
 
+In Lab 1.4, no security finding was accepted as debt: Patchwork had few, and you fixed them. A legacy
+service can have too many to fix before its first run. Here they stay visible, and you pay them back first.
+
 #### You should now see
 
 A merged pull request; `DISABLE_ERRORS_LINTERS` lists the linters in debt **(1)**, under their comment.

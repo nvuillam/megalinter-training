@@ -18,7 +18,7 @@ screenshots:
   - annotated/web/pr-sarif-files
   - annotated/web/code-scanning
   - annotated/agent/2-9-reporters
-source_rev: "1b89b5432e2f"
+source_rev: "43e4f68ac576"
 ---
 
 # Lab 2.9 - Des rapports là où vous regardez
@@ -172,18 +172,14 @@ affiché comme résumé du job, la configuration de l'IDE).
 - **Aucune alerte zizmor dans l'onglet Security**, et `[Sarif] ERROR: there is no SARIF output file found`
   pour ACTION_ZIZMOR dans le log : avec `APPLY_FIXES`, `zizmor --fix` écrit un message au milieu de son
   SARIF, et MegaLinter l'ignorait. Corrigé par [#9786](https://github.com/oxsecurity/megalinter/pull/9786) :
-  utilisez l'image beta une fois la correction fusionnée. Les résultats des autres linters ne sont pas
+  l'image beta contient la correction. Les résultats des autres linters ne sont pas
   touchés
 - **"Code scanning is not enabled"** : votre fork est privé. Le cours a besoin qu'il soit public
-- **tflint échoue avec `403 API rate limit exceeded`** en téléchargeant ses plugins : MegaLinter ne lui
-  donne pas votre token, et GitHub limite les téléchargements anonymes par adresse de runner. Cliquez sur
-  **Re-run failed jobs** quelques minutes plus tard, ou laissez tflint utiliser le token avec
-  `TERRAFORM_TFLINT_UNSECURED_ENV_VARIABLES: [GITHUB_TOKEN]` dans `.mega-linter.yml`
 - **L'envoi indique `locationFromSarifResult: expected at least one location`** : un linter a échoué sans
-  résultat (tflint ci-dessus, par exemple), et MegaLinter a signalé l'échec sans fichier, ce que code
+  résultat (un téléchargement raté, par exemple), et MegaLinter a signalé l'échec sans fichier, ce que code
   scanning refuse pour tout le rapport. Corrigé par
-  [#9791](https://github.com/oxsecurity/megalinter/pull/9791) : utilisez l'image beta une fois fusionné, ou
-  relancez le job une fois le linter passé
+  [#9791](https://github.com/oxsecurity/megalinter/pull/9791) : l'image beta contient la correction. Vous
+  pouvez aussi relancer le job une fois le linter passé
 
 ## Vérifiez votre travail
 

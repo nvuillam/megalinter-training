@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/3-9-plan
   - annotated/agent/3-9-done
-source_rev: "a7091d667800"
+source_rev: "2682a6b9cd20"
 ---
 
 # Lab 3.9 - Défi final : le service historique sur toute la configuration plateforme
@@ -60,9 +60,8 @@ Objectif : `reviewer-stats` sur toute la configuration plateforme.
       `main` lintent tout le dépôt
 2. Donnez ces cinq points à votre agent et demandez-lui d'abord un plan. Il propose une pull request
    par type de correction, avec les erreurs que chacune supprime **(1)**, la façon dont il vérifie chaque
-   merge **(2)**, et les décisions qu'il attend de vous avant de commencer, comme un mot de passe en dur ou
-   l'utilisateur d'un conteneur.
-   Répondez-y, puis laissez-le enchaîner les pull requests : vous pouvez le laisser merger chacune une
+   merge **(2)**, et les décisions qu'il attend de vous avant de commencer, comme une erreur à justifier ou
+   l'utilisateur d'un conteneur. Répondez-y, puis laissez-le enchaîner les pull requests : vous pouvez le laisser merger chacune une
    fois au vert
 
 ![Le plan de l'agent pour le service legacy : une pull request par type de correction avec les erreurs qu'elle supprime, et la façon dont chaque merge est vérifié](../../_assets/annotated/agent/3-9-plan.png)
@@ -92,6 +91,9 @@ vous avez besoin.
 
 - **Il manque à la flavor un linter dont reviewer-stats a besoin** : ajoutez-le à
   `megalinter-custom-flavor.yml`, attendez le build, puis relancez le workflow du service historique
+- **Un check de code scanning de GitHub est rouge** : l'agent a ajouté l'envoi vers l'onglet Security, qui
+  signale toute la dette d'un coup. Il ne fait pas partie des cinq points : demandez-lui de ne pas mettre
+  cet envoi
 - **Une correction dans le code historique change son comportement** : `reviewer-stats` n'a pas de
   tests. Demandez à votre agent d'ajouter un test avant une correction risquée
 

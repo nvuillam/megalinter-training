@@ -9,7 +9,7 @@ depends_on:
   variables: [REPOSITORY_TRIVY_ARGUMENTS]
   runner_options: []
   skills: [megalinter-fix, megalinter-check]
-  linters: [REPOSITORY_BETTERLEAKS, REPOSITORY_SECRETLINT, REPOSITORY_TRIVY, REPOSITORY_OSV_SCANNER, REPOSITORY_GRYPE]
+  linters: [REPOSITORY_BETTERLEAKS, REPOSITORY_SECRETLINT, REPOSITORY_TRIVY, REPOSITORY_OSV_SCANNER]
   reporters: []
   ci: [gitHubActions]
   docs: [config-variables-security]
@@ -19,7 +19,7 @@ screenshots:
   - annotated/agent/2-5-deps
   - annotated/web/pr-teammate-green
   - annotated/web/pr-teammate-mergebox
-source_rev: "b4710fa3b360"
+source_rev: "06c4ed087310"
 ---
 
 # Laboratorio 2.5 - Secretos y dependencias vulnerables
@@ -32,8 +32,8 @@ actualiza los paquetes y fusiona la pull request en verde.
 
 Aiko pegó la clave del alojamiento de código en `github_client.py` "solo para la demo". Tomás puso la
 contraseña del webhook en su URL. Y `PyYAML 5.3`, `Jinja2 2.10`, `lodash 4.17.15` y `axios 0.21.1` eran
-las versiones de un viejo tutorial. Cinco escáneres encontraron todo esto: betterleaks, secretlint,
-trivy, osv-scanner y grype.
+las versiones de un viejo tutorial. Cuatro escáneres encontraron todo esto: betterleaks,
+secretlint, trivy y osv-scanner.
 
 ## Antes de empezar
 
@@ -109,13 +109,22 @@ Objetivo: todo el hackathon en `main`, en verde.
 1. Envíe:
 
     ```text title="Pídale a su agente"
-    Haga push, y avíseme cuando MegaLinter esté en verde en la pull request de mis
-    compañeros de equipo.
+    Haga push, y avíseme cuando MegaLinter esté en verde en la pull request de esta rama.
     ```
 
-2. Cuando el agente diga que MegaLinter está en verde **(10)**, abra la pull request en GitHub: todas las
-   comprobaciones han pasado **(11)**. Haga clic en **Merge pull request** **(12)** y luego en
-   **Confirm merge**.
+2. Si algo sigue en rojo, normalmente por los linters que solo se ejecutan en la CI, envíe:
+
+    ```text title="Pídale a su agente"
+    Corrija lo que sigue en rojo, como en el Laboratorio 2.4: primero una corrección, si no
+    una configuración o una excepción con su motivo. Los paquetes que les faltan a pylint,
+    pyright y ty se instalan solo en la CI, con los PRE_COMMANDS de cada linter: estos
+    tres linters se quedan en la CI. Haga push, y vigile la pull request hasta que esté
+    en verde.
+    ```
+
+3. Cuando el agente diga que MegaLinter está en verde **(10)**, abra la pull request en GitHub: todas las
+   comprobaciones han pasado **(11)**. Haga clic en **Merge pull request** **(12)**, luego en
+   **Confirm merge**, y pida a su agente que vuelva a un `main` actualizado.
 
     ![El comentario de MegaLinter de la pull request de los compañeros de equipo: Success with warnings](../../_assets/annotated/web/pr-teammate-green.png)
 
@@ -124,7 +133,7 @@ Objetivo: todo el hackathon en `main`, en verde.
 #### Por qué
 
 Este es el momento que Tomás pedía: su código en `main`, sin bajar el listón fijado en el Nivel 1. El
-ruleset del Laboratorio 1.6 habría rechazado cualquier otra cosa. Si algo sigue en rojo, el agente lo
+ruleset del Laboratorio 1.6 habría rechazado cualquier otra cosa. Lo que sigue en rojo se
 trata como en los Laboratorios 2.3 y 2.4: excluir, corregir o configurar con un motivo, nunca un umbral
 más alto.
 

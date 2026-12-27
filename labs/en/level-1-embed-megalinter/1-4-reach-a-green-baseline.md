@@ -97,8 +97,9 @@ Goal: the dangerous problems fixed today.
 #### Why
 
 Some findings can not wait: the query in `db.py` is an SQL injection (bandit), `scoring.py` joins a text
-and a number (mypy: the first call would crash, and no test makes it), the deploy script breaks on a path with a space (shellcheck), and a broken JSON or
-YAML file stops the app (jsonlint, yamllint). The rest, such as an unused variable or a spelling
+and a number (mypy: that function crashes when it is called, and no test calls it), the deploy script
+breaks on a path with a space (shellcheck), and a broken JSON or YAML file stops the app (jsonlint,
+yamllint). The rest, such as an unused variable or a spelling
 mistake, is real but not urgent. Running the native check after the fixes gives you an answer in
 seconds, before CI.
 
