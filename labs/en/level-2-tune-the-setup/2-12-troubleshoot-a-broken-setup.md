@@ -79,8 +79,8 @@ Two problems, and a change worth keeping:
   linter runs
 - **`PYTHON_RUFF_CONFIG_FILE`** **(2)** names a file that was never committed. This one fails silently: ruff
   runs with its own default rules, and nobody would notice
-- **`LINTER_TIMEOUT_SECONDS: 180`** **(3)** is valid, and does what Kwame wanted: no linter holds CI for more
-  than three minutes
+- **`LINTER_TIMEOUT_SECONDS: 180`** **(3)** is valid. It makes no linter faster, but none can hold CI for more
+  than three minutes: this is the useful part of the change
 
 ![The agent's diagnosis of Kwame's pull request: the EXTENDS URL returns 404, the ruff configuration file does not exist, and the timeout is valid](../../_assets/annotated/agent/2-12-why.png)
 
@@ -106,10 +106,10 @@ the link before the file. You build it for real in Lab 3.1.
 
 #### You should now see
 
-Kwame's pull request merged, green, with his timeout. The agent tells what it removed and that the checks
-pass **(5)**. If you decide to keep nothing, closing the pull request with a note to Kwame is fine too:
+Kwame's pull request merged, green, with his timeout. The agent tells what it removed and what it
+kept **(5)**. If you decide to keep nothing, closing the pull request with a note to Kwame is fine too:
 
-![The agent's report after repairing Kwame's branch: the two broken settings gone, the timeout kept, the checks green](../../_assets/annotated/agent/2-12-fix.png)
+![The agent's report after repairing Kwame's branch: the two broken settings gone, the timeout kept](../../_assets/annotated/agent/2-12-fix.png)
 
 ## If it goes wrong
 

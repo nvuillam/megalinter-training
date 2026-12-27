@@ -90,8 +90,9 @@ Goal: every linter of `NATIVE_LINTERS` runs in your hooks.
    `--approve-repo`.
 2. It asks if you approve the repository **(1)**, and lists the files that can run code **(2)** and the
    commands of the configuration **(3)**. Read them, then answer `y` **(4)**. A command after
-   `PYTHON_PYLINT_PRE_COMMANDS` runs only with pylint, which stays in CI. If you see a `pip install` after `PRE_COMMANDS` alone, answer `N`: it would
-   change the packages of your machine. Ask your agent to attach it to the linter that needs it.
+   `PYTHON_PYLINT_PRE_COMMANDS` runs only with pylint, which stays in CI. If you see a `pip install` after
+   `PRE_COMMANDS` alone, answer `N`: it would change the packages of your machine. Ask your agent to attach
+   it to the linter that needs it.
 
 #### Why
 

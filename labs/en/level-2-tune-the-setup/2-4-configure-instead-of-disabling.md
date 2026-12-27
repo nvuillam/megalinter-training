@@ -99,9 +99,10 @@ Goal: false positives handled by configuration, each with a reason.
     - the team's names in `config/team.yml` (cspell): **add them to the project dictionary**
     - `random.choice` in `github_client.py` (bandit B311): **justify it inline**. It picks a backup reviewer,
       it is not security
-    - `import-error` on `yaml` and `requests` (pylint, pyright, ty): **install them in CI, with the
-      `PRE_COMMANDS` of each linter**, with a comment: MegaLinter does not install the API's dependencies.
-      Refuse a `PRE_COMMANDS` for the whole run: on your machine, it would change your own Python
+    - `import-error` on `yaml` and `requests` (pylint, pyright, ty): **install them with
+      `PYTHON_PYLINT_PRE_COMMANDS`, `PYTHON_PYRIGHT_PRE_COMMANDS` and `PYTHON_TY_PRE_COMMANDS`**, with a
+      comment: MegaLinter does not install the API's dependencies. Refuse a `PRE_COMMANDS` alone: it runs
+      before every run, whatever the linters
 
 #### Why
 
@@ -193,7 +194,7 @@ A short list where every exception has a reason **(14)**: `DISABLE`, `DISABLE_LI
 `DISABLE_ERRORS_LINTERS`, the thresholds, and the inline suppressions (`noqa`, `nosec`, `eslint-disable`,
 `checkov:skip`...). The ones without a reason get one **(15)**:
 
-![Claude Code lists the exceptions of the repository in tables, each with its reason, and adds the missing reason of an ESLint rule](../../_assets/annotated/agent/2-4-exceptions.png)
+![Claude Code lists the exceptions of the repository in a table, each with its reason, and records the missing reason of an ignored path](../../_assets/annotated/agent/2-4-exceptions.png)
 
 ### 5. Commit and watch the pull request
 

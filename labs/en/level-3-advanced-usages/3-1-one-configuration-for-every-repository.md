@@ -108,6 +108,8 @@ A shorter `.mega-linter.yml` starting with `EXTENDS`, merged with a green check.
   replaces the shared one. Ask your agent about `CONFIG_PROPERTIES_TO_APPEND`
 - **MegaLinter can not read the URL**: the configuration repository is private. It must be public, or
   the run needs a token that can read it
+- **CI fails with `Unable to retrieve EXTENDS config file` and a 5xx error**: GitHub was down for a moment.
+  Run the failed job again
 - **Your machine does not apply the shared rules**: the native runs and hooks print `Remote EXTENDS ...
   ignored`. On your machine, MegaLinter ignores a remote configuration until you trust the repository: add
   `--trust-repo-commands` to the native command (or set `NATIVE_TRUST_REPO_COMMANDS=true` in your

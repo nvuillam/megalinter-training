@@ -60,11 +60,13 @@ with, until the upgrade of step 2.
 
 #### You should now see
 
-`.github/dependabot.yml` on `main` (or a Renovate configuration if you prefer it) **(1)**. The agent may
-add that MegaLinter itself is only partly covered while the course uses the beta: `beta` is not a version
-that Dependabot can follow **(2)**. On a fork, check that Dependabot version updates are enabled **(3)**:
+`.github/dependabot.yml` on `main` (or a Renovate configuration if you prefer it) **(1)**. The agent
+tells you that MegaLinter itself is not covered while the course uses the beta: `beta` is not a version that
+Dependabot can follow **(2)**:
 
-![VS Code shows .github/dependabot.yml with its weekly schedule and cooldown, beside the agent's notes on the beta and on forks](../../_assets/annotated/agent/2-11-dep.png)
+![VS Code shows .github/dependabot.yml with its weekly schedule, beside the agent's note on the beta](../../_assets/annotated/agent/2-11-dep.png)
+
+On a fork, Dependabot may be off: check it in **Insights > Dependency graph > Dependabot**.
 
 ### 2. Upgrade with the agent
 
@@ -94,8 +96,8 @@ alone does not do.
 #### You should now see
 
 A merged pull request upgrading MegaLinter. If nothing needed upgrading, the agent says so after your
-prompt **(4)**, with what it checked **(5)**, and opens no pull request: that is a correct outcome too.
-Patchwork uses the beta, which moves by itself: each CI run downloads the latest one **(6)**.
+prompt **(3)**, with what it checked **(4)**, and opens no pull request: that is a correct outcome too.
+Patchwork uses the beta, which moves by itself: each CI run downloads the latest one **(5)**.
 
 ![The agent's answer to the upgrade: nothing to upgrade in Patchwork, what it checked, and why the beta moves by itself](../../_assets/annotated/agent/2-11-up.png)
 
