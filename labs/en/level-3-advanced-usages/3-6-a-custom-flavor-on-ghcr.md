@@ -38,7 +38,7 @@ an image built for the Patchwork repositories, published on GitHub's container r
 ## Before you start
 
 - Lab 3.5 is done
-- The build of the image takes 15 to 25 minutes: start it first, read on while it runs
+- The build of the image takes about 5 minutes: start it first, read on while it runs
 
 ## Steps
 
@@ -83,10 +83,11 @@ npx mega-linter-runner@beta --custom-flavor-setup --custom-flavor-linters PYTHON
 #### You should now see
 
 The repository with `megalinter-custom-flavor.yml`, and a workflow run building the image in its
-Actions tab. The flavor holds the linters of Patchwork's last run, Go included **(1)**; the agent lists
-what it generated **(2)**, what to know **(3)**, and the next steps **(4)**:
+Actions tab. The flavor holds the linters of Patchwork's last run, Go included **(1)**. The agent lists
+what it generated: the list of linters **(2)** and the workflow that builds the image **(3)**. Your plugin
+stays out of the image, `PLUGINS` still loads it **(4)**:
 
-![VS Code shows megalinter-custom-flavor.yml with the Go linters, beside the agent's lists of the generated files, what to know and the next steps](../../_assets/annotated/agent/3-6-flavor.png)
+![VS Code shows megalinter-custom-flavor.yml with the Go linters, beside the agent's list of the generated files and its note about the plugin](../../_assets/annotated/agent/3-6-flavor.png)
 
 ### 2. Publish the image
 

@@ -512,7 +512,7 @@
       "clip": {
         "selectors": [
           "xpath=//h2[contains(.,'MegaLinter analysis')]",
-          "xpath=(//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='kubeconform']]"
+          "xpath=(//h2[contains(.,'MegaLinter analysis')]/following::table)[1]//tr[.//a[normalize-space()='jsonlint']]"
         ],
         "pad": 14,
         "x": 160,
@@ -796,7 +796,7 @@
       "frozen": "Lab 2.8 step 3: the MegaLinter comment of the hooks pull request"
     },
     "web/pr-diff-green.png": {
-      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/10",
+      "url": "https://github.com/{{FORK_OWNER}}/megalinter-training/pull/13",
       "viewport": [
         1440,
         2000
