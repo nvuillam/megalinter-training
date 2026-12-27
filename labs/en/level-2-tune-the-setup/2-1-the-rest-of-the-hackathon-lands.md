@@ -136,11 +136,12 @@ security problems come last because they need decisions beyond the code.
 
 #### You should now see
 
-Your clone on the `hackathon/the-rest-of-patchwork` branch **(12)**, shown in the VS Code status bar **(13)**,
-and a three-line plan **(14)**. The new folders of the branch (`infra`, `kubernetes`, `docs`) appear in the
-Explorer.
+The VS Code status bar shows the `hackathon/the-rest-of-patchwork` branch **(12)**, and its new folders
+(`infra`, `kubernetes`, `docs`) appear in the Explorer. The plan has three parts: your machine, then the
+exclusions, fixes and configuration **(13)**, then the security **(14)**. Your agent may want to start with the
+security: the next labs keep the order of the plan.
 
-![VS Code on the teammates' branch, with the new folders in the Explorer, beside the agent's three-line plan](../../_assets/annotated/agent/2-1-plan.png)
+![VS Code on the teammates' branch, with the new folders in the Explorer, beside the agent's plan](../../_assets/annotated/agent/2-1-plan.png)
 
 ## If it goes wrong
 

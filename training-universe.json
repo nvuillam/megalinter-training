@@ -366,7 +366,7 @@
       "slug": "level-3-advanced-usages",
       "title": "Advanced usages",
       "badge": "MegaLinter Platform Engineer",
-      "duration": "about 6 h 30",
+      "duration": "about 5 h 20",
       "minMinutes": 180,
       "labs": [
         {
@@ -374,28 +374,28 @@
           "slug": "3-1-one-configuration-for-every-repository",
           "title": "One configuration for every repository",
           "description": "Move the shared settings to a configuration repository and extend it with EXTENDS.",
-          "time": 40
+          "time": 30
         },
         {
           "lab": 2,
           "slug": "3-2-a-second-repository-on-the-shared-configuration",
           "title": "A second repository on the shared configuration",
           "description": "Bring the Patchwork command-line client into its own repository and let your agent set MegaLinter up there, on the shared configuration.",
-          "time": 45
+          "time": 30
         },
         {
           "lab": 3,
           "slug": "3-3-a-required-check-on-every-repository",
           "title": "A required check on every repository",
           "description": "Let your agent require the MegaLinter check with a ruleset, then land the CLI fixes through a green pull request.",
-          "time": 30
+          "time": 25
         },
         {
           "lab": 4,
           "slug": "3-4-your-own-rule-as-a-plugin",
           "title": "Your own rule as a MegaLinter plugin",
           "description": "Write a MegaLinter plugin that catches the hackathon shortcuts, share it, then fix what it finds.",
-          "time": 50
+          "time": 35
         },
         {
           "lab": 5,
@@ -409,7 +409,7 @@
           "slug": "3-6-a-custom-flavor-on-ghcr",
           "title": "A custom flavor on ghcr.io",
           "description": "Build your own MegaLinter image with only the linters Patchwork needs, and use it in CI.",
-          "time": 50
+          "time": 35
         },
         {
           "lab": 7,
@@ -423,7 +423,7 @@
           "slug": "3-8-roll-out-on-a-legacy-codebase",
           "title": "Roll out on a legacy codebase without blocking the team",
           "description": "Bring MegaLinter to an old service: new errors block, old ones shrink pull request after pull request.",
-          "time": 45
+          "time": 35
         },
         {
           "lab": 9,

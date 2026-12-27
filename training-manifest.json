@@ -186,11 +186,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-1-embed-megalinter/1-4-reach-a-green-baseline.md",
-          "status": "stale"
+          "status": "current"
         },
         "es": {
           "file": "labs/es/level-1-embed-megalinter/1-4-reach-a-green-baseline.md",
-          "status": "stale"
+          "status": "current"
         }
       }
     },
@@ -223,11 +223,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-1-embed-megalinter/1-5-every-agent-uses-megalinter.md",
-          "status": "stale"
+          "status": "current"
         },
         "es": {
           "file": "labs/es/level-1-embed-megalinter/1-5-every-agent-uses-megalinter.md",
-          "status": "stale"
+          "status": "current"
         }
       }
     },
@@ -488,11 +488,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-2-tune-the-setup/2-5-secrets-and-vulnerable-dependencies.md",
-          "status": "stale"
+          "status": "current"
         },
         "es": {
           "file": "labs/es/level-2-tune-the-setup/2-5-secrets-and-vulnerable-dependencies.md",
-          "status": "stale"
+          "status": "current"
         }
       }
     },
@@ -526,11 +526,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-2-tune-the-setup/2-6-faster-ci.md",
-          "status": "stale"
+          "status": "current"
         },
         "es": {
           "file": "labs/es/level-2-tune-the-setup/2-6-faster-ci.md",
-          "status": "stale"
+          "status": "current"
         }
       }
     },
@@ -649,11 +649,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-2-tune-the-setup/2-9-reports-where-you-look.md",
-          "status": "stale"
+          "status": "current"
         },
         "es": {
           "file": "labs/es/level-2-tune-the-setup/2-9-reports-where-you-look.md",
-          "status": "stale"
+          "status": "current"
         }
       }
     },
@@ -730,11 +730,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-2-tune-the-setup/2-11-keep-megalinter-up-to-date.md",
-          "status": "stale"
+          "status": "current"
         },
         "es": {
           "file": "labs/es/level-2-tune-the-setup/2-11-keep-megalinter-up-to-date.md",
-          "status": "stale"
+          "status": "current"
         }
       }
     },
@@ -772,11 +772,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-2-tune-the-setup/2-12-troubleshoot-a-broken-setup.md",
-          "status": "stale"
+          "status": "current"
         },
         "es": {
           "file": "labs/es/level-2-tune-the-setup/2-12-troubleshoot-a-broken-setup.md",
-          "status": "stale"
+          "status": "current"
         }
       }
     },
@@ -831,7 +831,7 @@
       "number": "3.1",
       "level": 3,
       "title": "One configuration for every repository",
-      "time": 40,
+      "time": 30,
       "file": "labs/en/level-3-advanced-usages/3-1-one-configuration-for-every-repository.md",
       "depends_on": {
         "variables": [
@@ -872,7 +872,7 @@
       "number": "3.2",
       "level": 3,
       "title": "A second repository on the shared configuration",
-      "time": 45,
+      "time": 30,
       "file": "labs/en/level-3-advanced-usages/3-2-a-second-repository-on-the-shared-configuration.md",
       "depends_on": {
         "variables": [
@@ -915,7 +915,7 @@
       "number": "3.3",
       "level": 3,
       "title": "A required check on every repository",
-      "time": 30,
+      "time": 25,
       "file": "labs/en/level-3-advanced-usages/3-3-a-required-check-on-every-repository.md",
       "depends_on": {
         "variables": [],
@@ -958,7 +958,7 @@
       "number": "3.4",
       "level": 3,
       "title": "Your own rule as a MegaLinter plugin",
-      "time": 50,
+      "time": 35,
       "file": "labs/en/level-3-advanced-usages/3-4-your-own-rule-as-a-plugin.md",
       "depends_on": {
         "variables": [
@@ -982,11 +982,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-3-advanced-usages/3-4-your-own-rule-as-a-plugin.md",
-          "status": "stale"
+          "status": "current"
         },
         "es": {
           "file": "labs/es/level-3-advanced-usages/3-4-your-own-rule-as-a-plugin.md",
-          "status": "stale"
+          "status": "current"
         }
       }
     },
@@ -1022,11 +1022,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-3-advanced-usages/3-5-pre-and-post-commands.md",
-          "status": "stale"
+          "status": "current"
         },
         "es": {
           "file": "labs/es/level-3-advanced-usages/3-5-pre-and-post-commands.md",
-          "status": "stale"
+          "status": "current"
         }
       }
     },
@@ -1035,7 +1035,7 @@
       "number": "3.6",
       "level": 3,
       "title": "A custom flavor on ghcr.io",
-      "time": 50,
+      "time": 35,
       "file": "labs/en/level-3-advanced-usages/3-6-a-custom-flavor-on-ghcr.md",
       "depends_on": {
         "variables": [
@@ -1062,11 +1062,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-3-advanced-usages/3-6-a-custom-flavor-on-ghcr.md",
-          "status": "stale"
+          "status": "current"
         },
         "es": {
           "file": "labs/es/level-3-advanced-usages/3-6-a-custom-flavor-on-ghcr.md",
-          "status": "stale"
+          "status": "current"
         }
       }
     },
@@ -1122,7 +1122,7 @@
       "number": "3.8",
       "level": 3,
       "title": "Roll out on a legacy codebase without blocking the team",
-      "time": 45,
+      "time": 35,
       "file": "labs/en/level-3-advanced-usages/3-8-roll-out-on-a-legacy-codebase.md",
       "depends_on": {
         "variables": [
@@ -1152,11 +1152,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-3-advanced-usages/3-8-roll-out-on-a-legacy-codebase.md",
-          "status": "stale"
+          "status": "current"
         },
         "es": {
           "file": "labs/es/level-3-advanced-usages/3-8-roll-out-on-a-legacy-codebase.md",
-          "status": "stale"
+          "status": "current"
         }
       }
     },
@@ -1203,11 +1203,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-3-advanced-usages/3-9-capstone-the-legacy-service-on-the-platform.md",
-          "status": "stale"
+          "status": "current"
         },
         "es": {
           "file": "labs/es/level-3-advanced-usages/3-9-capstone-the-legacy-service-on-the-platform.md",
-          "status": "stale"
+          "status": "current"
         }
       }
     }

@@ -65,6 +65,6 @@ le pide que incorpore un servicio antiguo sin bloquear a nadie.
 - Una cuenta gratuita de GitHub
 - Un agente de programación, con una cuenta. Algunos tienen un plan gratuito
 - Node.js, Git, la CLI de GitHub y `uv`: el [Laboratorio 1.1](level-1-embed-megalinter/1-1-install-your-tools.md) los instala
-- Alrededor de 1 h 35 para el Nivel 1, 4 h 55 para el Nivel 2 y 6 h 30 para el Nivel 3, a su propio ritmo
+- Alrededor de 1 h 35 para el Nivel 1, 4 h 55 para el Nivel 2 y 5 h 20 para el Nivel 3, a su propio ritmo
 
 [Empiece por el Laboratorio 1.1](level-1-embed-megalinter/1-1-install-your-tools.md){ .md-button .md-button--primary }

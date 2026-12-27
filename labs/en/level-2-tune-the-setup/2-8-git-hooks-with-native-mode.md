@@ -87,10 +87,10 @@ Goal: every linter of `NATIVE_LINTERS` runs in your hooks.
 #### Do
 
 1. Open a terminal in your clone, and run the command your agent gives you, which ends with
-   `--approve-repo` **(1)**.
-2. It lists the files that can run code **(2)**, and the commands of the configuration **(3)**. Read them, then
-   answer `y` **(4)**. A command after `PYTHON_PYLINT_PRE_COMMANDS` runs only
-   with pylint, which stays in CI. If you see a `pip install` after `PRE_COMMANDS` alone, answer `N`: it would
+   `--approve-repo`.
+2. It asks if you approve the repository **(1)**, and lists the files that can run code **(2)** and the
+   commands of the configuration **(3)**. Read them, then answer `y` **(4)**. A command after
+   `PYTHON_PYLINT_PRE_COMMANDS` runs only with pylint, which stays in CI. If you see a `pip install` after `PRE_COMMANDS` alone, answer `N`: it would
    change the packages of your machine. Ask your agent to attach it to the linter that needs it.
 
 #### Why
@@ -106,7 +106,7 @@ configuration changes, MegaLinter asks you to look at it and approve it again.
 
 The terminal confirms that the repository is approved **(5)**:
 
-![The terminal lists the configuration files and the pip commands of pylint, pyright and ty, then the answer y and Approved](../../_assets/annotated/agent/2-8-approve.png)
+![The terminal asks for the approval, lists the configuration files and the pip commands of pylint, pyright and ty, then the answer y and Approved](../../_assets/annotated/agent/2-8-approve.png)
 
 ### 3. Watch the hook refuse a bad commit
 
