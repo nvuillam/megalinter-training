@@ -22,6 +22,4 @@ jobs:
           persist-credentials: false
       - name: Run the API tests
         working-directory: api
-        env:
-          PYTHONPATH: "."
-        run: pipx run pytest==9.1.1
+        run: pipx run pytest==9.1.1 -o pythonpath=.

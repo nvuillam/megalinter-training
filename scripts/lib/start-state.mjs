@@ -18,6 +18,6 @@ export function writeState(universe, stateId, out) {
   git(["add", "--all"]);
   const scripts = [...new Set(files)].filter((file) => path.extname(file) === ".sh");
   if (scripts.length > 0) git(["update-index", "--chmod=+x", ...scripts]);
-  git([...START_AUTHOR, "commit", "-q", "-m", `Start state ${stateId}`]);
+  git([...START_AUTHOR, "commit", "-q", "-m", `Import ${state.repo}`]);
   return state;
 }

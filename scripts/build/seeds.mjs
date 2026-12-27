@@ -65,7 +65,7 @@ export function assertSeeds(universe, stateId, report) {
 }
 
 // The files of the delivery process the learner finds in place (startStates[].quietFiles): a finding there would
-// add noise to the first report. Spelling is left out: the words of a project (pytest, pipx) are added to the
+// add noise to the first report. Spelling is left out: the words of a project (pytest, pythonpath) are added to the
 // dictionary in Lab 1.4, as in any repository
 export function assertQuiet(universe, stateId, report) {
   const files = universe.startStates.find((s) => s.id === stateId)?.quietFiles || [];
