@@ -112,10 +112,10 @@ it **(2)**. The agent lists what moved to the configuration repository **(3)** a
   the run needs a token that can read it
 - **CI fails with `Unable to retrieve EXTENDS config file` and a 5xx error**: GitHub was down for a moment.
   Run the failed job again
-- **Your machine does not apply the shared rules**: the native runs and hooks print `Remote EXTENDS ...
-  ignored`. On your machine, MegaLinter ignores a remote configuration until you trust the repository: add
-  `--trust-repo-commands` to the native command (or set `NATIVE_TRUST_REPO_COMMANDS=true` in your
-  environment). CI always applies it
+- **Your machine does not apply the shared rules**: a native run ends with `Repository settings ignored in
+  native mode: remote EXTENDS`. On your machine, MegaLinter ignores a remote configuration until you trust the
+  repository. `--always-approve-repo` (Lab 2.8) does it once for all, for the native runs and the hooks. Or add
+  `--trust-repo-commands` to a native command, for that run only. CI always applies it
 
 ## Check your work
 

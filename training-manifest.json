@@ -592,6 +592,8 @@
         "runner_options": [
           "--install-hooks",
           "--approve-repo",
+          "--always-approve-repo",
+          "--revoke-repo",
           "--native"
         ],
         "skills": [
@@ -1372,6 +1374,9 @@
       ]
     },
     "runner_options": {
+      "--always-approve-repo": [
+        "lab-2-8"
+      ],
       "--approve-repo": [
         "lab-2-8"
       ],
@@ -1416,6 +1421,9 @@
       "--prerun": [
         "lab-1-3",
         "lab-2-2"
+      ],
+      "--revoke-repo": [
+        "lab-2-8"
       ],
       "--setup-ci": [
         "lab-3-2"

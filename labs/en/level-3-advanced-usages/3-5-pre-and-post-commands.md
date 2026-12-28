@@ -95,8 +95,9 @@ Goal: something useful after the linters ran.
 
 #### Why
 
-Post-commands run after the linters, before the reporters finish: a good place for a notification, a
-summary, or cleaning up what a pre-command created.
+Post-commands run after the linters, and before MegaLinter writes its final reports: a good place for a
+notification, a summary, or cleaning up what a pre-command created. They can read the log of each linter, but
+not the JSON report or the total of the errors. What needs them is a step of the workflow, after MegaLinter.
 
 #### You should now see
 

@@ -126,12 +126,27 @@ Goal: Patchwork's CI runs your flavor.
 
 2. Merge it, then compare the duration of the MegaLinter job with an older run.
 
+#### Why
+
+Your image was built from MegaLinter beta, so it has the `beta` tag only, and the workflow must name it. The
+`latest` tag of a flavor always comes from the latest released MegaLinter: it is published when you create a
+release of the flavor repository for that version. In your own repositories, that is the one to use, with the
+action of the flavor repository instead of its image.
+
+<details markdown="1"><summary>Under the hood: what the agent wrote</summary>
+
+```yaml title="Workflow"
+uses: docker://ghcr.io/<you>/megalinter-custom-flavor-patchwork/megalinter-custom-flavor:beta
+```
+
+</details>
+
 #### You should now see
 
-The workflow uses `<you>/megalinter-custom-flavor-patchwork` **(7)**, the run is green, and it starts
-faster. The first run may fail on a finding of the change itself, such as cspell not knowing your login
-in the `uses:` line: the agent tells the cause and the fix **(8)**, and what to know about the image
-tag and the pinned commit **(9)**:
+The workflow uses the `beta` image of `<you>/megalinter-custom-flavor-patchwork` **(7)**, the run is green,
+and it starts faster. The first run may fail on a finding of the change itself, such as cspell not knowing
+your login in the `uses:` line: the agent tells the cause and the fix **(8)**, and what to know about the
+image tag **(9)**:
 
 ![VS Code shows the MegaLinter step of the workflow using the custom flavor, beside the agent's cause, fix and notes](../../_assets/annotated/agent/3-6-use.png)
 
@@ -147,6 +162,9 @@ tag and the pinned commit **(9)**:
   flavor repository you deleted or renamed. Packages outlive their repository. In your profile, open
   **Packages**, the package, **Package settings**, then **Manage Actions access**: add your new
   repository with the **Write** role, and run the build again. Or delete the package there
+- **The MegaLinter job can not find the image, `latest` not found**: the workflow calls the flavor repository
+  (`uses: <you>/megalinter-custom-flavor-patchwork@main`), whose action needs a `latest` image. Ask your agent
+  to use the `beta` image instead
 - **A linter is missing in the new runs**: it was not in the list. Add it to
   `megalinter-custom-flavor.yml` and rebuild
 

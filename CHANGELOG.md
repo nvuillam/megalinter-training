@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+- **Lab 2.8** uses the new `--always-approve-repo` of native mode, so that the hooks do not ask for your approval
+  again after each lab, and says when to prefer `--approve-repo`. The last lab of Level 3 says how to remove it
+- **Lab 3.1**: once the repository is always approved, your machine applies the shared configuration too
+- **Lab 3.6** uses the `beta` image of your flavor: `latest` only comes from a released MegaLinter
+- The checks accept one comment giving the reason of several disabled linters, as the prompt of Lab 1.3 does
+- **Lab 3.4** has two notes of the hackathon to find: an agent could remove the only one while it fixed the secrets of Lab 2.5
+- The checks no longer read the committed MegaLinter sub-agents, whose text quotes a suppression
+- **Lab 3.9** says to approve the legacy clone too, for its hooks, and to remove both approvals at the end
+- **Lab 3.3** asks for the pull request of the ruleset file, which some agents never opened
+- **Lab 2.11** keeps MegaLinter on the beta: some agents pinned a released version so that Dependabot could update it
+- **Lab 2.8** keeps the README and the script in one pull request, and no longer advises to leave `ty` to CI: its pre-command works on your machine once the repository is approved
+- **Lab 2.4** says why `ty` can still miss the API's libraries on your machine
+- **Lab 1.4** asks for the fixes in the setup pull request: some agents opened a second one
+- Labs 2.2 and 2.13 say that `--native-setup` replaces the list of native linters, and Lab 3.5 what a
+  post-command can read
 - **The course is reorganized around your agentic delivery process**, and most labs have a new number:
     - **Level 1, Embed MegaLinter in your delivery**: CI, native mode, and instructions that make every agent
       check its own work

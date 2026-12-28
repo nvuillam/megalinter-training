@@ -123,6 +123,9 @@ accepts. The thresholds of Lab 1.4 apply to native runs as they do in CI.
 npx mega-linter-runner@beta --native-setup TERRAFORM_TERRAFORM_FMT ... --json
 ```
 
+The keys replace the whole list: the agent gives the linters to keep and the new one. When a linter leaves the
+list, the log names it.
+
 </details>
 
 #### You should now see
