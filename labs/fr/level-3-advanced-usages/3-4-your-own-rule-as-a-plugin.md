@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/3-4-plugin
   - annotated/agent/3-4-reports
-source_rev: "6a8a441a5e34"
+source_rev: "de9e0cb5fa93"
 ---
 
 # Lab 3.4 - Votre propre règle sous forme de plugin MegaLinter
@@ -69,7 +69,7 @@ Utiliser un outil déjà présent dans l'image évite toute étape d'installatio
 #### Vous devriez maintenant voir
 
 `mega-linter-plugin-hackathon/hackathon.megalinter-descriptor.yml` (ou un nom similaire) dans le
-dépôt de configuration. Un plugin est un linter de sa propre famille **(1)**, et l'agent enveloppe `grep`
+dépôt de configuration. Le plugin a son propre `descriptor_id` **(1)**, et l'agent enveloppe `grep`
 pour qu'une correspondance fasse échouer le linter **(2)**. Il explique pourquoi **(3)** :
 
 ![VS Code montre le descripteur du plugin, son descriptor_id et l'enveloppe autour de grep, à côté de l'explication de l'agent sur le code de sortie inversé](../../_assets/annotated/agent/3-4-plugin.png)
@@ -125,12 +125,15 @@ La pull request mergée, au vert, et plus aucun `HACKATHON-TODO` sur `main`.
 
 - **L'agent laisse le plugin sur une branche** : MegaLinter le lit depuis `main`. Demandez à votre agent de
   le merger
+- **cspell échoue aussi, sur des fichiers qu'il ne vérifiait pas avant** : il vérifie chaque fichier que les autres
+  linters vérifient, et votre plugin les prend tous. Ajoutez les vrais mots à `.cspell.json`, dans la pull
+  request de l'étape 3
 - **Le linter analyse 0 fichier** (`has no file to lint` dans le log) : `lint_all_files: true` garde un
   linter actif, il ne lui donne pas de fichiers. Demandez à votre agent `file_extensions: ["*"]` dans le
   descripteur
 - **Les issues sont désactivées sur votre fork** : GitHub les coupe sur les forks. Activez-les dans
   **Settings**, **General**, **Features**, **Issues**, ou résolvez chaque raccourci pour de vrai
-- **« Plugin descriptor not found » ou une erreur d'URL** : l'URL doit être l'URL raw
+- **`[Plugins] Unable to load remote plugin`** : l'URL doit être l'URL raw
   (`raw.githubusercontent.com`), et contenir `mega-linter-plugin-`
 - **Le linter passe alors qu'il devrait échouer** : `grep` renvoie 0 quand il trouve quelque chose.
   Demandez à votre agent d'inverser le code de sortie, ou d'utiliser `awk` avec une sortie explicite

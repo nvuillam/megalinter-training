@@ -16,14 +16,15 @@ lang: en
   mind. If you are not sure, say so on the lab page (comments at the bottom): it helps the next learner
 - **A check fails although the work looks done**: read the message, it names what was looked for and
   where. Most checks read the `main` branch: merge first
-- **A free service limit**: the Google AI Studio key has a quota per minute. Wait, then retry
+- **A free service limit**: the Google AI Studio key has a quota per minute and per day. Wait, then retry
 - **Your agent can not merge**: its permission mode may refuse `gh pr merge` as a risky action (Claude
   Code's auto mode does). Click **Merge pull request** on GitHub yourself, then tell the agent
 
 ## Start over
 
 - **One lab**: ask your agent to revert the commits of that lab on a branch, and do it again
-- **Everything**: delete your fork on GitHub (**Settings**, **Danger Zone**), fork again, and restart at
+- **Everything**: delete your fork on GitHub (**Settings**, **Danger Zone**) and its folder on your
+  machine, fork again, and restart at
   [Lab 1.2](level-1-embed-megalinter/1-2-fork-and-meet-patchwork.md). Badges already earned stay yours
 
 ## Ask
@@ -38,14 +39,14 @@ lang: en
 
 Your agent runs the course command for you. What it does:
 
-| Command                    | What it does                                                                  |
-|:---------------------------|:------------------------------------------------------------------------------|
-| `init`                     | Turns your fork into the Patchwork repository (Lab 1.2)                       |
-| `check --lab N.M`          | Checks one lab, from your public repositories                                 |
-| `check --level N`          | Checks every lab of a level                                                   |
-| `status`                   | Shows how far you are                                                         |
-| `teammate N.M`             | Opens the pull request of a teammate (Labs 2.1, 2.12, 2.13)                   |
-| `scaffold cli` or `legacy` | Writes a Level 3 project into a new folder                                    |
-| `claim --level N`          | Gives the link of the badge claim form                                        |
+| Command                    | What it does                                                |
+|:---------------------------|:------------------------------------------------------------|
+| `init`                     | Turns your fork into the Patchwork repository (Lab 1.2)     |
+| `check --lab N.M`          | Checks one lab, from your public repositories               |
+| `check --level N`          | Checks every lab of a level                                 |
+| `status`                   | Shows how far you are                                       |
+| `teammate N.M`             | Opens the pull request of a teammate (Labs 2.1, 2.12, 2.13) |
+| `scaffold cli` or `legacy` | Writes a Level 3 project into a new folder                  |
+| `claim --level N`          | Gives the link of the badge claim form                      |
 
 Each one is run as `npx -y github:oxsecurity/megalinter-training <command>`.

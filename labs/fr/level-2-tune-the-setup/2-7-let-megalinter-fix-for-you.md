@@ -18,7 +18,7 @@ screenshots:
   - annotated/agent/2-7-check
   - annotated/web/pr-fix-commits
   - annotated/agent/2-7-none
-source_rev: "b5122e8149a7"
+source_rev: "439d01ae8a1f"
 ---
 
 # Lab 2.7 - Laissez MegaLinter corriger pour vous
@@ -73,6 +73,9 @@ Objectif : des corrections de formatage commitées sur les pull requests.
 
 #### À faire
 
+Passez cette étape quand la réponse de l'étape 1 dit que les corrections sont déjà actives : sans rien à
+activer, un agent peut assouplir le workflow, qui commite ensuite des corrections même s'il reste des erreurs.
+
 1. Envoyez :
 
     ```text title="Demandez à votre agent"
@@ -80,7 +83,8 @@ Objectif : des corrections de formatage commitées sur les pull requests.
     pull request avec la modification, et dites-moi quand elle est au vert.
     ```
 
-2. Mergez la pull request quand elle est au vert.
+2. Mergez la pull request quand elle est au vert, et dites à votre agent : je l'ai mergée, revenez sur un
+   main à jour.
 
 #### Pourquoi
 
@@ -123,7 +127,8 @@ Objectif : un commit de correction fait par MegaLinter, mergé.
 
     ![Les commits de la pull request : la fonction mal formatée, les deux commits de correction de MegaLinter sans vérification, et les commits vides avec leurs vérifications réussies](../../_assets/annotated/web/pr-fix-commits.png)
 
-3. Mergez la pull request quand elle est au vert.
+3. Mergez la pull request quand elle est au vert, et dites à votre agent : je l'ai mergée, revenez sur un
+   main à jour.
 
 #### Pourquoi
 
@@ -151,6 +156,9 @@ Objectif : plus aucun seuil sur un linter qui corrige ses propres résultats.
     Retirez les seuils MegaLinter des linters qui corrigent leurs propres résultats, dans
     une pull request.
     ```
+
+2. Si l'agent a ouvert une pull request, mergez-la quand elle est au vert, et dites à votre agent : je l'ai
+   mergée, revenez sur un main à jour.
 
 #### Pourquoi
 

@@ -21,7 +21,7 @@ screenshots:
   - annotated/agent/2-4-exceptions
   - annotated/agent/2-4-trivy
   - annotated/web/pr-teammate-fixed
-source_rev: "a660466ab6aa"
+source_rev: "c797b9bca2a5"
 ---
 
 # Lab 2.4 - Configurez les linters au lieu de les désactiver
@@ -98,6 +98,15 @@ Objectif : les faux positifs traités par la configuration, chacun avec une rais
     - les probes du déploiement : **les ignorer avec une raison**, l'API lance une commande ponctuelle,
       sans serveur à sonder
 
+    Pour répondre à tout en une fois :
+
+    ```text title="Demandez à votre agent"
+    Rendez le bucket privé et durcissez-le. Ignorez avec une raison : les contrôles qui
+    demandent une deuxième région, le tag et le digest de l'image (la démo exécute
+    volontairement le dernier build), et les probes (l'API est une commande ponctuelle, il
+    n'y a pas de serveur).
+    ```
+
     ![Claude Code liste ce qui attend votre décision : les imports de pylint, les constats checkov restants sur le bucket, les valeurs qu'il a devinées pour le déploiement](../../_assets/annotated/agent/2-4-question.png)
 
 2. Le skill règle les autres cas tout seul, ou vous interroge à leur sujet. Les bonnes réponses :
@@ -106,7 +115,11 @@ Objectif : les faux positifs traités par la configuration, chacun avec une rais
       relecteur de secours, ce n'est pas de la sécurité
     - `import-error` sur `yaml` et `requests` (pylint, ty) : **les installer avec
       `PYTHON_PYLINT_PRE_COMMANDS` et `PYTHON_TY_PRE_COMMANDS`**, avec un commentaire : MegaLinter n'installe pas les dépendances de l'API. Refusez un `PRE_COMMANDS` seul : il
-      tourne avant chaque exécution, quels que soient les linters
+      tourne avant chaque exécution, quels que soient les linters. Si votre agent en a écrit un :
+
+    ```text title="Demandez à votre agent"
+    Utilisez PYTHON_PYLINT_PRE_COMMANDS et PYTHON_TY_PRE_COMMANDS au lieu de PRE_COMMANDS.
+    ```
 
 #### Pourquoi
 
@@ -136,7 +149,8 @@ Les clés à lire :
   puisse lire les modules que l'API importe. Elle ne tourne qu'avec pylint, donc en CI : pylint n'est pas
   dans `NATIVE_LINTERS`
 - **`# checkov:skip=<ID>:<reason>`** dans la ressource : checkov ignore ce contrôle sur cette ressource
-  seulement, et affiche la raison dans son rapport
+  seulement, et affiche la raison dans son rapport. Dans un manifeste Kubernetes, c'est une annotation :
+  `checkov.io/skip1: <ID>=<reason>`
 
 ### 3. Remboursez la dette du Niveau 1
 
@@ -145,13 +159,13 @@ Objectif : les seuils du Lab 1.4 supprimés.
 #### À faire
 
 1. Regardez `.mega-linter.yml` : l'étape 1 a aussi corrigé les erreurs que les seuils acceptaient, donc
-   l'agent a supprimé les cinq lignes `_DISABLE_ERRORS_IF_LESS_THAN`. Regardez aussi le README :
+   l'agent a supprimé les lignes `_DISABLE_ERRORS_IF_LESS_THAN`. Regardez aussi le README :
    markdownlint est un formateur, donc un titre qu'il ne sait pas corriger n'est qu'un avertissement, et
    l'exécution reste verte. S'il reste un seuil ou le titre `### What is inside`, envoyez :
 
     ```text title="Demandez à votre agent"
-    Remboursez la dette MegaLinter acceptée au Niveau 1 : corrigez ces erreurs, puis
-    supprimez les seuils.
+    Sur cette branche aussi, remboursez la dette MegaLinter acceptée au Niveau 1 :
+    corrigez ces erreurs, puis supprimez les seuils.
     ```
 
 #### Pourquoi
@@ -186,8 +200,9 @@ Objectif : aucune désactivation sans raison, nulle part.
 1. Envoyez **(13)** :
 
     ```text title="Demandez à votre agent"
-    Listez chaque exception de ce dépôt avec sa raison : linters et règles désactivés,
-    seuils, et suppressions en ligne. Corrigez celles qui n'ont pas de raison.
+    Listez chaque exception de cette branche avec sa raison : linters et règles
+    désactivés, seuils, et suppressions en ligne. Corrigez ici aussi celles qui n'ont
+    pas de raison.
     ```
 
 #### Pourquoi
@@ -244,16 +259,15 @@ Lab 2.5, avant le merge.
 - **La vérification dit que `docs/hackathon.md` contient encore le problème MD030** : l'agent a jeté la
   correction de votre run natif avec les changements de fins de ligne d'autres fichiers. Demandez-lui de
   garder les corrections faites par MegaLinter
+- **L'agent travaille sur une nouvelle branche, ou ouvre une autre pull request** : demandez-lui de ramener ses
+  commits sur la branche des coéquipiers, et de fermer l'autre pull request. Les Labs 2.2 à 2.5 se passent
+  tous sur cette branche
 - **`ty` signale toujours `yaml` et `requests` sur votre machine** : un run natif ignore les
   `PRE_COMMANDS` tant que vous n'avez pas approuvé le dépôt, au Lab 2.8. La CI les lance
 - **L'agent remplace `random.choice` par `secrets.choice`** : cela ne fait que faire taire le linter, et la
   vérification de ce lab le signale. Demandez `# nosec B311` avec sa raison
 - **cspell signale des dizaines de mots dans un fichier de configuration copié par l'agent**, comme un
   `.pylintrc` complet : demandez un fichier court avec seulement les réglages dont vous avez besoin
-- **pylint échoue avec `E0015 Unrecognized option found: suggestion-mode`** : la configuration pylint par
-  défaut de MegaLinter définit une option que pylint 4 a supprimée, corrigé dans les images beta récentes.
-  Tant que votre image n'a pas la correction, un `.pylintrc` contenant `errors-only=yes` garde les mêmes
-  règles
 - **checkov signale toujours le déploiement** : demandez à l'agent de le relancer sur le fichier ; une
   correction Kubernetes demande souvent le `securityContext` et les limites de ressources ensemble
 - **zizmor signale toujours le workflow** : l'entrée doit passer par une variable d'environnement, et

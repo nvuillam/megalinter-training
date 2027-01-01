@@ -70,6 +70,9 @@ Goal: formatting fixes committed on pull requests.
 
 #### Do
 
+Skip this step when the answer of step 1 says that the fixes are already on: with nothing to turn on, an agent
+can loosen the workflow, so that it commits fixes while errors remain.
+
 1. Send:
 
     ```text title="Ask your agent"
@@ -77,7 +80,7 @@ Goal: formatting fixes committed on pull requests.
     change, and tell me when it is green.
     ```
 
-2. Merge the pull request when it is green.
+2. Merge the pull request when it is green, and tell your agent: I merged it, go back to an up to date main.
 
 #### Why
 
@@ -117,7 +120,7 @@ Goal: a fix commit made by MegaLinter, merged.
 
     ![The commits of the pull request: the badly formatted helper, MegaLinter's two fix commits without checks, and the empty commits with their passing checks](../../_assets/annotated/web/pr-fix-commits.png)
 
-3. Merge the pull request when it is green.
+3. Merge the pull request when it is green, and tell your agent: I merged it, go back to an up to date main.
 
 #### Why
 
@@ -144,6 +147,9 @@ Goal: no threshold left on a linter that fixes its own findings.
     Remove the MegaLinter thresholds of the linters that fix their own findings, in a
     pull request.
     ```
+
+2. If the agent opened a pull request, merge it when it is green, and tell your agent: I merged it, go back
+   to an up to date main.
 
 #### Why
 

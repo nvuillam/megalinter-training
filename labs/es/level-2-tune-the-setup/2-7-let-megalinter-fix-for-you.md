@@ -18,7 +18,7 @@ screenshots:
   - annotated/agent/2-7-check
   - annotated/web/pr-fix-commits
   - annotated/agent/2-7-none
-source_rev: "b5122e8149a7"
+source_rev: "439d01ae8a1f"
 ---
 
 # Laboratorio 2.7 - Deje que MegaLinter corrija por usted
@@ -74,6 +74,9 @@ Objetivo: las correcciones de formato confirmadas con commit en las pull request
 
 #### Qué hacer
 
+Omita este paso si la respuesta del paso 1 dice que las correcciones ya están activas: sin nada que activar, un
+agente puede relajar el workflow, que entonces hace commit de correcciones aunque queden errores.
+
 1. Envíe:
 
     ```text title="Pídale a su agente"
@@ -81,7 +84,8 @@ Objetivo: las correcciones de formato confirmadas con commit en las pull request
     request con el cambio, y avíseme cuando esté en verde.
     ```
 
-2. Fusione la pull request cuando esté en verde.
+2. Fusione la pull request cuando esté en verde, y dígale a su agente: la he fusionado, vuelva a un main
+   actualizado.
 
 #### Por qué
 
@@ -124,7 +128,8 @@ Objetivo: un commit de corrección hecho por MegaLinter, fusionado.
 
     ![Los commits de la pull request: el helper mal formateado, los dos commits de corrección de MegaLinter sin comprobaciones, y los commits vacíos con sus comprobaciones superadas](../../_assets/annotated/web/pr-fix-commits.png)
 
-3. Fusione la pull request cuando esté en verde.
+3. Fusione la pull request cuando esté en verde, y dígale a su agente: la he fusionado, vuelva a un main
+   actualizado.
 
 #### Por qué
 
@@ -152,6 +157,9 @@ Objetivo: ningún umbral en un linter que corrige sus propios hallazgos.
     Elimine los umbrales de MegaLinter de los linters que corrigen sus propios hallazgos,
     en una pull request.
     ```
+
+2. Si el agente abrió una pull request, fusiónela cuando esté en verde, y dígale a su agente: la he
+   fusionado, vuelva a un main actualizado.
 
 #### Por qué
 

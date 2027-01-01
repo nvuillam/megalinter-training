@@ -18,7 +18,7 @@ screenshots:
   - annotated/agent/3-8-setup
   - annotated/web/legacy-debt
   - annotated/agent/3-8-pay
-source_rev: "73fa86750055"
+source_rev: "ffe98cdba035"
 ---
 
 # Laboratorio 3.8 - Despliegue en un código heredado sin bloquear al equipo
@@ -41,7 +41,7 @@ pero mi equipo entrega cada día. Nada puede bloquearnos durante semanas."
 
 ## Antes de empezar
 
-- Los Laboratorios 3.1 y 3.6 están terminados: la configuración compartida y su flavor existen
+- El Laboratorio 3.1 está terminado: la configuración compartida existe
 
 ## Pasos
 
@@ -111,7 +111,7 @@ los primeros que hay que saldar.
 El comentario de MegaLinter muestra un éxito con warnings **(3)**: los linters con deuda informan sus
 errores como warnings, no como errores **(4)**.
 
-![El comentario de MegaLinter de la pull request de configuración del servicio legacy: éxito con warnings, betterleaks, devskim, trivy y cspell informan errores sin hacer fallar](../../_assets/annotated/web/legacy-debt.png)
+![El comentario de MegaLinter de la pull request de configuración del servicio legacy: éxito con warnings, betterleaks, checkov, devskim, trivy y cspell informan errores sin hacer fallar](../../_assets/annotated/web/legacy-debt.png)
 
 ### 3. Salde la deuda de un linter
 
@@ -137,8 +137,8 @@ revisarla. La lista disminuye, y un linter eliminado de ella nunca puede retroce
 #### Lo que debería ver ahora
 
 La segunda pull request fusionada, y `DISABLE_ERRORS_LINTERS` con una entrada menos. Tras su prompt
-**(5)**, el agente corrige los archivos de ese linter, aquí los scripts para shellcheck **(6)**, dice lo que cambió **(7)** y el comportamiento que cambia
-con ello **(8)**:
+**(5)**, el agente corrige los archivos de ese linter, aquí los scripts para shellcheck, el suyo puede
+ser otro **(6)**, dice lo que cambió **(7)** y el único comportamiento que cambia con ello **(8)**:
 
 ![VS Code muestra scripts/nightly.sh tras las correcciones de shellcheck, junto a la lista de cambios del agente y el comportamiento que conviene conocer](../../_assets/annotated/agent/3-8-pay.png)
 
@@ -148,6 +148,9 @@ con ello **(8)**:
   pull request la lleva. Pida una nueva pull request desde `main`
 - **El último commit, "[MegaLinter] Apply linters fixes", espera una aprobación o no tiene ninguna
   comprobación**: como en el Laboratorio 2.7, pida a su agente que lo traiga y haga push de un commit vacío
+- **Las dos ejecuciones están en verde y el check MegaLinter del code scanning de GitHub está en rojo**: señala los
+  errores de los archivos que agregó la configuración, incluso los de un linter en deuda. Pídale a su agente que
+  corrija esos, a menudo palabras que faltan en `.cspell.json`
 - **El modo diff no analiza nada**: el checkout debe recuperar el historial (`fetch-depth: 0`)
 - **El agente quiere corregirlo todo a la vez**: niéguese; un diff de 300 líneas en todo un servicio es la
   revisión que nadie hace bien

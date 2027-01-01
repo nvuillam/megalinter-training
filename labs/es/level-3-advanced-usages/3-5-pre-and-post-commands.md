@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/3-5-pre
   - annotated/agent/3-5-post
-source_rev: "34df189377fb"
+source_rev: "d561a57d8384"
 ---
 
 # Laboratorio 3.5 - Comandos previos y posteriores
@@ -52,7 +52,7 @@ Objetivo: mypy ve los tipos reales de las dependencias.
 1. Envíe **(1)**:
 
     ```text title="Pídale a su agente"
-    Siguiendo https://megalinter.io/latest/config-precommands/, haga que mypy vea los
+    Siguiendo https://megalinter.io/beta/config-precommands/, haga que mypy vea los
     tipos de las dependencias de la API (api/requirements.txt, y los stubs de requests y
     PyYAML) con PYTHON_MYPY_PRE_COMMANDS. Explique dónde se ejecuta.
     ```
@@ -110,17 +110,15 @@ En el log del job de MegaLinter, el comando previo antes de los linters y su res
 pull request fusionada en verde.
 
 Si `main` falló primero, el agente explica por qué **(9)**: el comando previo nunca se ejecutó en la pull
-request. Instala con el `pip` del entorno virtual de mypy **(7)**, junto a su resumen **(8)**, y prueba la
+request. Los paquetes van al entorno virtual de mypy **(7)**, junto a su resumen **(8)**, y el agente prueba la
 corrección con una ejecución de todo el repositorio antes de que usted fusione **(10)**:
 
 ![VS Code muestra el comando previo de mypy y el resumen POST_COMMANDS en .mega-linter.yml, junto a la causa, la corrección y la prueba del agente](../../_assets/annotated/agent/3-5-post.png)
 
 ## Si algo sale mal
 
-- **`Could not open requirements file` con `venv:` y `cwd: workspace`**: las versiones de MegaLinter sin
-  [esta corrección](https://github.com/oxsecurity/megalinter/pull/9787) ejecutan un comando `venv` desde
-  la carpeta del entorno virtual, sea cual sea su `cwd`. Llame en su lugar al `pip` del entorno por su
-  ruta: `/venvs/mypy/bin/pip install -r api/requirements.txt`, con `cwd: workspace`
+- **`Could not open requirements file`**: el comando necesita `cwd: workspace`, para ejecutarse desde la raíz del
+  repositorio
 - **El comando previo falla y MegaLinter se detiene**: `continue_if_failed: false` hace que se detenga a propósito.
   Lea la salida del comando en el log
 - **mypy ahora informa errores nuevos**: ve más tipos, así que encuentra más. Corríjalos: son reales
@@ -134,4 +132,4 @@ npx -y github:oxsecurity/megalinter-training check --lab 3.5
 
 ## Para profundizar
 
-- [Comandos previos](https://megalinter.io/latest/config-precommands/) y [comandos posteriores](https://megalinter.io/latest/config-postcommands/)
+- [Comandos previos](https://megalinter.io/beta/config-precommands/) y [comandos posteriores](https://megalinter.io/beta/config-postcommands/)

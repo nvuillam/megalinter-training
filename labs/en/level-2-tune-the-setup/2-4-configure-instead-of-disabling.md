@@ -94,6 +94,14 @@ Goal: false positives handled by configuration, each with a reason.
     - the probes of the deployment: **skip them with a reason**, the API runs a one-shot command with no
       server to probe
 
+    To answer all of them at once:
+
+    ```text title="Ask your agent"
+    Make the bucket private and harden it. Skip with a reason: the checks that need a
+    second region, the image tag and digest (the demo runs the newest build on purpose),
+    and the probes (the API is a one-shot command, there is no server).
+    ```
+
     ![Claude Code lists what needs your decision: the pylint imports, the checkov findings left on the bucket, the values it guessed for the deployment](../../_assets/annotated/agent/2-4-question.png)
 
 2. The skill settles the other cases by itself, or asks you about them. The right answers:
@@ -102,7 +110,11 @@ Goal: false positives handled by configuration, each with a reason.
       it is not security
     - `import-error` on `yaml` and `requests` (pylint, ty): **install them with
       `PYTHON_PYLINT_PRE_COMMANDS` and `PYTHON_TY_PRE_COMMANDS`**, with a comment: MegaLinter does not install the API's dependencies. Refuse a `PRE_COMMANDS` alone: it runs
-      before every run, whatever the linters
+      before every run, whatever the linters. If your agent wrote one:
+
+    ```text title="Ask your agent"
+    Use PYTHON_PYLINT_PRE_COMMANDS and PYTHON_TY_PRE_COMMANDS instead of PRE_COMMANDS.
+    ```
 
 #### Why
 
@@ -130,7 +142,8 @@ The keys to read:
   `pip` of that environment (`/venvs/pylint/bin/pip`) or with `venv: pylint`, so pylint can read the
   modules the API imports. It runs only when pylint does, so in CI: pylint is not in `NATIVE_LINTERS`
 - **`# checkov:skip=<ID>:<reason>`** in the resource: checkov skips that check on that resource only,
-  and prints the reason in its report
+  and prints the reason in its report. In a Kubernetes manifest, it is an annotation:
+  `checkov.io/skip1: <ID>=<reason>`
 
 ### 3. Pay back the debt of Level 1
 
@@ -139,13 +152,13 @@ Goal: the thresholds of Lab 1.4 gone.
 #### Do
 
 1. Look at `.mega-linter.yml`: step 1 fixed the errors the thresholds accepted too, so the agent removed
-   the five `_DISABLE_ERRORS_IF_LESS_THAN` lines. Look at the README too: markdownlint is a formatter, so
+   the `_DISABLE_ERRORS_IF_LESS_THAN` lines. Look at the README too: markdownlint is a formatter, so
    a heading it can not fix is only a warning, and the run stays green. If a threshold or the
    `### What is inside` heading is left, send:
 
     ```text title="Ask your agent"
-    Pay back the MegaLinter debt we accepted in Level 1: fix those errors, then remove
-    the thresholds.
+    On this branch too, pay back the MegaLinter debt we accepted in Level 1: fix those
+    errors, then remove the thresholds.
     ```
 
 #### Why
@@ -179,8 +192,8 @@ Goal: no disable without a reason, anywhere.
 1. Send **(13)**:
 
     ```text title="Ask your agent"
-    List every exception in this repository with its reason: disabled linters and
-    rules, thresholds, and inline suppressions. Fix the ones without a reason.
+    List every exception on this branch with its reason: disabled linters and rules,
+    thresholds, and inline suppressions. Fix the ones without a reason, here too.
     ```
 
 #### Why
@@ -234,15 +247,14 @@ only run in CI, such as pylint or checkov, may be left: the agent fixes them in 
 
 - **The check says `docs/hackathon.md` still holds the MD030 problem**: the agent discarded the fix of your
   native run with the line-ending changes of other files. Ask it to keep the fixes MegaLinter made
+- **The agent works on a new branch, or opens another pull request**: ask it to bring its commits to the
+  teammates' branch, and to close the other pull request. Labs 2.2 to 2.5 all happen on that branch
 - **`ty` still reports `yaml` and `requests` on your machine**: a native run ignores the
   `PRE_COMMANDS` until you approve the repository, in Lab 2.8. CI runs them
 - **The agent swaps `random.choice` for `secrets.choice`**: it only silences the linter, and the check of
   this lab says so. Ask for `# nosec B311` with its reason
 - **cspell reports dozens of words in a configuration file the agent copied**, such as a whole
   `.pylintrc`: ask for a short file with only the settings you need
-- **pylint fails with `E0015 Unrecognized option found: suggestion-mode`**: MegaLinter's default pylint
-  configuration sets an option pylint 4 removed, fixed in recent beta images. Until your image has the
-  fix, a `.pylintrc` holding `errors-only=yes` keeps the same rules
 - **checkov still reports the deployment**: ask the agent to run it on the file again; a
   Kubernetes fix often needs the `securityContext` and the resource limits together
 - **zizmor still reports the workflow**: the input must go through an environment variable, not be
