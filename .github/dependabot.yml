@@ -1,0 +1,17 @@
+---
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+    ignore:
+      # MegaLinter stays on v11 (see MEGALINTER_VERSION in .mega-linter.yml):
+      # moving to another major version is a decision taken by hand
+      - dependency-name: oxsecurity/megalinter
+        update-types:
+          - version-update:semver-major
