@@ -13,6 +13,13 @@ export function render(repo: string): void {
                 })
             )
         }
+    }).catch((error: Error) => {
+        const list = document.getElementById("pulls")
+        if (list) {
+            const item = document.createElement("li")
+            item.textContent = `Could not load the pull requests: ${error.message}`
+            list.replaceChildren(item)
+        }
     })
 }
 

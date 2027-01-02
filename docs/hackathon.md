@@ -12,8 +12,7 @@ Patchwork was built in 48 hours by five people. This page keeps what we decided 
 
 What we skipped to finish on time:
 
-`HACKATHON-TODO`: the reviewer score does not know who is on holiday.
-
-`HACKATHON-TODO`: the page stays empty, without a message, when it can not load the pull requests.
+* The reviewer score does not know who is on holiday: tracked in
+  [issue #15](https://github.com/nvuillam/megalinter-training/issues/15).
 
 The vendored sparkline library and the built bundle in `web/dist` were committed for the demo.

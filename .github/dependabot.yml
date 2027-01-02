@@ -1,3 +1,4 @@
+# Dependabot proposes the updates of the GitHub Actions used in .github/workflows/
 ---
 version: 2
 updates:
@@ -5,9 +6,6 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # Leave a new release a week before proposing it, in case it is broken or compromised
     cooldown:
       default-days: 7
-    groups:
-      github-actions:
-        patterns:
-          - "*"
