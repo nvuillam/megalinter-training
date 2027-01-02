@@ -706,6 +706,9 @@ test("a teammate's requirements keep the pins the learner changed", () => {
     mergeRequirements("requests==2.31.0\nflask==3.0\n", "flask==3.0\nrequests==2.31.0\npyyaml==6.0.2\n", "requests==2.32.4\nflask==3.0\nPyYAML==5.3\n"),
     "flask==3.0\nrequests==2.32.4\npyyaml==6.0.2\n",
   );
+  // A package the learner removed, unused in Level 1, comes back: the teammate's code imports it
+  assert.equal(mergeRequirements(base, "# No dependency\n", teammate), "# No dependency\nrequests==2.32.4\nPyYAML==5.3\nJinja2==2.10\n");
+  assert.equal(mergeRequirements(base, "", teammate), teammate);
 });
 
 test("a teammate's layer is applied as a patch on the learner's main", async () => {
@@ -784,6 +787,21 @@ test("Lab 1.2 needs a fork holding Patchwork and its delivery process", async ()
   assert.equal(partial.ok, false);
   assert.match(partial.message, /CLAUDE\.md, GEMINI\.md/);
   assert.equal((await rules["1.2"](ev(tree, { ...fork, fork: false }))).ok, false);
+});
+
+test("Lab 3.6 wants the flavor itself in the workflow, not another one whose name starts the same", async (t) => {
+  t.mock.method(globalThis, "fetch", async () => ({ ok: true, json: async () => ({ token: "t", tags: ["beta"] }) }));
+  const check = (uses) =>
+    rules["3.6"]({
+      login: "Ada",
+      repoName: () => "megalinter-custom-flavor-patchwork",
+      repo: async () => ({ default_branch: "main" }),
+      file: async () => "label: patchwork",
+      megalinterWorkflow: async () => ({ text: `uses: ${uses}\n` }),
+    });
+  assert.equal((await check("docker://ghcr.io/ada/megalinter-custom-flavor-patchwork/megalinter-custom-flavor:beta")).ok, true);
+  assert.equal((await check("ada/megalinter-custom-flavor-patchwork@main")).ok, true);
+  assert.equal((await check("docker://ghcr.io/ada/megalinter-custom-flavor-patchwork-2/megalinter-custom-flavor:beta")).ok, false);
 });
 
 test("one successful MegaLinter run on a commit is enough: the other run can be running, or have failed on the network", async () => {
