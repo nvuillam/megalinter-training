@@ -2,7 +2,7 @@
 title: "Integre MegaLinter en su entrega con agentes"
 description: "Un curso práctico y gratuito: haga que MegaLinter v11 forme parte de cómo los agentes de programación entregan su código, en CI y en modo nativo, en tres niveles con una insignia cada uno."
 lang: es
-source_rev: "8c8b351de970"
+source_rev: "dbb2b1272fc7"
 ---
 
 # Integre MegaLinter en su entrega con agentes
@@ -55,8 +55,8 @@ le pide que incorpore un servicio antiguo sin bloquear a nadie.
   en bloques plegados «Bajo el capó», para mostrar lo que ejecutó el agente
 - **Sirve cualquiera de cinco agentes**: Claude Code, Codex, GitHub Copilot, Gemini CLI o Cursor. Las
   instrucciones están en lenguaje natural: escríbalas en su propio idioma si lo prefiere. Claude Code es la referencia de los ejemplos
-- **MegaLinter v11.** El curso enseña v11, su modo nativo y sus skills para agentes. Hasta que se publique
-  v11, los laboratorios usan su beta
+- **MegaLinter v11.** El curso enseña v11, su modo nativo y sus skills para agentes. Algunas capturas se
+  tomaron con su beta: muestran `beta` donde usted ve `v11`
 - **Cada laboratorio termina con una verificación** que ejecuta su agente, y cada nivel con una insignia
   que usted reclama mediante un issue de GitHub. Una insignia registra que sus repositorios están en el
   estado que pide el nivel. No es una certificación

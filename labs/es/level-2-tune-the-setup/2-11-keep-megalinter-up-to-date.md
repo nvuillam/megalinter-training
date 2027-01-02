@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/2-11-dep
   - annotated/agent/2-11-up
-source_rev: "c59c32610ebe"
+source_rev: "22904aa5e35c"
 ---
 
 # Laboratorio 2.11 - Mantenga MegaLinter actualizado
@@ -49,8 +49,8 @@ Objetivo: una pull request cada vez que una action de los workflows tiene una ve
 
     ```text title="Pídale a su agente"
     Haga que Dependabot proponga actualizaciones semanales de las GitHub Actions de
-    Patchwork, en una pull request. Mantenga MegaLinter en la beta, y dígame si
-    Dependabot lo actualiza.
+    Patchwork, en una pull request. Mantenga MegaLinter en v11, y dígame cómo
+    recibe sus actualizaciones.
     ```
 
 2. Fusiónela, y dígale a su agente: la he fusionado, vuelva a un main actualizado.
@@ -65,8 +65,9 @@ versión con la que se instalaron, hasta la actualización del paso 2.
 #### Lo que debería ver ahora
 
 `.github/dependabot.yml` en `main` (o una configuración de Renovate si la prefiere) **(1)**. El agente
-le dice que MegaLinter en sí no está cubierto mientras el curso usa la beta: `beta` no es una versión que
-Dependabot pueda seguir **(2)**:
+le dice cómo se actualiza el propio MegaLinter **(2)**: `v11` avanza con cada nueva versión de v11, así que
+la CI las recibe por sí sola, y Dependabot propone la siguiente versión mayor, v12, cuando exista. La captura se
+tomó con la beta de v11, que Dependabot nunca actualiza:
 
 ![VS Code muestra .github/dependabot.yml con su frecuencia semanal, junto a la nota del agente sobre la beta](../../_assets/annotated/agent/2-11-dep.png)
 
@@ -105,18 +106,17 @@ y los git hooks, algo que un simple cambio de versión no hace.
 
 Una pull request fusionada que actualiza MegaLinter. Si no había nada que actualizar, el agente lo dice
 tras su prompt **(3)**, con lo que comprobó **(4)**, y no abre ninguna pull request: también es un
-resultado correcto. Patchwork usa la beta, que avanza por sí sola: cada ejecución de la CI descarga la más
-reciente **(5)**.
+resultado correcto. Patchwork usa `v11`, que avanza por sí sola: cada ejecución de la CI usa su última
+versión publicada **(5)**. La captura se tomó con la beta de v11, que avanza de la misma manera.
 
 ![La respuesta del agente a la actualización: nada que actualizar en Patchwork, lo que comprobó y por qué la beta avanza por sí sola](../../_assets/annotated/agent/2-11-up.png)
 
 ## Si algo sale mal
 
-- **Dependabot no propone nada para MegaLinter**: Dependabot sigue las etiquetas de versión, y `@beta` es
-  una rama móvil que nunca actualiza. Cuando se publique v11, fije `v11` y Dependabot seguirá sus
-  actualizaciones
-- **El agente reemplaza la beta por una versión publicada**, para que Dependabot pueda actualizarla: niéguese.
-  El curso necesita la beta hasta que se publique v11
+- **Dependabot no propone nada para MegaLinter**: es normal, `v11` ya recibe cada versión de v11. Dependabot
+  propone v12 cuando se publique
+- **El agente reemplaza `v11` por una versión exacta o un commit**: también es correcto, y más estricto.
+  Dependabot propone entonces cada versión, y la CI solo cambia cuando usted fusiona
 
 ## Verifique su trabajo
 

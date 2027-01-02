@@ -6,7 +6,7 @@ level: 1
 lab: 3
 lang: fr
 depends_on:
-  variables: [MEGALINTER_FLAVOR, MEGALINTER_VERSION, NATIVE_LINTERS, APPLY_FIXES, VALIDATE_ALL_CODEBASE, DISABLE_LINTERS]
+  variables: [MEGALINTER_FLAVOR, MEGALINTER_VERSION, NATIVE_VERSION, NATIVE_LINTERS, APPLY_FIXES, VALIDATE_ALL_CODEBASE, DISABLE_LINTERS]
   runner_options: [--install, --native-setup, --native, --prerun]
   skills: [megalinter-setup, megalinter-setup#native-mode]
   linters: []
@@ -26,7 +26,7 @@ screenshots:
   - annotated/agent/1-3-pr-report
   - annotated/web/pr-setup-error
   - annotated/agent/1-3-check
-source_rev: "3bd07e9293ec"
+source_rev: "1c54b863450e"
 ---
 
 # Lab 1.3 - Laissez votre agent mettre MegaLinter en place
@@ -63,14 +63,15 @@ Objectif : MegaLinter en CI et sur votre machine, en une seule demande.
 1. Envoyez ceci à votre agent **(1)** :
 
     ```text title="Demandez à votre agent"
-    Mettez MegaLinter en place sur ce dépôt, en CI et en natif sur ma machine, avec la
-    version beta : j'apprends la v11.
+    Mettez MegaLinter en place sur ce dépôt, en CI et en natif sur ma machine.
     ```
 
 2. Le skill `megalinter-setup` **(2)** analyse le dépôt, puis lance l'installeur **(3)**. Il peut vous
    poser des questions. Répondez :
     - **Où MegaLinter tourne** : **CI et natif (recommandé)**
     - **Quels linters tournent en natif** : passez à l'étape 2 avant de répondre
+    - **La version des exécutions natives** (`NATIVE_VERSION`) : **ne la définissez pas**. Sans elle, votre
+      machine prend la dernière release, comme la CI prend la dernière v11
     - **Hooks Git** : **Pas de hooks**. Vous les mettez en place au Lab 2.8
     - **Que commiter d'abord**, avant la première exécution sur votre machine : **rien pour l'instant**
     - **Badge MegaLinter dans le README** : **Pas de badge**. Il n'affiche rien avant le merge de la mise en place,
@@ -96,13 +97,12 @@ un `.mega-linter.yml` qui suivent les modèles de MegaLinter, ce qui compte à c
 
 ```text title="Ce que l'agent a lancé"
 npx mega-linter-runner --install --no-prompt --flavor all --setup-ci gitHubActions \
-  --setup-default-branch main --release beta --fix
-npx mega-linter-runner@beta --native --prerun
+  --setup-default-branch main --fix
+npx mega-linter-runner@latest --native --prerun
 ```
 
-`--install` écrit `.github/workflows/mega-linter.yml` et `.mega-linter.yml`, et `--release beta` leur
-fait utiliser la beta. `--prerun` analyse le dépôt sans lancer de linter, et propose les linters adaptés
-à votre machine.
+`--install` écrit `.github/workflows/mega-linter.yml` et `.mega-linter.yml`, qui utilisent tous deux la
+v11. `--prerun` analyse le dépôt sans lancer de linter, et propose les linters adaptés à votre machine.
 
 </details>
 
@@ -115,7 +115,9 @@ Ouvrez `.mega-linter.yml` à côté de l'agent. Ses clés :
 
 - **`MEGALINTER_FLAVOR: all`** **(5)** : l'image MegaLinter qu'utilisent les exécutions locales et les agents de
   code ; `all` contient tous les linters
-- **`MEGALINTER_VERSION: beta`** **(6)** : la version de MegaLinter des exécutions locales, ici la beta de la v11
+- **`MEGALINTER_VERSION: v11`** **(6)** : la version de MegaLinter des exécutions locales avec Docker, ici la
+  dernière v11. Les images de ce lab ont été prises avec la beta de la v11 : elles montrent `beta` ici, et dans
+  le workflow
 - **`APPLY_FIXES: all`** **(7)** : chaque linter capable de corriger ses résultats (formateurs, ruff, eslint...)
   les corrige pendant l'exécution ; `none` se contente de les signaler
 - **`SHOW_ELAPSED_TIME: true`** **(8)** : le rapport indique le temps pris par chaque linter
@@ -222,14 +224,14 @@ Objectif : connaître votre configuration, ligne par ligne.
 
 #### Pourquoi
 
-Cette configuration sera la vôtre. Les deux lignes les plus importantes sont la version (`beta` dans le
+Cette configuration sera la vôtre. Les deux lignes les plus importantes sont la version (`v11` dans le
 workflow et dans `MEGALINTER_VERSION`) et la flavor, qui décide quels linters existent dans l'image de CI.
 
 #### Vous devriez maintenant voir
 
-Le workflow utilise `oxsecurity/megalinter@beta` (ou une flavor comme
-`oxsecurity/megalinter/flavors/cupcake@beta`) **(2)**, et `.mega-linter.yml` définit
-`MEGALINTER_VERSION: beta` **(3)**.
+Le workflow utilise `oxsecurity/megalinter@v11` (ou une flavor comme
+`oxsecurity/megalinter/flavors/cupcake@v11`) **(2)**, et `.mega-linter.yml` définit
+`MEGALINTER_VERSION: v11` **(3)**.
 
 ![Claude Code lit les deux fichiers, puis explique la version et la flavor utilisées par la CI et chaque paramètre de .mega-linter.yml](../../_assets/annotated/agent/1-3-walkthrough.png)
 
@@ -308,8 +310,8 @@ quelle. Chaque ligne est un linter :
 
 - **L'agent met MegaLinter en place en CI seulement** : dites-lui « mettez aussi en place le mode natif ».
   Il ajoute `NATIVE_LINTERS` à la configuration qu'il vient d'écrire
-- **L'agent installe la dernière release au lieu de la beta** : dites-lui « utilisez MEGALINTER_VERSION
-  beta et `oxsecurity/megalinter@beta`, le cours enseigne la v11 »
+- **L'agent installe un MegaLinter plus ancien, comme la v10** : dites-lui « utilisez MegaLinter v11, dans
+  le workflow et dans MEGALINTER_VERSION »
 - **La mise en place native échoue à cause d'un runtime manquant** : demandez à votre agent de lancer le
   diagnostic de MegaLinter (`--doctor`) et de suivre ce qu'il indique, ou de laisser ce linter à la CI
 - **uv échoue avec `invalid peer certificate: UnknownIssuer`** : le réseau de votre entreprise inspecte
@@ -338,5 +340,5 @@ Lancée avant le merge, la vérification indique ce qui manque **(1)** :
 ## Pour aller plus loin
 
 - [Installer dans GitHub Actions](https://megalinter.io/latest/install-github/)
-- [Le mode natif](https://megalinter.io/beta/install-native/) et [quels linters lancer en natif](https://megalinter.io/beta/install-native/#which-linters-to-run-natively)
+- [Le mode natif](https://megalinter.io/latest/install-native/) et [quels linters lancer en natif](https://megalinter.io/latest/install-native/#which-linters-to-run-natively)
 - [Les flavors](https://megalinter.io/latest/flavors/) : des images plus petites pour moins de langages

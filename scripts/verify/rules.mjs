@@ -257,7 +257,7 @@ export const rules = {
     }
     const ref = megalinterActionRef(workflow.text);
     if (ref && !isV11OrLater(ref)) {
-      return miss(`${workflow.path} uses MegaLinter ${ref}: the course teaches v11 (use ${ev.universe.course.megalinterRef} until v11 is released)`);
+      return miss(`${workflow.path} uses MegaLinter ${ref}: the course teaches v11 (use ${ev.universe.course.megalinterRef})`);
     }
     return pass(`MegaLinter runs in CI (${workflow.path}) and ${native.length} linters run natively`);
   },

@@ -51,7 +51,7 @@ Goal: mypy sees the real types of the dependencies.
 1. Send **(1)**:
 
     ```text title="Ask your agent"
-    Following https://megalinter.io/beta/config-precommands/, make mypy see the types of
+    Following https://megalinter.io/latest/config-precommands/, make mypy see the types of
     the API dependencies (api/requirements.txt, and the stubs of requests and PyYAML) with
     PYTHON_MYPY_PRE_COMMANDS. Explain where it runs.
     ```
@@ -127,4 +127,4 @@ npx -y github:oxsecurity/megalinter-training check --lab 3.5
 
 ## Go deeper
 
-- [Pre-commands](https://megalinter.io/beta/config-precommands/) and [post-commands](https://megalinter.io/beta/config-postcommands/)
+- [Pre-commands](https://megalinter.io/latest/config-precommands/) and [post-commands](https://megalinter.io/latest/config-postcommands/)

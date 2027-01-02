@@ -240,7 +240,7 @@ export function prepareLocale(universe, siteConfig, locale, records, stale) {
         ...universe.levels.map((level) => ({ name: `${t.level} ${level.level}`, link: `${level.slug}/` })),
         { name: pageTitle(path.join(source, "badges.md")), link: "badges/" },
         { name: pageTitle(path.join(source, "help.md")), link: "help/" },
-        { name: "MegaLinter", link: "https://megalinter.io/beta/", external: true },
+        { name: "MegaLinter", link: "https://megalinter.io/latest/", external: true },
       ],
       alternate: universe.course.locales.map((l) => ({ name: siteConfig.i18n[l].language_name, link: localeUrl(l), lang: l })),
     },

@@ -49,7 +49,7 @@ Goal: a plugin descriptor in the configuration repository.
 1. Send:
 
     ```text title="Ask your agent"
-    Following https://megalinter.io/beta/plugins/ and every requirement of that page,
+    Following https://megalinter.io/latest/plugins/ and every requirement of that page,
     write in megalinter-training-config a plugin mega-linter-plugin-hackathon whose linter
     reports each HACKATHON-TODO line with grep, in every file (file_extensions: ["*"]).
     Merge it through a pull request.
@@ -142,5 +142,5 @@ npx -y github:oxsecurity/megalinter-training check --lab 3.4
 
 ## Go deeper
 
-- [Plugins](https://megalinter.io/beta/plugins/) and the plugins catalog
+- [Plugins](https://megalinter.io/latest/plugins/) and the plugins catalog
 - [Descriptor schema](https://megalinter.io/latest/descriptor-schema/)

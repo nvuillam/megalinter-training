@@ -3,7 +3,7 @@
     "repo": "oxsecurity/megalinter-training",
     "site": "https://oxsecurity.github.io/megalinter-training/",
     "megalinterVersion": "v11",
-    "megalinterRef": "beta",
+    "megalinterRef": "v11",
     "locales": [
       "en",
       "fr",
@@ -88,6 +88,7 @@
         "variables": [
           "MEGALINTER_FLAVOR",
           "MEGALINTER_VERSION",
+          "NATIVE_VERSION",
           "NATIVE_LINTERS",
           "APPLY_FIXES",
           "VALIDATE_ALL_CODEBASE",
@@ -1338,6 +1339,9 @@
       ],
       "NATIVE_TRUST_REPO_COMMANDS": [
         "lab-3-1"
+      ],
+      "NATIVE_VERSION": [
+        "lab-1-3"
       ],
       "PLUGINS": [
         "lab-3-4"

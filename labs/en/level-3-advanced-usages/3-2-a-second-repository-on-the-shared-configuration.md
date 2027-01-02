@@ -77,8 +77,8 @@ Goal: a GitHub Actions workflow running MegaLinter on the CLI, extending the sha
 1. Send **(1)**:
 
     ```text title="Ask your agent"
-    Set MegaLinter up on megalinter-training-cli with the beta version, extending our
-    shared mega-linter-base.yml. Do not fix the findings yet.
+    Set MegaLinter up on megalinter-training-cli, extending our shared
+    mega-linter-base.yml. Do not fix the findings yet.
     ```
 
 2. The `megalinter-setup` skill analyzes the project, then asks you:
@@ -93,7 +93,7 @@ Goal: a GitHub Actions workflow running MegaLinter on the CLI, extending the sha
 
 The skill picks the flavor from the languages of the project, runs the installer, then replaces the
 shared settings of the starting `.mega-linter.yml` with `EXTENDS`. You only gave what it can not guess:
-the version, and the file to extend. MegaLinter reads the shared file over HTTPS at the start of each
+the file to extend. MegaLinter reads the shared file over HTTPS at the start of each
 run, so a change in `megalinter-training-config` reaches every repository at its next run, with no pull
 request in each of them. A flavor is a smaller MegaLinter image holding the linters of a few languages:
 the `javascript` flavor starts faster than the full image and still runs the YAML and Markdown linters.
@@ -101,8 +101,8 @@ the `javascript` flavor starts faster than the full image and still runs the YAM
 <details markdown="1"><summary>Under the hood: what the agent ran and wrote</summary>
 
 ```text title="What the agent ran"
-npx mega-linter-runner@beta --install --no-prompt --flavor javascript --setup-ci gitHubActions \
-  --setup-default-branch main --release beta
+npx mega-linter-runner@latest --install --no-prompt --flavor javascript --setup-ci gitHubActions \
+  --setup-default-branch main
 gh pr create --fill
 ```
 

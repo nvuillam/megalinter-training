@@ -27,7 +27,7 @@ screenshots:
   - annotated/web/pr-mergebox-green
   - annotated/web/pr-setup-merged
   - annotated/web/pr-setup-success
-source_rev: "8a90a48c796b"
+source_rev: "e08ec1b6c799"
 ---
 
 # Laboratorio 1.4 - Lea el informe y alcance una base en verde
@@ -111,7 +111,7 @@ nativa después de las correcciones le da una respuesta en segundos, antes de la
 <details markdown="1"><summary>Bajo el capó: lo que ejecutó el agente</summary>
 
 ```text title="Lo que ejecutó el agente"
-npx mega-linter-runner@beta --native
+npx mega-linter-runner@latest --native
 ```
 
 Solo se ejecutan los linters de `NATIVE_LINTERS`, en su máquina, sin Docker.
@@ -173,7 +173,7 @@ Las claves que hay que leer:
   de los tests con `# nosec B101`, con su razón en un comentario en la línea de arriba: bandit omite
   entonces solo esa línea, lo que también vale
 - **`# yamllint disable-line rule:truthy`** **(4)** en la línea `on:` del workflow o encima de ella: el
-  instalador de la beta lo escribe por usted; si no, su agente lo añade con su razón. yamllint lee `on` como
+  instalador lo escribe por usted; si no, su agente lo añade con su razón. yamllint lee `on` como
   el booleano `true`, y GitHub Actions exige esta clave. El comentario desactiva una regla, en una sola línea
 - **`ignored: [DL3008]`** en `.hadolint.yaml`, si el agente justifica un hallazgo de hadolint en lugar de
   corregirlo: hadolint ya no pide fijar las versiones de los paquetes `apt-get`, en ningún Dockerfile
@@ -328,8 +328,8 @@ por defecto (`FORMATTERS_DISABLE_ERRORS`). El Nivel 2 lo salda todo.
   Pida a su agente que añada `GITHUB_TOKEN` a `ACTION_ZIZMOR_UNSECURED_ENV_VARIABLES` en
   `.mega-linter.yml`, con un comentario
 - **zizmor señala `unpinned-uses` en el workflow de MegaLinter**: solo con un workflow escrito por un
-  instalador más antiguo. Pida a su agente que fije cada acción a un SHA de commit, con la versión en un comentario. `oxsecurity/megalinter` fijado al commit de su
-  etiqueta `beta` sigue ejecutando la imagen `megalinter:beta`: el curso sigue la beta
+  instalador más antiguo. Pida a su agente que fije cada acción a un SHA de commit, con la versión en un
+  comentario. `oxsecurity/megalinter` fijado al commit de una versión publicada ejecuta la imagen de esa versión: Dependabot la actualiza en el Laboratorio 2.11
 - **Un linter falla en una descarga, por ejemplo con un error `503`**: un sitio web no respondió. No es un
   hallazgo: pida a su agente que vuelva a ejecutar el job fallido
 - **La pull request no tiene ninguna comprobación tras un commit "[MegaLinter] Apply linters fixes"**:

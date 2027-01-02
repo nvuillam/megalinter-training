@@ -125,5 +125,5 @@ npx -y github:oxsecurity/megalinter-training check --lab 1.5
 
 ## Go deeper
 
-- [MegaLinter for coding agents](https://megalinter.io/beta/agentic-engineering/)
+- [MegaLinter for coding agents](https://megalinter.io/latest/agentic-engineering/)
 - [Install the skills](https://megalinter.io/latest/install-agent-skills/)

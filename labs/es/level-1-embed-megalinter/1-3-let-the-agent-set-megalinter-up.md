@@ -6,7 +6,7 @@ level: 1
 lab: 3
 lang: es
 depends_on:
-  variables: [MEGALINTER_FLAVOR, MEGALINTER_VERSION, NATIVE_LINTERS, APPLY_FIXES, VALIDATE_ALL_CODEBASE, DISABLE_LINTERS]
+  variables: [MEGALINTER_FLAVOR, MEGALINTER_VERSION, NATIVE_VERSION, NATIVE_LINTERS, APPLY_FIXES, VALIDATE_ALL_CODEBASE, DISABLE_LINTERS]
   runner_options: [--install, --native-setup, --native, --prerun]
   skills: [megalinter-setup, megalinter-setup#native-mode]
   linters: []
@@ -26,7 +26,7 @@ screenshots:
   - annotated/agent/1-3-pr-report
   - annotated/web/pr-setup-error
   - annotated/agent/1-3-check
-source_rev: "3bd07e9293ec"
+source_rev: "1c54b863450e"
 ---
 
 # Laboratorio 1.3 - Deje que su agente configure MegaLinter
@@ -62,14 +62,15 @@ Objetivo: MegaLinter en la CI y en su máquina, con una sola petición.
 1. Envíe esto a su agente **(1)**:
 
     ```text title="Pídale a su agente"
-    Configure MegaLinter en este repositorio, en la CI y de forma nativa en mi máquina, con
-    la versión beta: estoy aprendiendo v11.
+    Configure MegaLinter en este repositorio, en la CI y de forma nativa en mi máquina.
     ```
 
 2. La skill `megalinter-setup` **(2)** analiza el repositorio y luego ejecuta el instalador **(3)**. Puede
    hacerle preguntas. Responda:
     - **Dónde se ejecuta MegaLinter**: **CI y nativo (recomendado)**
     - **Qué linters se ejecutan de forma nativa**: vaya al paso 2 antes de responder
+    - **La versión de las ejecuciones nativas** (`NATIVE_VERSION`): **no la defina**. Sin ella, su máquina usa
+      la última versión publicada, igual que la CI usa la última v11
     - **Git hooks**: **Sin hooks**. Los configura en el Laboratorio 2.8
     - **De qué hacer commit primero**, antes de la primera ejecución en su máquina: **de nada todavía**
     - **Insignia de MegaLinter en el README**: **Sin insignia**. No muestra nada hasta que fusione la
@@ -96,13 +97,13 @@ opciones elegidas según lo que encontró en el repositorio. Eso le da un workfl
 
 ```text title="Lo que ejecutó el agente"
 npx mega-linter-runner --install --no-prompt --flavor all --setup-ci gitHubActions \
-  --setup-default-branch main --release beta --fix
-npx mega-linter-runner@beta --native --prerun
+  --setup-default-branch main --fix
+npx mega-linter-runner@latest --native --prerun
 ```
 
-`--install` escribe `.github/workflows/mega-linter.yml` y `.mega-linter.yml`, y `--release beta` hace
-que ambos usen la beta. `--prerun` analiza el repositorio sin ejecutar ningún linter y propone los
-linters adecuados para su máquina.
+`--install` escribe `.github/workflows/mega-linter.yml` y `.mega-linter.yml`, que usan ambos la v11.
+`--prerun` analiza el repositorio sin ejecutar ningún linter y propone los linters adecuados para su
+máquina.
 
 </details>
 
@@ -115,7 +116,8 @@ Abra `.mega-linter.yml` junto al agente. Sus claves:
 
 - **`MEGALINTER_FLAVOR: all`** **(5)**: la imagen de MegaLinter que usan las ejecuciones locales y los agentes de
   programación; `all` contiene todos los linters
-- **`MEGALINTER_VERSION: beta`** **(6)**: la versión de MegaLinter de las ejecuciones locales, aquí la beta de v11
+- **`MEGALINTER_VERSION: v11`** **(6)**: la versión de MegaLinter de las ejecuciones locales con Docker, aquí la
+  última v11. Las capturas de este laboratorio se tomaron con la beta de v11: muestran `beta` aquí y en el workflow
 - **`APPLY_FIXES: all`** **(7)**: cada linter capaz de corregir sus hallazgos (formateadores, ruff, eslint...) los
   corrige durante la ejecución; `none` solo informa
 - **`SHOW_ELAPSED_TIME: true`** **(8)**: el informe muestra cuánto tiempo tardó cada linter
@@ -219,13 +221,13 @@ Objetivo: conocer su configuración, línea por línea.
 
 #### Por qué
 
-Usted será responsable de esta configuración. Las dos líneas más importantes son la versión (`beta` en
+Usted será responsable de esta configuración. Las dos líneas más importantes son la versión (`v11` en
 el workflow y en `MEGALINTER_VERSION`) y el flavor, que decide qué linters existen en la imagen de la CI.
 
 #### Lo que debería ver ahora
 
-El workflow usa `oxsecurity/megalinter@beta` (o un flavor como
-`oxsecurity/megalinter/flavors/cupcake@beta`) **(2)**, y `.mega-linter.yml` define `MEGALINTER_VERSION: beta`
+El workflow usa `oxsecurity/megalinter@v11` (o un flavor como
+`oxsecurity/megalinter/flavors/cupcake@v11`) **(2)**, y `.mega-linter.yml` define `MEGALINTER_VERSION: v11`
 **(3)**.
 
 ![Claude Code lee ambos archivos, y luego explica la versión y el flavor que usa la CI y cada ajuste de .mega-linter.yml](../../_assets/annotated/agent/1-3-walkthrough.png)
@@ -304,8 +306,8 @@ Cada línea es un linter:
 
 - **El agente configura MegaLinter solo en la CI**: dígale "configure también el modo nativo". Añade
   `NATIVE_LINTERS` a la configuración que acaba de escribir
-- **El agente instala la última versión publicada en lugar de la beta**: dígale "use MEGALINTER_VERSION
-  beta y `oxsecurity/megalinter@beta`, el curso enseña v11"
+- **El agente instala un MegaLinter más antiguo, como v10**: dígale "use MegaLinter v11, en el workflow y
+  en MEGALINTER_VERSION"
 - **La configuración nativa falla por falta de un runtime**: pida a su agente que ejecute el doctor de
   MegaLinter (`--doctor`) y que siga lo que indica, o que deje ese linter a la CI
 - **uv falla con `invalid peer certificate: UnknownIssuer`**: la red de su empresa inspecciona el TLS, y
@@ -334,5 +336,5 @@ Ejecutada antes de fusionar, la verificación indica lo que falta **(1)**:
 ## Para profundizar
 
 - [Instalar en GitHub Actions](https://megalinter.io/latest/install-github/)
-- [Modo nativo](https://megalinter.io/beta/install-native/) y [qué linters ejecutar de forma nativa](https://megalinter.io/beta/install-native/#which-linters-to-run-natively)
+- [Modo nativo](https://megalinter.io/latest/install-native/) y [qué linters ejecutar de forma nativa](https://megalinter.io/latest/install-native/#which-linters-to-run-natively)
 - [Flavors](https://megalinter.io/latest/flavors/): imágenes más pequeñas para menos lenguajes

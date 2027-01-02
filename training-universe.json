@@ -4,8 +4,8 @@
     "repo": "oxsecurity/megalinter-training",
     "site": "https://oxsecurity.github.io/megalinter-training/",
     "megalinterVersion": "v11",
-    "megalinterRef": "beta",
-    "runnerRef": "beta",
+    "megalinterRef": "v11",
+    "runnerRef": "latest",
     "hookRev": "main",
     "cli": "npx -y github:oxsecurity/megalinter-training",
     "locales": [

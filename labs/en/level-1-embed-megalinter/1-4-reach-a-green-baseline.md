@@ -107,7 +107,7 @@ seconds, before CI.
 <details markdown="1"><summary>Under the hood: what the agent ran</summary>
 
 ```text title="What the agent ran"
-npx mega-linter-runner@beta --native
+npx mega-linter-runner@latest --native
 ```
 
 Only the linters of `NATIVE_LINTERS` run, on your machine, without Docker.
@@ -166,7 +166,7 @@ The keys to read:
   still runs on the application code. MegaLinter finds `.bandit.yml` by its name at the root of the
   repository. Your agent may instead end each test `assert` with `# nosec B101`, its reason in a comment
   on the line above: bandit then skips that line only, which is fine too
-- **`# yamllint disable-line rule:truthy`** **(4)** on or above `on:` in the workflow: the installer of the beta
+- **`# yamllint disable-line rule:truthy`** **(4)** on or above `on:` in the workflow: the installer
   writes it for you, otherwise your agent adds it with its reason. yamllint reads `on` as the boolean `true`,
   and GitHub Actions requires this key. The comment turns off one rule, on one line only
 - **`ignored: [DL3008]`** in `.hadolint.yaml`, if the agent justifies a hadolint finding instead of fixing
@@ -319,8 +319,8 @@ default (`FORMATTERS_DISABLE_ERRORS`). Level 2 pays all of it back.
   comment
 - **zizmor reports `unpinned-uses` in the MegaLinter workflow**: only with a workflow written by an older
   installer. Ask your agent to pin every action to a
-  commit SHA, with the version in a comment. `oxsecurity/megalinter` pinned to the commit of its `beta`
-  tag still runs the `megalinter:beta` image: the course keeps following the beta
+  commit SHA, with the version in a comment. `oxsecurity/megalinter` pinned to the commit of a release runs
+  the image of this release: Dependabot updates it in Lab 2.11
 - **A linter fails on a download, such as an error `503`**: a website did not answer. It is not a
   finding: ask your agent to run the failed job again
 - **The pull request has no check after a "[MegaLinter] Apply linters fixes" commit**: GitHub does not run

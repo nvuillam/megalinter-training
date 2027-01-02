@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/3-5-pre
   - annotated/agent/3-5-post
-source_rev: "d561a57d8384"
+source_rev: "1f90c1f572d4"
 ---
 
 # Lab 3.5 - Commandes avant et après
@@ -52,7 +52,7 @@ Objectif : mypy voit les vrais types des dépendances.
 1. Envoyez **(1)** :
 
     ```text title="Demandez à votre agent"
-    En suivant https://megalinter.io/beta/config-precommands/, faites voir à mypy les types
+    En suivant https://megalinter.io/latest/config-precommands/, faites voir à mypy les types
     des dépendances de l'API (api/requirements.txt, et les stubs de requests et PyYAML) avec
     PYTHON_MYPY_PRE_COMMANDS. Expliquez où elle s'exécute.
     ```
@@ -132,4 +132,4 @@ npx -y github:oxsecurity/megalinter-training check --lab 3.5
 
 ## Pour aller plus loin
 
-- [Pré-commandes](https://megalinter.io/beta/config-precommands/) et [post-commandes](https://megalinter.io/beta/config-postcommands/)
+- [Pré-commandes](https://megalinter.io/latest/config-precommands/) et [post-commandes](https://megalinter.io/latest/config-postcommands/)

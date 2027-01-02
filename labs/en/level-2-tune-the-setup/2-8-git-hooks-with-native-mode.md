@@ -68,7 +68,7 @@ once. That is why the README must say it.
 <details markdown="1"><summary>Under the hood: what the agent ran</summary>
 
 ```text title="What the agent ran"
-npx mega-linter-runner@beta --install-hooks pre-commit pre-push
+npx mega-linter-runner@latest --install-hooks pre-commit pre-push
 ```
 
 The hooks are written in `.git/hooks`, which is never committed. No other tool is needed. A repository that
@@ -209,6 +209,6 @@ npx -y github:oxsecurity/megalinter-training check --lab 2.8
 
 ## Go deeper
 
-- [Git hooks of native mode](https://megalinter.io/beta/install-native/#git-hooks)
-- [Security of the hooks](https://megalinter.io/beta/install-native/#security-of-the-hooks)
-- [Always approve a repository](https://megalinter.io/beta/install-native/#always-approve-a-repository), and what you accept with it
+- [Git hooks of native mode](https://megalinter.io/latest/install-native/#git-hooks)
+- [Security of the hooks](https://megalinter.io/latest/install-native/#security-of-the-hooks)
+- [Always approve a repository](https://megalinter.io/latest/install-native/#always-approve-a-repository), and what you accept with it

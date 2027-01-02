@@ -53,8 +53,8 @@ service in without blocking anyone.
   hood" blocks, to show what the agent ran
 - **Any of five agents works**: Claude Code, Codex, GitHub Copilot, Gemini CLI or Cursor. The prompts are
   plain language: write them in your own language if you prefer. Claude Code is the reference of the examples
-- **MegaLinter v11.** The course teaches v11, its native mode and its agent skills. Until v11 is released,
-  the labs use its beta
+- **MegaLinter v11.** The course teaches v11, its native mode and its agent skills. Some pictures were taken
+  with its beta: they show `beta` where you see `v11`
 - **Each lab ends with a check** your agent runs, and each level with a badge you claim through a GitHub
   issue. A badge records that your repositories are in the state the level asks for. It is not a
   certification

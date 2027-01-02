@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/2-2-proposal
   - annotated/agent/2-2-config
-source_rev: "caff8be28ee9"
+source_rev: "0e513c340b85"
 ---
 
 # Lab 2.2 - Choisissez ce qui tourne sur votre machine
@@ -67,7 +67,7 @@ il n'est pas disponible sur votre plateforme, ou quand la CI ne le lance pas.
 <details markdown="1"><summary>Sous le capot : ce que l'agent a lancé</summary>
 
 ```text title="Ce que l'agent a lancé"
-npx mega-linter-runner@beta --native --prerun
+npx mega-linter-runner@latest --native --prerun
 ```
 
 Il écrit `megalinter-reports/prerun-report.json`, dont la suggestion `NATIVE_LINTERS` liste chaque
@@ -127,7 +127,7 @@ accepte. Les seuils du Lab 1.4 s'appliquent aux runs natifs comme en CI.
 <details markdown="1"><summary>Sous le capot : ce que l'agent a lancé</summary>
 
 ```text title="Ce que l'agent a lancé"
-npx mega-linter-runner@beta --native-setup TERRAFORM_TERRAFORM_FMT ... --json
+npx mega-linter-runner@latest --native-setup TERRAFORM_TERRAFORM_FMT ... --json
 ```
 
 Les clés s'ajoutent à la liste. `--native-setup-replace` remplace la liste à la place, et le log nomme les
@@ -198,5 +198,5 @@ npx -y github:oxsecurity/megalinter-training check --lab 2.2
 
 ## Pour aller plus loin
 
-- [Quels linters lancer en natif](https://megalinter.io/beta/install-native/#which-linters-to-run-natively)
-- [Différences entre le mode natif et Docker](https://megalinter.io/beta/install-native/#differences-with-docker)
+- [Quels linters lancer en natif](https://megalinter.io/latest/install-native/#which-linters-to-run-natively)
+- [Différences entre le mode natif et Docker](https://megalinter.io/latest/install-native/#differences-with-docker)

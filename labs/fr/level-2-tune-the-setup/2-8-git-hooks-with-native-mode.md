@@ -19,7 +19,7 @@ screenshots:
   - annotated/agent/2-8-always
   - annotated/agent/2-8-refused
   - annotated/web/pr-hooks-green
-source_rev: "d90732785b80"
+source_rev: "9ba52a5fb931"
 ---
 
 # Lab 2.8 - Des hooks Git avec le mode natif
@@ -71,7 +71,7 @@ la commande une fois. C'est pourquoi le README doit l'indiquer.
 <details markdown="1"><summary>Sous le capot : ce que l'agent a lancé</summary>
 
 ```text title="Ce que l'agent a lancé"
-npx mega-linter-runner@beta --install-hooks pre-commit pre-push
+npx mega-linter-runner@latest --install-hooks pre-commit pre-push
 ```
 
 Les hooks sont écrits dans `.git/hooks`, qui n'est jamais commité. Aucun autre outil n'est nécessaire. Un
@@ -216,6 +216,6 @@ npx -y github:oxsecurity/megalinter-training check --lab 2.8
 
 ## Pour aller plus loin
 
-- [Les hooks Git du mode natif](https://megalinter.io/beta/install-native/#git-hooks)
-- [La sécurité des hooks](https://megalinter.io/beta/install-native/#security-of-the-hooks)
-- [Toujours approuver un dépôt](https://megalinter.io/beta/install-native/#always-approve-a-repository), et ce que vous acceptez avec cette option
+- [Les hooks Git du mode natif](https://megalinter.io/latest/install-native/#git-hooks)
+- [La sécurité des hooks](https://megalinter.io/latest/install-native/#security-of-the-hooks)
+- [Toujours approuver un dépôt](https://megalinter.io/latest/install-native/#always-approve-a-repository), et ce que vous acceptez avec cette option

@@ -70,7 +70,7 @@ Goal: MegaLinter on, nothing blocking yet, new code held to the standard.
 1. Send:
 
     ```text title="Ask your agent"
-    Set MegaLinter up on megalinter-training-legacy with the beta version, extending our
+    Set MegaLinter up on megalinter-training-legacy, extending our
     shared mega-linter-base.yml, as a progressive rollout: pull requests lint their changes,
     main lints everything, and the linters failing today go to DISABLE_ERRORS_LINTERS as
     "legacy debt, remove when fixed".

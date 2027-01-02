@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/3-2-setup
   - annotated/agent/3-2-where
-source_rev: "e26df3c4984a"
+source_rev: "fbed4c46429b"
 ---
 
 # Lab 3.2 - Un second dépôt sur la configuration partagée
@@ -79,7 +79,7 @@ Objectif : un workflow GitHub Actions qui lance MegaLinter sur la CLI et étend 
 1. Envoyez **(1)** :
 
     ```text title="Demandez à votre agent"
-    Installez MegaLinter sur megalinter-training-cli avec la version beta, en étendant notre
+    Installez MegaLinter sur megalinter-training-cli, en étendant notre
     mega-linter-base.yml partagé. Ne corrigez pas encore les problèmes.
     ```
 
@@ -96,7 +96,7 @@ Objectif : un workflow GitHub Actions qui lance MegaLinter sur la CLI et étend 
 
 Le skill choisit la flavor d'après les langages du projet, lance l'installeur, puis remplace les
 réglages partagés du premier `.mega-linter.yml` par `EXTENDS`. Vous n'avez donné que ce qu'il ne peut
-pas deviner : la version, et le fichier à étendre. MegaLinter lit le fichier partagé en HTTPS au début
+pas deviner : le fichier à étendre. MegaLinter lit le fichier partagé en HTTPS au début
 de chaque exécution, donc un changement dans `megalinter-training-config` atteint chaque dépôt à sa
 prochaine exécution, sans pull request dans chacun d'eux. Une flavor est une image MegaLinter plus
 petite qui contient les linters de quelques langages : la flavor `javascript` démarre plus vite que
@@ -105,8 +105,8 @@ l'image complète et lance quand même les linters YAML et Markdown.
 <details markdown="1"><summary>Sous le capot : ce que l'agent a lancé et écrit</summary>
 
 ```text title="Ce que l'agent a lancé"
-npx mega-linter-runner@beta --install --no-prompt --flavor javascript --setup-ci gitHubActions \
-  --setup-default-branch main --release beta
+npx mega-linter-runner@latest --install --no-prompt --flavor javascript --setup-ci gitHubActions \
+  --setup-default-branch main
 gh pr create --fill
 ```
 

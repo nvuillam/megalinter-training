@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/2-2-proposal
   - annotated/agent/2-2-config
-source_rev: "caff8be28ee9"
+source_rev: "0e513c340b85"
 ---
 
 # Laboratorio 2.2 - Elija lo que se ejecuta en su máquina
@@ -67,7 +67,7 @@ lento, cuando no está disponible en su plataforma o cuando la CI no lo ejecuta.
 <details markdown="1"><summary>Bajo el capó: lo que ejecutó el agente</summary>
 
 ```text title="Lo que ejecutó el agente"
-npx mega-linter-runner@beta --native --prerun
+npx mega-linter-runner@latest --native --prerun
 ```
 
 Escribe `megalinter-reports/prerun-report.json`, cuya sugerencia `NATIVE_LINTERS` lista cada linter
@@ -127,7 +127,7 @@ errores acepta. Los umbrales del Laboratorio 1.4 se aplican a las ejecuciones na
 <details markdown="1"><summary>Bajo el capó: lo que ejecutó el agente</summary>
 
 ```text title="Lo que ejecutó el agente"
-npx mega-linter-runner@beta --native-setup TERRAFORM_TERRAFORM_FMT ... --json
+npx mega-linter-runner@latest --native-setup TERRAFORM_TERRAFORM_FMT ... --json
 ```
 
 Las claves se añaden a la lista. `--native-setup-replace` reemplaza la lista en su lugar, y el log nombra los
@@ -199,5 +199,5 @@ npx -y github:oxsecurity/megalinter-training check --lab 2.2
 
 ## Para profundizar
 
-- [Qué linters ejecutar en modo nativo](https://megalinter.io/beta/install-native/#which-linters-to-run-natively)
-- [Diferencias entre el modo nativo y Docker](https://megalinter.io/beta/install-native/#differences-with-docker)
+- [Qué linters ejecutar en modo nativo](https://megalinter.io/latest/install-native/#which-linters-to-run-natively)
+- [Diferencias entre el modo nativo y Docker](https://megalinter.io/latest/install-native/#differences-with-docker)

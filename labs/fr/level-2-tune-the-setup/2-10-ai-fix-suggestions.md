@@ -14,7 +14,7 @@ depends_on:
   ci: [gitHubActions]
   docs: [llm-advisor, llm-providers]
   hooks: []
-source_rev: "9ef1849963a7"
+source_rev: "c7883889933a"
 ---
 
 # Lab 2.10 - Suggestions de correction par IA dans les commentaires de pull request
@@ -64,7 +64,7 @@ Objectif : des suggestions par IA dans le commentaire MegaLinter de la pull requ
 1. Envoyez :
 
     ```text title="Demandez à votre agent"
-    En suivant https://megalinter.io/beta/llm-advisor/, activez le LLM advisor sur
+    En suivant https://megalinter.io/latest/llm-advisor/, activez le LLM advisor sur
     Patchwork avec un modèle Gemini rapide et notre secret GOOGLE_API_KEY. Ne mergez rien
     pour l'instant.
     ```
@@ -122,4 +122,4 @@ npx -y github:oxsecurity/megalinter-training check --lab 2.10
 
 ## Pour aller plus loin
 
-- [LLM advisor](https://megalinter.io/beta/llm-advisor/) et [providers LLM](https://megalinter.io/beta/llm-providers/)
+- [LLM advisor](https://megalinter.io/latest/llm-advisor/) et [providers LLM](https://megalinter.io/latest/llm-providers/)

@@ -46,7 +46,7 @@ Goal: a pull request each time an action of the workflows has a new version.
 
     ```text title="Ask your agent"
     Have Dependabot propose weekly updates of Patchwork's GitHub Actions, in a pull
-    request. Keep MegaLinter on the beta, and tell me if Dependabot updates it.
+    request. Keep MegaLinter on v11, and tell me how it gets its updates.
     ```
 
 2. Merge it, and tell your agent: I merged it, go back to an up to date main.
@@ -61,8 +61,9 @@ with, until the upgrade of step 2.
 #### You should now see
 
 `.github/dependabot.yml` on `main` (or a Renovate configuration if you prefer it) **(1)**. The agent
-tells you that MegaLinter itself is not covered while the course uses the beta: `beta` is not a version that
-Dependabot can follow **(2)**:
+tells you how MegaLinter itself is updated **(2)**: `v11` moves to each new v11 release, so CI takes them by
+itself, and Dependabot proposes the next major version, v12, when it exists. The picture was taken with the beta
+of v11, which Dependabot never updates:
 
 ![VS Code shows .github/dependabot.yml with its weekly schedule, beside the agent's note on the beta](../../_assets/annotated/agent/2-11-dep.png)
 
@@ -100,16 +101,17 @@ alone does not do.
 
 A merged pull request upgrading MegaLinter. If nothing needed upgrading, the agent says so after your
 prompt **(3)**, with what it checked **(4)**, and opens no pull request: that is a correct outcome too.
-Patchwork uses the beta, which moves by itself: each CI run downloads the latest one **(5)**.
+Patchwork uses `v11`, which moves by itself: each CI run takes its latest release **(5)**. The picture was
+taken with the beta of v11, which moves the same way.
 
 ![The agent's answer to the upgrade: nothing to upgrade in Patchwork, what it checked, and why the beta moves by itself](../../_assets/annotated/agent/2-11-up.png)
 
 ## If it goes wrong
 
-- **Dependabot proposes nothing for MegaLinter**: Dependabot follows version tags, and `@beta` is a
-  moving branch it never updates. Once v11 is released, pin `v11` and Dependabot follows its updates
-- **The agent replaces the beta with a released version**, so that Dependabot can update it: refuse. The course
-  needs the beta until v11 is released
+- **Dependabot proposes nothing for MegaLinter**: that is normal, `v11` already takes each v11 release. Dependabot
+  proposes v12 when it is released
+- **The agent replaces `v11` with an exact version or a commit**: that is correct too, and stricter. Dependabot then
+  proposes each release, and CI changes only when you merge
 
 ## Check your work
 

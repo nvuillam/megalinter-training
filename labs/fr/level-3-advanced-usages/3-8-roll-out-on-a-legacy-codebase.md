@@ -18,7 +18,7 @@ screenshots:
   - annotated/agent/3-8-setup
   - annotated/web/legacy-debt
   - annotated/agent/3-8-pay
-source_rev: "35452e59830b"
+source_rev: "e2d497dce7e5"
 ---
 
 # Lab 3.8 - Déployez progressivement sur un code historique sans bloquer l'équipe
@@ -72,7 +72,7 @@ Objectif : MegaLinter activé, rien de bloquant pour l'instant, le nouveau code 
 1. Envoyez :
 
     ```text title="Demandez à votre agent"
-    Installez MegaLinter sur megalinter-training-legacy avec la version beta, en étendant
+    Installez MegaLinter sur megalinter-training-legacy, en étendant
     notre mega-linter-base.yml partagé, en déploiement progressif : les pull requests lintent
     leurs changements, main lint tout, et les linters en échec aujourd'hui vont dans
     DISABLE_ERRORS_LINTERS comme "legacy debt, remove when fixed".

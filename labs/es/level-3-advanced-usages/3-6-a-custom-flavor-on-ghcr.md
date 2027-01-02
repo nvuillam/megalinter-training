@@ -18,7 +18,7 @@ screenshots:
   - annotated/agent/3-6-flavor
   - annotated/web/flavor-package
   - annotated/agent/3-6-use
-source_rev: "f3cc3cd0b55d"
+source_rev: "c90765e1036f"
 ---
 
 # Laboratorio 3.6 - Un flavor personalizado en ghcr.io
@@ -64,8 +64,9 @@ Objetivo: `megalinter-custom-flavor-patchwork` con la definición del flavor y s
       la última ejecución de MegaLinter en Patchwork, más los linters de Go
     - **Dónde está Patchwork**, si busca una carpeta llamada `patchwork`: el repositorio que tiene
       abierto, su fork `megalinter-training`
-3. Cuando el agente haya generado los archivos, déjele hacer commit, subirlos y lanzar la construcción
-   de la imagen. Patchwork usa MegaLinter beta: la construcción de la imagen beta es la que hay que lanzar
+3. Cuando el agente haya generado los archivos, déjele hacer commit y subirlos. Luego propone crear una
+   release de GitHub del repositorio del flavor, con el nombre de la última versión publicada de MegaLinter:
+   acepte, porque la release lanza la construcción de la imagen
 
 #### Por qué
 
@@ -78,7 +79,7 @@ desde otros repositorios.
 ```text title="Lo que ejecutó el agente"
 gh repo create megalinter-custom-flavor-patchwork --public --clone
 cd megalinter-custom-flavor-patchwork
-npx mega-linter-runner@beta --custom-flavor-setup --no-prompt --custom-flavor-linters PYTHON_RUFF,PYTHON_BANDIT,...
+npx mega-linter-runner@latest --custom-flavor-setup --no-prompt --custom-flavor-linters PYTHON_RUFF,PYTHON_BANDIT,...
 ```
 
 </details>
@@ -111,7 +112,9 @@ más sencilla para un fork de código abierto y es lo que verifica la auditoría
 
 #### Lo que debería ver ahora
 
-La página del paquete muestra **Public** **(5)**, y el comando que descarga su imagen **(6)**:
+La página del paquete muestra **Public** **(5)**, y el comando que descarga su imagen **(6)**. La captura
+muestra la etiqueta `beta`, porque se tomó antes de la publicación de v11: su imagen tiene `latest` y la
+versión que usted publicó.
 
 ![La página del paquete del flavor personalizado en GitHub: Public, y el comando docker pull de la imagen beta](../../_assets/annotated/web/flavor-package.png)
 
@@ -132,25 +135,26 @@ Objetivo: la CI de Patchwork ejecuta su flavor.
 
 #### Por qué
 
-Su imagen se construyó a partir de la beta de MegaLinter, así que solo tiene la etiqueta `beta`, y el workflow
-debe nombrarla. La etiqueta `latest` de un flavor siempre viene de la última versión publicada de MegaLinter:
-se publica cuando usted crea una release del repositorio del flavor para esa versión. En sus propios
-repositorios, esa es la que debe usar, con la acción del repositorio del flavor en lugar de su imagen.
+El workflow llama a la action de su repositorio de flavor, que ejecuta la imagen `latest`. Esa etiqueta siempre
+viene de la última versión publicada de MegaLinter: se publica cuando usted crea una release del repositorio del
+flavor para esa versión. Un push a una rama distinta de `main` solo construye una imagen `beta`, para probar un
+cambio de su flavor.
 
 <details markdown="1"><summary>Bajo el capó: lo que escribió el agente</summary>
 
 ```yaml title="Workflow"
-uses: docker://ghcr.io/<you>/megalinter-custom-flavor-patchwork/megalinter-custom-flavor:beta
+uses: <you>/megalinter-custom-flavor-patchwork@main
 ```
 
 </details>
 
 #### Lo que debería ver ahora
 
-El workflow usa la imagen `beta` de `<you>/megalinter-custom-flavor-patchwork` **(7)**, la ejecución está en
+El workflow usa `<you>/megalinter-custom-flavor-patchwork` **(7)**, la ejecución está en
 verde y arranca más rápido. La primera ejecución puede fallar por un hallazgo del propio cambio, como cspell,
 que no conoce su login en la línea `uses:`: el agente da la causa y la corrección **(8)**, y lo que conviene
-saber sobre la etiqueta de la imagen **(9)**:
+saber sobre la etiqueta de la imagen **(9)**. En la captura, el workflow llama a la imagen `beta`, porque v11
+aún no se había publicado:
 
 ![VS Code muestra el paso MegaLinter del workflow usando el flavor personalizado, junto a la causa, la corrección y las notas del agente](../../_assets/annotated/agent/3-6-use.png)
 
@@ -162,15 +166,16 @@ saber sobre la etiqueta de la imagen **(9)**:
   apruébelo en un mensaje, como comandos separados (`gh repo create` y luego el generador)
 - **La construcción falla por permisos**: pida a su agente que compruebe que el job de
   `megalinter-custom-flavor-builder.yml` sigue teniendo `packages: write`
-- **`invalid reference format: repository name must be lowercase`**: escriba su login en minúsculas en la línea
-  `uses:`, aunque tenga mayúsculas en GitHub
+- **`invalid reference format: repository name must be lowercase`**: el workflow llama a la imagen
+  directamente (`docker://ghcr.io/...`). Pida a su agente que llame a la acción del repositorio del flavor, o que
+  escriba su login en minúsculas
 - **El envío de la imagen indica `permission_denied: write_package`**: el paquete ya existe, de un
   repositorio de flavor que borró o renombró. Los paquetes sobreviven a su repositorio. En su perfil, abra
   **Packages**, el paquete, **Package settings** y luego **Manage Actions access**: añada su nuevo
   repositorio con el rol **Write** y vuelva a lanzar el build. O borre el paquete allí
-- **El job de MegaLinter no encuentra la imagen, `latest` not found**: el workflow llama al repositorio del
-  flavor (`uses: <you>/megalinter-custom-flavor-patchwork@main`), cuya acción necesita una imagen `latest`.
-  Pida a su agente que use la imagen `beta` en su lugar
+- **El job de MegaLinter no encuentra la imagen, `latest` not found**: el repositorio del flavor todavía no
+  tiene ninguna release construida a partir de la última versión de MegaLinter. Pida a su agente que la cree, y
+  vuelva a ejecutar el job cuando la imagen esté construida
 - **Falta un linter en las nuevas ejecuciones**: no estaba en la lista. Añádalo a
   `megalinter-custom-flavor.yml` y vuelva a construir
 
@@ -183,4 +188,4 @@ npx -y github:oxsecurity/megalinter-training check --lab 3.6
 
 ## Para profundizar
 
-- [Flavors personalizados](https://megalinter.io/beta/custom-flavors/)
+- [Flavors personalizados](https://megalinter.io/latest/custom-flavors/)

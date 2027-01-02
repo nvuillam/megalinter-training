@@ -65,7 +65,7 @@ slow, when it is not available on your platform, or when CI does not run it.
 <details markdown="1"><summary>Under the hood: what the agent ran</summary>
 
 ```text title="What the agent ran"
-npx mega-linter-runner@beta --native --prerun
+npx mega-linter-runner@latest --native --prerun
 ```
 
 It writes `megalinter-reports/prerun-report.json`, whose `NATIVE_LINTERS` suggestion lists every
@@ -123,7 +123,7 @@ accepts. The thresholds of Lab 1.4 apply to native runs as they do in CI.
 <details markdown="1"><summary>Under the hood: what the agent ran</summary>
 
 ```text title="What the agent ran"
-npx mega-linter-runner@beta --native-setup TERRAFORM_TERRAFORM_FMT ... --json
+npx mega-linter-runner@latest --native-setup TERRAFORM_TERRAFORM_FMT ... --json
 ```
 
 The keys are added to the list. `--native-setup-replace` replaces the list instead: the log then names
@@ -191,5 +191,5 @@ npx -y github:oxsecurity/megalinter-training check --lab 2.2
 
 ## Go deeper
 
-- [Which linters to run natively](https://megalinter.io/beta/install-native/#which-linters-to-run-natively)
-- [Differences between native mode and Docker](https://megalinter.io/beta/install-native/#differences-with-docker)
+- [Which linters to run natively](https://megalinter.io/latest/install-native/#which-linters-to-run-natively)
+- [Differences between native mode and Docker](https://megalinter.io/latest/install-native/#differences-with-docker)

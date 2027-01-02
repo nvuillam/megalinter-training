@@ -17,7 +17,7 @@ depends_on:
 screenshots:
   - annotated/agent/3-4-plugin
   - annotated/agent/3-4-reports
-source_rev: "14f1342f1244"
+source_rev: "f09991d3ff0f"
 ---
 
 # Lab 3.4 - Votre propre règle sous forme de plugin MegaLinter
@@ -51,7 +51,7 @@ Objectif : un descripteur de plugin dans le dépôt de configuration.
 1. Envoyez :
 
     ```text title="Demandez à votre agent"
-    En suivant https://megalinter.io/beta/plugins/ et chaque exigence de cette page,
+    En suivant https://megalinter.io/latest/plugins/ et chaque exigence de cette page,
     écrivez dans megalinter-training-config un plugin mega-linter-plugin-hackathon dont le
     linter signale chaque ligne HACKATHON-TODO avec grep, dans tous les fichiers
     (file_extensions: ["*"]). Mergez-le via une pull request.
@@ -148,5 +148,5 @@ npx -y github:oxsecurity/megalinter-training check --lab 3.4
 
 ## Pour aller plus loin
 
-- [Plugins](https://megalinter.io/beta/plugins/) et le catalogue des plugins
+- [Plugins](https://megalinter.io/latest/plugins/) et le catalogue des plugins
 - [Schéma des descripteurs](https://megalinter.io/latest/descriptor-schema/)

@@ -2,7 +2,7 @@
 title: "Intégrez MegaLinter à votre livraison avec des agents"
 description: "Un cours pratique gratuit : faites de MegaLinter v11 une étape de la façon dont les agents de code livrent votre code, en CI et en natif, en trois niveaux avec un badge chacun."
 lang: fr
-source_rev: "8c8b351de970"
+source_rev: "dbb2b1272fc7"
 ---
 
 # Intégrez MegaLinter à votre livraison avec des agents
@@ -55,8 +55,8 @@ vous demande d'intégrer un vieux service sans bloquer personne.
 - **N'importe lequel de cinq agents convient** : Claude Code, Codex, GitHub Copilot, Gemini CLI ou Cursor.
   Les prompts sont écrits en langage courant : écrivez-les dans votre propre langue si vous préférez.
   Claude Code sert de référence aux exemples
-- **MegaLinter v11.** Le cours enseigne la v11, son mode natif et ses skills pour agents. Tant que la v11
-  n'est pas sortie, les labs utilisent sa bêta
+- **MegaLinter v11.** Le cours enseigne la v11, son mode natif et ses skills pour agents. Certaines
+  images ont été prises avec sa bêta : elles montrent `beta` là où vous voyez `v11`
 - **Chaque lab se termine par une vérification** que lance votre agent, et chaque niveau par un badge que
   vous réclamez via une issue GitHub. Un badge atteste que vos dépôts sont dans l'état que demande le
   niveau. Ce n'est pas une certification

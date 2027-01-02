@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **MegaLinter v11 is released**: every lab uses it, and no longer its beta. Your prompts do not name a version anymore.
+  Some pictures still show `beta` where you see `v11`, and the labs say so
+- **Lab 1.3** says what to answer when the agent offers to set the version of native runs, a question of v11
+- **Lab 2.11** explains how `v11` gets its updates, and what Dependabot proposes
+- **Lab 3.6** builds your flavor with a GitHub release, and your workflow uses its `latest` image
+- If you started with the beta, ask your agent: "Move MegaLinter from the beta to v11, in a pull request"
 - **Labs 1.3, 2.11, 3.2 and 3.8** say what to answer when the agent offers a MegaLinter badge for the README, a new
   question of the setup skill
 - **Lab 2.1**: the teammate's pull request brings back the packages it needs in `api/requirements.txt`, when your agent

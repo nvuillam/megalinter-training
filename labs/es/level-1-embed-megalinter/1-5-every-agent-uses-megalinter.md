@@ -18,7 +18,7 @@ screenshots:
   - annotated/agent/1-5-agents
   - annotated/agent/1-5-question
   - annotated/agent/1-5-skills
-source_rev: "64c02bb8e894"
+source_rev: "27a4224e6396"
 ---
 
 # Laboratorio 1.5 - Todos los agentes del equipo usan MegaLinter
@@ -130,5 +130,5 @@ npx -y github:oxsecurity/megalinter-training check --lab 1.5
 
 ## Para profundizar
 
-- [MegaLinter para agentes de programación](https://megalinter.io/beta/agentic-engineering/)
+- [MegaLinter para agentes de programación](https://megalinter.io/latest/agentic-engineering/)
 - [Instalar las skills](https://megalinter.io/latest/install-agent-skills/)

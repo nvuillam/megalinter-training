@@ -9,8 +9,7 @@ import { ROOT, isMain, listFiles, readUniverse, splitFrontMatter, toPosix } from
 
 const LINK = /\[[^\]]*\]\(([^)\s]+)\)/g;
 // The local docs folder is the development (beta) documentation: a page that exists there may not be
-// released yet, and /latest/ then answers 404 to the learner. Link pages new in v11 with /beta/ until the
-// v11 release (agentic-engineering, install-native)
+// released yet, and /latest/ then answers 404 to the learner. Link such a page with /beta/ until its release
 const MEGALINTER_DOC = /^https:\/\/megalinter\.io\/(latest|beta)\/([^#?]*)/;
 
 function docsFolder() {

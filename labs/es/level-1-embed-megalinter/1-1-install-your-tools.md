@@ -19,7 +19,7 @@ screenshots:
   - annotated/agent/1-1-agent
   - annotated/agent/1-1-skills
   - annotated/agent/1-1-check
-source_rev: "edb48b30418a"
+source_rev: "60662f20b442"
 ---
 
 # Laboratorio 1.1 - Instale su agente y el plugin de MegaLinter
@@ -234,6 +234,6 @@ El agente ejecuta la verificación y lee su resultado **(1)**:
 
 ## Para profundizar
 
-- [MegaLinter para agentes de programación](https://megalinter.io/beta/agentic-engineering/)
+- [MegaLinter para agentes de programación](https://megalinter.io/latest/agentic-engineering/)
 - [Instalar el plugin para agentes](https://megalinter.io/latest/agent-plugins/) en cada agente
-- [Modo nativo](https://megalinter.io/beta/install-native/), que usted configura en el Laboratorio 1.3
+- [Modo nativo](https://megalinter.io/latest/install-native/), que usted configura en el Laboratorio 1.3

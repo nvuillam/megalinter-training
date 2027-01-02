@@ -61,8 +61,9 @@ Goal: `megalinter-custom-flavor-patchwork` with the flavor definition and its bu
       in Patchwork's last MegaLinter run, plus the Go linters
     - **Where Patchwork is**, if it looks for a folder named `patchwork`: the repository you have open,
       your `megalinter-training` fork
-3. When the agent has generated the files, let it commit, push and start the build of the image.
-   Patchwork runs MegaLinter beta: the build of the beta image is the one to start
+3. When the agent has generated the files, let it commit and push. It then proposes to create a GitHub release
+   of the flavor repository, named like the latest MegaLinter release: accept, as the release starts the build
+   of the image
 
 #### Why
 
@@ -75,7 +76,7 @@ repositories.
 ```text title="What the agent ran"
 gh repo create megalinter-custom-flavor-patchwork --public --clone
 cd megalinter-custom-flavor-patchwork
-npx mega-linter-runner@beta --custom-flavor-setup --no-prompt --custom-flavor-linters PYTHON_RUFF,PYTHON_BANDIT,...
+npx mega-linter-runner@latest --custom-flavor-setup --no-prompt --custom-flavor-linters PYTHON_RUFF,PYTHON_BANDIT,...
 ```
 
 </details>
@@ -108,7 +109,8 @@ an open-source fork and is what the course audit checks.
 
 #### You should now see
 
-The package page shows **Public** **(5)**, and the command that pulls your image **(6)**:
+The package page shows **Public** **(5)**, and the command that pulls your image **(6)**. The picture shows the
+`beta` tag, as it was taken before the release of v11: yours has `latest` and the version you released.
 
 ![The package page of the custom flavor on GitHub: Public, and the docker pull command of the beta image](../../_assets/annotated/web/flavor-package.png)
 
@@ -128,25 +130,24 @@ Goal: Patchwork's CI runs your flavor.
 
 #### Why
 
-Your image was built from MegaLinter beta, so it has the `beta` tag only, and the workflow must name it. The
-`latest` tag of a flavor always comes from the latest released MegaLinter: it is published when you create a
-release of the flavor repository for that version. In your own repositories, that is the one to use, with the
-action of the flavor repository instead of its image.
+The workflow calls the action of your flavor repository, which runs the `latest` image. That tag always comes from
+the latest released MegaLinter: it is published when you create a release of the flavor repository for that version.
+A push on another branch than `main` only builds a `beta` image, to try a change of your flavor.
 
 <details markdown="1"><summary>Under the hood: what the agent wrote</summary>
 
 ```yaml title="Workflow"
-uses: docker://ghcr.io/<you>/megalinter-custom-flavor-patchwork/megalinter-custom-flavor:beta
+uses: <you>/megalinter-custom-flavor-patchwork@main
 ```
 
 </details>
 
 #### You should now see
 
-The workflow uses the `beta` image of `<you>/megalinter-custom-flavor-patchwork` **(7)**, the run is green,
+The workflow uses `<you>/megalinter-custom-flavor-patchwork` **(7)**, the run is green,
 and it starts faster. The first run may fail on a finding of the change itself, such as cspell not knowing
 your login in the `uses:` line: the agent tells the cause and the fix **(8)**, and what to know about the
-image tag **(9)**:
+image tag **(9)**. In the picture, the workflow calls the `beta` image, as v11 was not released yet:
 
 ![VS Code shows the MegaLinter step of the workflow using the custom flavor, beside the agent's cause, fix and notes](../../_assets/annotated/agent/3-6-use.png)
 
@@ -158,15 +159,15 @@ image tag **(9)**:
   in a message, as separate commands (`gh repo create`, then the generator)
 - **The build fails on permissions**: ask your agent to check that the job of
   `megalinter-custom-flavor-builder.yml` still has `packages: write`
-- **`invalid reference format: repository name must be lowercase`**: write your login in lowercase in the `uses:`
-  line, even when it has capital letters on GitHub
+- **`invalid reference format: repository name must be lowercase`**: the workflow calls the image itself
+  (`docker://ghcr.io/...`). Ask your agent to call the action of the flavor repository, or to write your login in
+  lowercase
 - **The push of the image says `permission_denied: write_package`**: the package already exists, from a
   flavor repository you deleted or renamed. Packages outlive their repository. In your profile, open
   **Packages**, the package, **Package settings**, then **Manage Actions access**: add your new
   repository with the **Write** role, and run the build again. Or delete the package there
-- **The MegaLinter job can not find the image, `latest` not found**: the workflow calls the flavor repository
-  (`uses: <you>/megalinter-custom-flavor-patchwork@main`), whose action needs a `latest` image. Ask your agent
-  to use the `beta` image instead
+- **The MegaLinter job can not find the image, `latest` not found**: the flavor repository has no release built from
+  the latest MegaLinter yet. Ask your agent to create it, and run the job again when the image is built
 - **A linter is missing in the new runs**: it was not in the list. Add it to
   `megalinter-custom-flavor.yml` and rebuild
 
@@ -179,4 +180,4 @@ npx -y github:oxsecurity/megalinter-training check --lab 3.6
 
 ## Go deeper
 
-- [Custom flavors](https://megalinter.io/beta/custom-flavors/)
+- [Custom flavors](https://megalinter.io/latest/custom-flavors/)

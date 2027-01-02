@@ -62,7 +62,7 @@ Goal: AI suggestions in the MegaLinter pull request comment.
 1. Send:
 
     ```text title="Ask your agent"
-    Following https://megalinter.io/beta/llm-advisor/, turn on the LLM advisor on
+    Following https://megalinter.io/latest/llm-advisor/, turn on the LLM advisor on
     Patchwork with a fast Gemini model and our GOOGLE_API_KEY secret. Merge nothing yet.
     ```
 
@@ -117,4 +117,4 @@ npx -y github:oxsecurity/megalinter-training check --lab 2.10
 
 ## Go deeper
 
-- [LLM advisor](https://megalinter.io/beta/llm-advisor/) and [LLM providers](https://megalinter.io/beta/llm-providers/)
+- [LLM advisor](https://megalinter.io/latest/llm-advisor/) and [LLM providers](https://megalinter.io/latest/llm-providers/)

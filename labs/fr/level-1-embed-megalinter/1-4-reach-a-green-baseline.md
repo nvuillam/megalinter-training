@@ -27,7 +27,7 @@ screenshots:
   - annotated/web/pr-mergebox-green
   - annotated/web/pr-setup-merged
   - annotated/web/pr-setup-success
-source_rev: "8a90a48c796b"
+source_rev: "e08ec1b6c799"
 ---
 
 # Lab 1.4 - Lisez le rapport et atteignez un état de référence au vert
@@ -112,7 +112,7 @@ vous donne une réponse en quelques secondes, avant la CI.
 <details markdown="1"><summary>Sous le capot : ce que l'agent a lancé</summary>
 
 ```text title="Ce que l'agent a lancé"
-npx mega-linter-runner@beta --native
+npx mega-linter-runner@latest --native
 ```
 
 Seuls les linters de `NATIVE_LINTERS` tournent, sur votre machine, sans Docker.
@@ -176,7 +176,7 @@ Les clés à lire :
   `# nosec B101`, avec sa raison en commentaire sur la ligne du dessus : bandit ignore alors cette ligne
   seulement, ce qui convient aussi
 - **`# yamllint disable-line rule:truthy`** **(4)** sur la ligne `on:` du workflow ou au-dessus :
-  l'installeur de la beta l'écrit pour vous, sinon votre agent l'ajoute avec sa raison. yamllint lit `on`
+  l'installeur l'écrit pour vous, sinon votre agent l'ajoute avec sa raison. yamllint lit `on`
   comme le booléen `true`, et GitHub Actions exige cette clé. Le commentaire désactive une règle, sur une
   seule ligne
 - **`ignored: [DL3008]`** dans `.hadolint.yaml`, si l'agent justifie un résultat de hadolint au lieu de le
@@ -334,7 +334,7 @@ bloque pas les erreurs par défaut (`FORMATTERS_DISABLE_ERRORS`). Le Niveau 2 re
   `.mega-linter.yml`, avec un commentaire
 - **zizmor signale `unpinned-uses` dans le workflow MegaLinter** : seulement avec un workflow écrit par un
   installeur plus ancien. Demandez à votre agent d'épingler chaque action sur un SHA de commit, avec la version en commentaire. `oxsecurity/megalinter` épinglé sur
-  le commit de son tag `beta` lance toujours l'image `megalinter:beta` : le cours continue de suivre la beta
+  le commit d'une release lance l'image de cette release : Dependabot le met à jour au Lab 2.11
 - **Un linter échoue sur un téléchargement, comme une erreur `503`** : un site web n'a pas répondu. Ce
   n'est pas un résultat : demandez à votre agent de relancer le job en échec
 - **La pull request n'a aucune vérification après un commit « [MegaLinter] Apply linters fixes »** : GitHub
