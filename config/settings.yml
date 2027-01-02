@@ -1,0 +1,12 @@
+---
+service:
+  name: patchwork
+  port: 8080
+  timeout: 30
+  max_suggestions: 3
+  timeout: 60
+collector:
+  interval_minutes: 15
+  repositories:
+    - octo/demo
+    - octo/website

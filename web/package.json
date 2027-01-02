@@ -1,0 +1,12 @@
+{
+  "name": "patchwork-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The Patchwork page that lists open pull requests",
+  "scripts": {
+    "build": "tsc -p ."
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}
