@@ -106,8 +106,8 @@ jobs:
 
         # You can override MegaLinter flavor used to have faster performances
         # More info at https://megalinter.io/latest/flavors/
-        # unpinned-uses ignored: we follow the moving v11 tag on purpose, as MEGALINTER_VERSION does
-        uses: oxsecurity/megalinter@v11 # zizmor: ignore[unpinned-uses]
+        # Patchwork custom flavor, pinned to a commit of its repository
+        uses: nvuillam/megalinter-custom-flavor-patchwork-ci@0ddd5ef7dc55b1f602829de14c1d460397eea610 # main
 
         id: ml
 

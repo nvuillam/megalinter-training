@@ -21,6 +21,7 @@
     "megalinter",
     "mypy",
     "nocasematch",
+    "nvuillam",
     "octo",
     "Okonkwo",
     "oxsecurity",
