@@ -1,1 +1,7 @@
-requests==2.32.4
+# Packages of the API. Keep the versions of the pylint and ty pre-commands of .mega-linter.yml in line
+requests==2.34.2
+PyYAML==6.0.5
+Jinja2==3.1.6
+# Installed with requests. Pinned so that no vulnerable version can be resolved
+certifi==2026.11.20
+idna==3.22

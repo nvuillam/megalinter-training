@@ -1,9 +1,13 @@
 create table pull_requests (
-    id INTEGER PRIMARY KEY,
-    repo TEXT NOT NULL,
-    title TEXT NOT NULL,
-    author TEXT NOT NULL,
-    state TEXT NOT NULL
+    id INTEGER primary key,
+    repo TEXT not null,
+    title TEXT not null,
+    author TEXT not null,
+    state TEXT not null
 );
 
-select id, title FROM pull_requests WHERE state = 'open';
+select
+    id,
+    title
+from pull_requests
+where state = 'open';

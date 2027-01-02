@@ -1,0 +1,7 @@
+# False positive: api/Dockerfile runs a one-shot command that prints and exits,
+# so there is no running service for a health check to probe. Remove this line if it becomes a server
+DS-0026
+# kubernetes/deployment.yaml: the demo runs the newest build on purpose, so the image tag is latest
+KSV-0013
+# kubernetes/deployment.yaml: ghcr.io is the registry we use
+KSV-0125

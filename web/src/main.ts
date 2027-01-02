@@ -1,14 +1,22 @@
 import { fetchPulls, PullRequest } from "./api";
 
-const refreshSeconds = 30;
-
-export function render(repo: any): void {
+export function render(repo: string): void {
     fetchPulls(repo).then((pulls: PullRequest[]) => {
         const list = document.getElementById("pulls")
         if (list) {
-            list.innerHTML = pulls.map((pull) => `<li>${pull.title} (${pull.suggestions.join(", ")})</li>`).join("")
+            // textContent: titles come from pull request authors and must not be read as HTML
+            list.replaceChildren(
+                ...pulls.map((pull) => {
+                    const item = document.createElement("li")
+                    item.textContent = `${pull.title} (${pull.suggestions.join(", ")})`
+                    return item
+                })
+            )
         }
     })
 }
 
-render(new URLSearchParams(window.location.search).get("repo"));
+const repo = new URLSearchParams(window.location.search).get("repo")
+if (repo) {
+    render(repo)
+}

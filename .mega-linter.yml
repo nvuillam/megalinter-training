@@ -1,0 +1,94 @@
+# Configuration file for MegaLinter
+#
+# See all available variables at https://megalinter.io/latest/config-file/ and in
+# linters documentation
+---
+# MegaLinter Docker image flavor and version, used by mega-linter-runner and coding agents
+MEGALINTER_FLAVOR: all
+MEGALINTER_VERSION: v11
+
+# all, none, or list of linter keys
+APPLY_FIXES: all
+
+# If you use ENABLE variable, all other languages/formats/tooling-formats will
+# be disabled by default
+# ENABLE:
+
+# If you use ENABLE_LINTERS variable, all other linters will be disabled by
+# default
+# ENABLE_LINTERS:
+
+# DISABLE:
+# - COPYPASTE # Uncomment to disable checks of excessive copy-pastes
+# - SPELL # Uncomment to disable checks of spelling mistakes
+
+DISABLE_LINTERS:
+  # Slow, Trivy and OSV-Scanner find the same vulnerabilities
+  - REPOSITORY_GRYPE
+  # These fail when a website does
+  - TERRAFORM_TFLINT
+  - KUBERNETES_KUBECONFORM
+  - JSON_V8R
+  - YAML_V8R
+
+SHOW_ELAPSED_TIME: true
+
+# Write megalinter-reports/megalinter-report.sarif, that CI uploads to the GitHub Security tab
+SARIF_REPORTER: true
+
+# pylint and ty run in their own environments: install the packages the API imports, so that they
+# can read them. Same versions as api/requirements.txt
+PYTHON_PYLINT_PRE_COMMANDS:
+  - command: pip install requests==2.34.2 PyYAML==6.0.5
+    venv: pylint
+    continue_if_failed: false
+PYTHON_TY_PRE_COMMANDS:
+  - command: pip install requests==2.34.2 PyYAML==6.0.5
+    venv: ty
+    continue_if_failed: false
+
+# Generated (web/dist) and vendored (web/vendor) code that we do not maintain
+FILTER_REGEX_EXCLUDE: (web/dist/|web/vendor/)
+
+# Uncomment if you want MegaLinter to detect errors but not block CI to pass
+# DISABLE_ERRORS: true
+
+# lychee checks external websites, which can fail without any code change: it reports without blocking
+DISABLE_ERRORS_LINTERS:
+  - SPELL_LYCHEE
+
+# .agents/ and .claude/ hold unmodified copies of the MegaLinter skills and sub-agents, installed with
+# "npx skills add". Their style is maintained upstream and local edits are lost on update, so the style,
+# spelling, link and copy-paste checks skip them. Security scanners still read them.
+# .devskim.json also skips skills-lock.json: DevSkim reads its commit IDs and file hashes as secrets.
+# It skips .git/ and megalinter-reports/ too: git data and linter output are not source files
+MARKDOWN_FILTER_REGEX_EXCLUDE: (\.agents/|\.claude/)
+SPELL_CSPELL_FILTER_REGEX_EXCLUDE: (\.agents/|\.claude/)
+SPELL_LYCHEE_FILTER_REGEX_EXCLUDE: (\.agents/|\.claude/)
+COPYPASTE_JSCPD_FILTER_REGEX_EXCLUDE: (\.agents/|\.claude/)
+
+# Linters run by native mode (without Docker). CI keeps running every active linter
+NATIVE_LINTERS:
+  - ACTION_ACTIONLINT
+  - ACTION_ZIZMOR
+  - BASH_EXEC
+  - BASH_SHELLCHECK
+  - BASH_SHFMT
+  - DOCKERFILE_HADOLINT
+  - JAVASCRIPT_ES
+  - JAVASCRIPT_STANDARD
+  - JSON_JSONLINT
+  - JSON_PRETTIER
+  - MARKDOWN_MARKDOWNLINT
+  - MARKDOWN_MARKDOWN_TABLE_FORMATTER
+  - PYTHON_BANDIT
+  - PYTHON_BLACK
+  - PYTHON_FLAKE8
+  - PYTHON_ISORT
+  - PYTHON_RUFF
+  - PYTHON_TY
+  - SQL_SQLFLUFF
+  - TERRAFORM_TERRAFORM_FMT
+  - TYPESCRIPT_ES
+  - YAML_PRETTIER
+  - YAML_YAMLLINT

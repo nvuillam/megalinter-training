@@ -3,3 +3,5 @@ __pycache__/
 *.pyc
 patchwork.db
 megalinter-reports/
+
+*.megalinter-setup.bak

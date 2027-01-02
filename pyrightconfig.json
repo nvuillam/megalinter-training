@@ -1,0 +1,4 @@
+{
+  "//": "False 'unresolved import' in the tests: they run with api/ on the Python path (pythonpath=.)",
+  "extraPaths": ["api"]
+}

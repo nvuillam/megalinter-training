@@ -1,0 +1,11 @@
+{
+  "description": "ignore: installed packages, git data and tool caches are not our code. The workflows repeat the same conditions on several steps, as GitHub Actions has no way to share them",
+  "threshold": 0,
+  "reporters": ["html", "markdown"],
+  "ignore": [
+    "**/node_modules/**",
+    "**/.git/**",
+    "**/*cache*/**",
+    "**/.github/**"
+  ]
+}

@@ -5,8 +5,13 @@ export interface PullRequest {
   suggestions: string[];
 }
 
-export async function fetchPulls(repo: string): Promise<PullRequest[]> {
-  const response = await fetch(`/api/pulls?repo=${encodeURIComponent(repo)}`);
+export function fetchPulls(repo: string): Promise<PullRequest[]> {
+  return fetchPullList(`repo=${encodeURIComponent(repo)}`);
+}
+
+// Reads a list of pull requests, with at most three suggested reviewers for each
+export async function fetchPullList(query: string): Promise<PullRequest[]> {
+  const response = await fetch(`/api/pulls?${query}`);
   if (!response.ok) {
     throw new Error(`Patchwork API answered ${response.status}`);
   }
